@@ -24,9 +24,17 @@ All file paths in the source scripts resolve relative to this repository root.
 - `reports/Data_Manifest.csv` — Official URLs, target relative paths, byte lengths, and SHA-256 checksums for all required IGS, CODE, and GFZ input products.
 - `figures/` — Final publication figure PDFs (`Fig1.pdf`–`Fig9.pdf`). Superseded v1 figure outputs and legacy scripts are retained in the private archive, not in this public package.
 
-## Environment Setup
+## Cloning and Environment Setup
+
+Clone this repository with Git so `.gitattributes` enforces byte-exact line endings for all SHA-256-verified files. On Windows, clone with `core.autocrlf=true` (the Git for Windows default, or pass `-c core.autocrlf=true` explicitly):
 
 ```sh
+# Windows (explicit core.autocrlf=true checkout requirement):
+git -c core.autocrlf=true clone https://github.com/nulqdt/ast-clock-sync-repro.git
+# Linux / macOS:
+# git clone https://github.com/nulqdt/ast-clock-sync-repro.git
+cd ast-clock-sync-repro
+
 python -m venv .venv
 # Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
@@ -34,6 +42,8 @@ python -m venv .venv
 # source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
+
+> **Line-ending integrity requirement (`core.autocrlf=true` & `.gitattributes`)**: The verification gates (`src/test_formal_study.py`, `src/test_constructive_and_external.py`, `src/run_extension_study.py --check-contract`, and `src/run_external_2026_study.py --check-manifests`) check raw byte-level SHA-256 digests. `.gitattributes` marks the historical frozen baseline and verification-receipt files `-text !eol` (preserving their original frozen CRLF bytes) while locking all ordinary source and summary files to LF (`* text=auto eol=lf`), so clean clones under Windows `core.autocrlf=true` and Linux/macOS `core.autocrlf=false` produce identical verified bytes. Always obtain the working tree via `git clone` with `.gitattributes` active; do not run bulk line-ending converters (`dos2unix` / `unix2dos`) or re-save hash-pinned files with altered line endings.
 
 ## Acquiring Official GNSS Orbit, Clock, and Metadata Products
 
