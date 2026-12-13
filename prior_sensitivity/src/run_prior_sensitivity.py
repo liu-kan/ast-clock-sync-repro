@@ -179,8 +179,9 @@ def add_common(ap):
     ap.add_argument('--nav-dir', default=str(ROOT / 'data/raw/broadcast_navigation'),
                     help='broadcast navigation files (download_broadcast_navigation.py)')
     ap.add_argument('--tie-order', choices=['stable', 'default'], default='stable',
-                    help='tie order of the BDSR-Async/Async+ timestamp sort (see tie_order.py); '
-                         'stable reproduces the frozen 2026 outputs and the shipped results')
+                    help='BDSR-Async/Async+ timestamp sort: stable (active code; reproduces the frozen 2026 '
+                         'outputs and the shipped results) or default (NumPy default sort, as in the frozen code; '
+                         'see tie_order.py)')
     ap.add_argument('--workers', type=int, default=max(1, (os.cpu_count() or 2) - 1))
 
 

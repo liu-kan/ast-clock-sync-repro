@@ -277,7 +277,7 @@ def _run_core(obs, cfg, method='bdsr', *, compute_spectral=False):
                     sign_b = sign[fresh_buf]
                     age_b = age[fresh_buf]
                     ks_b = buf_k[es_b]
-                    order = np.argsort(-ks_b)
+                    order = np.argsort(-ks_b, kind='stable')  # stable for equal timestamps on every CPU; frozen copy in src/frozen_historical/
                     es_b, sign_b, age_b, ks_b = es_b[order], sign_b[order], age_b[order], ks_b[order]
                     evote = sign_b * buf_change_sign[es_b]
                     if evote[0] == 0:

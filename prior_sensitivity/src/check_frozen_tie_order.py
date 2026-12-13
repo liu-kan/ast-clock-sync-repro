@@ -2,9 +2,11 @@
 
 Reruns the frozen 2026 Mixed-stress (storm_100) runs of BDSR-Async and BDSR-Async+ on T0, T1/4
 and T2/4 (20 dates x 3 constellations x 3 repetitions = 1,080 runs) and compares the per-date
-summaries (9 runs per cell, 120 cells) with results_summary/external_2026_by_date.csv. It also
-counts how often NumPy's default argsort orders the cached timestamps differently from a stable
-sort on this machine (see tie_order.py).
+summaries (9 runs per cell, 120 cells) with results_summary/external_2026_by_date.csv, with the
+stable sort of the active code or, with --tie-order default, with NumPy's default sort as in the
+frozen code. It also counts how often the default order of the cached timestamps differs from the
+stable order on this machine (see tie_order.py). check_frozen_tie_order_2025.py does the same for
+the frozen 2025 outputs.
 
   python prior_sensitivity/src/check_frozen_tie_order.py --tie-order stable
   python prior_sensitivity/src/check_frozen_tie_order.py --tie-order default
@@ -38,12 +40,12 @@ def main():
     rows = rp.run_tasks(tasks, a, count_ties=True)['check']
     rp.write_csv(out / f'runs_{a.tie_order}.csv', rows)
 
-    runs = pd.DataFrame(rows)
+    runs = pd.DataFrame(sorted(rows, key=rp.sort_key))   # fixed row order: cell means do not depend on task completion order
     cells = (runs.groupby(['date', 'network', 'method'])
              .agg(runs=('tail_mean_rmse_ns', 'size'), tail_mean_ns=('tail_mean_rmse_ns', 'mean'),
                   attained_count=('offline_attained', 'sum'), restricted_confirmation_s=('restricted_confirmation_s', 'mean'))
              .reset_index())
-    frozen = pd.read_csv(rp.ROOT / 'results_summary/external_2026_by_date.csv')
+    frozen = pd.read_csv(rp.ROOT / 'results_summary/external_2026_by_date.csv', float_precision='round_trip')
     frozen = frozen[(frozen.scenario == 'storm_100') & frozen.method.isin(METHODS) & frozen.network.isin(NETWORKS)]
     m = cells.merge(frozen[['date', 'network', 'method', 'records', 'tail_mean_ns', 'attained_count', 'restricted_confirmation_s']],
                     on=['date', 'network', 'method'], suffixes=('', '_frozen'), validate='one_to_one')

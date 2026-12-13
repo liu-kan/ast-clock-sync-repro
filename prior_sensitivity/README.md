@@ -1,6 +1,6 @@
 # Post Hoc Clock-Prior Sensitivity (Supplementary Section S20)
 
-**Status: post hoc.** This analysis was added after submission and after the 2026-12-03 freeze. It is not part of the frozen protocol and is not confirmatory evidence. It changes no frozen file, configuration or result elsewhere in this package. Its 77,154 algorithm runs are listed separately in the last row of Table S20.
+**Status: post hoc.** This analysis was added after submission and after the 2026-12-03 freeze. It is not part of the frozen protocol and is not confirmatory evidence. It changes no frozen configuration or result elsewhere in this package. (The stable timestamp sort of `src/constructive_observers.py`, described below, is a separate correction that applies to all BDSR-Async/Async+ runs.) Its 77,154 algorithm runs are listed separately in the last row of Table S20.
 
 ## Question
 
@@ -39,11 +39,16 @@ The dose–response batches use the eleven dates on which Full OMCO fails in all
 
 ## Tie order of the BDSR-Async/Async+ timestamp sort
 
-The peer-cache detector of BDSR-Async and BDSR-Async+ sorts cached edges by timestamp with NumPy's default `argsort` (`src/constructive_observers.py`, line 280). That sort is not stable. Equal timestamps are common, and their order depends on whether NumPy dispatches the sort to its AVX2/AVX-512 code (NumPy 2.x with AVX2, NumPy 1.26 with AVX-512) or to its scalar code. The frozen 2026 outputs match the stable order.
+The peer-cache detector of BDSR-Async and BDSR-Async+ sorts cached edges by timestamp (`src/constructive_observers.py`, line 280). The frozen code (`src/frozen_historical/constructive_observers_frozen_20261203.py`) used NumPy's default `argsort`, which is not stable. Equal timestamps are common, and their order depends on whether NumPy dispatches the sort to its AVX2/AVX-512 code (NumPy 2.x with AVX2, NumPy 1.26 with AVX-512) or to its scalar code, so the same inputs could give slightly different BDSR-Async/Async+ results on different machines. The frozen 2025 and 2026 outputs match the stable order, and line 280 now sorts with `kind='stable'`. This is the only change to the file; `src/run_external_2026_study.py --check-manifests` checks the frozen copy against `configs/external_2026_freeze.json` and checks that the active file differs from it only in that line.
 
-The scripts here therefore make that sort stable at run time (`src/tie_order.py`); the frozen source file is not modified and keeps its SHA-256. `--tie-order default` restores NumPy's default behaviour. `src/check_frozen_tie_order.py` reruns the 1,080 frozen 2026 Mixed-stress runs of the two methods on T0, T1/4 and T2/4 and compares the 120 per-date cells with `results_summary/external_2026_by_date.csv`. On the machine used here (Intel CPU with AVX-512, NumPy 2.3.5), the stable order reproduces all 120 cells (maximum difference 4.4 × 10⁻¹⁶ ns) and the default order reproduces 54, with identical attainment (`results/tie_order_check/`). `src/sort_tie_probe.py` shows whether the two orders differ on a given machine.
+`--tie-order default` (`src/tie_order.py`) emulates the frozen code on the machine at hand. Two scripts rerun frozen runs with either order and count how often the two orders differ:
 
-The same issue affects a full replay of the frozen 2026 campaign with `src/run_external_2026_study.py --run-full`: on such machines, BDSR-Async/Async+ per-date values can differ from the frozen tables, while attainment counts do not.
+| Script | Frozen runs | Stable order | Default order (Intel CPU with AVX-512, NumPy 2.3.5) |
+|---|---|---|---|
+| `src/check_frozen_tie_order.py` | 2026: 1,080 Mixed-stress runs of BDSR-Async and BDSR-Async+ on T0, T1/4 and T2/4, compared in 120 per-date cells with `results_summary/external_2026_by_date.csv` | 120/120 cells (max. difference 4.4 × 10⁻¹⁶ ns) | 54/120 cells (max. difference 0.70 ns); attainment unchanged |
+| `src/check_frozen_tie_order_2025.py` | 2025 reserved dates: 6,000 BDSR-Async runs (`results/extension_study/metrics.csv`, run by run) and 6,000 BDSR-Async+ runs (`results_summary/reserved_2025_extended_methods.csv`, 40 cells) | 6,000/6,000 runs (max. difference 1.4 × 10⁻¹⁴ ns) and 40/40 cells | 5,659/6,000 runs (max. difference 1.26 ns; 2 attainment outcomes changed) and 37/40 cells (1 attainment count changed) |
+
+`src/sort_tie_probe.py` shows whether the two orders differ on a given machine.
 
 ## Inputs
 
@@ -75,8 +80,9 @@ python prior_sensitivity/src/residual_contrast.py
 # tables and run-by-run comparison with the shipped results (non-zero exit on any difference)
 python prior_sensitivity/src/summarize_prior_sensitivity.py --dir prior_sensitivity/results_repro --compare prior_sensitivity/results
 
-# tie-order check against the frozen 2026 tables
+# tie-order checks against the frozen 2026 and 2025 outputs (non-zero exit if the stable order does not reproduce them)
 python prior_sensitivity/src/check_frozen_tie_order.py --tie-order stable
+python prior_sensitivity/src/check_frozen_tie_order_2025.py --tie-order stable
 python prior_sensitivity/src/sort_tie_probe.py
 ```
 
@@ -94,14 +100,14 @@ A single batch or a custom subset can be run with `--batch nominal_broadcast` or
 | `table_S24_dose_response.csv` | Table S24: unattained T0 runs per method and λ (λ = 1 is the run without a prior) |
 | `table_S25_fault_scenarios.csv` | Table S25: attainment, late-window and post-fault RMSE and confirmation time for every scenario, network, method and variant, without 2026-02-10 |
 | `summary.txt` | readable summary of the above |
-| `tie_order_check/` | per-run outputs and per-cell comparisons of `check_frozen_tie_order.py` with the stable and the default order |
+| `tie_order_check/` | per-run outputs and comparisons of `check_frozen_tie_order.py` (`runs_*.csv`, `cells_*.csv`) and `check_frozen_tie_order_2025.py` (`runs_2025_*.csv`, `cells_2025_async_plus_*.csv`) with the stable and the default order |
 | `SHA256SUMS` | SHA-256 of every file in `results/` |
 
 2026-02-10 is reported separately in Section S20: on that date E14 changed frequency before the window and the broadcast clock was not updated, so every prior fitted before the change is invalid.
 
 ## Provenance of the shipped results
 
-The shipped per-run outputs were produced with these scripts on Linux (Intel CPU with AVX-512), CPython 3.11.18, NumPy 2.3.5, pandas 2.3.3, with the stable tie order. They agree in every run with the records of the original analysis, which was run with an earlier version of the same scripts on the same machine under NumPy 2.4.6 and from which the numbers in Section S20 were taken (the BDSR-Async/Async+ runs of those records were repeated with the stable order). All values in Tables S22–S25 and in the text of Section S20 follow from the files in `results/`.
+The shipped per-run outputs were produced with these scripts on Linux (Intel CPU with AVX-512), CPython 3.11.18, NumPy 2.3.5, pandas 2.3.3, with the stable timestamp sort. They agree in every run with the records of the original analysis, which was run with an earlier version of the same scripts on the same machine under NumPy 2.4.6 and from which the numbers in Section S20 were taken (the BDSR-Async/Async+ runs of those records were repeated with the stable order). All values in Tables S22–S25 and in the text of Section S20 follow from the files in `results/`.
 
 ## License
 
