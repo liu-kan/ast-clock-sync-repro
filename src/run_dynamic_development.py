@@ -17,7 +17,7 @@ from dynamic_link_transport import simulate_delivery
 from product_observations import make_raw,topology,hold_time
 
 ROOT=Path(__file__).resolve().parent.parent
-EXP=ROOT/'baseline/实验'
+EXP=ROOT/'baseline/experiment'
 sys.path.insert(0,str(EXP))
 from src.error_aware_observer import run
 
@@ -26,8 +26,8 @@ OUTPUT=ROOT/'results/dynamic_development'
 SYSTEMS={'gps':1,'galileo':2,'bds3':3}
 SOURCES=['src/run_dynamic_development.py','src/dynamic_link_transport.py',
          'src/link_scheduler.py','src/product_observations.py',
-         'baseline/实验/src/error_aware_observer.py',
-         'baseline/实验/src/network_model.py','baseline/实验/src/numerics.py']
+         'baseline/experiment/src/error_aware_observer.py',
+         'baseline/experiment/src/network_model.py','baseline/experiment/src/numerics.py']
 
 def sha(path):
     with Path(path).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()

@@ -3,7 +3,7 @@
   "role": "reserved_test",
   "input_records": 1200,
   "outputs": 66000,
-  "design_sha256": "3dab88af347ad6d2e7d64f97d885d12163fde7d6c8fefc4560d16654a8c5f060",
+  "design_sha256": "911adaf1ab75ec59e324358021d6f0902e2938ea2a604de198304164ee21180f",
   "full_numeric_replay_pass": true,
   "metrics_sha256": "895bd68a18b664599e9aef7fa254fb1c24ebb20d063aa017f3a228fc64d385d9",
   "records_sha256": "fda70b1053bae1b20a4d9389628acab40a3a7a3caae96de784d50bbae6aeca08",

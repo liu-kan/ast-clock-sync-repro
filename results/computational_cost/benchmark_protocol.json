@@ -27,7 +27,7 @@
     "results/final_development_check/20250710_gps_clock_jump_0000.npz": "a335adc53445d06e275f0f020f8f962feb2000a658e27fdbe89198b6cc9772a7",
     "results/final_development_check/20250710_gps_storm_100_0000.npz": "ee5b9d622538f1b722d9c46e767ad6ef7158ba9fd611ea698b8cd7727faab39a"
   },
-  "design_sha256": "3dab88af347ad6d2e7d64f97d885d12163fde7d6c8fefc4560d16654a8c5f060",
+  "design_sha256": "911adaf1ab75ec59e324358021d6f0902e2938ea2a604de198304164ee21180f",
   "source_sha256": "c3c53ca822eb321270dc1d880f7296b54e28d7839bcd6c733a273fb1296f1c21",
   "hardware": {
     "platform": "Windows-11-10.0.26300-SP0",

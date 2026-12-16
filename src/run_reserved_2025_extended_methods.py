@@ -26,7 +26,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'src'))
-sys.path.insert(0, str(ROOT / 'baseline/实验'))
+sys.path.insert(0, str(ROOT / 'baseline/experiment'))
 
 from src.error_aware_observer import run as orig_run
 from constructive_observers import run as constructive_run

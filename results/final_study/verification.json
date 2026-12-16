@@ -2,7 +2,7 @@
   "status": "PASS",
   "scope": "ALL_REGISTERED_OUTPUTS_RECOMPUTED",
   "role": "reserved_test",
-  "design_sha256": "3dab88af347ad6d2e7d64f97d885d12163fde7d6c8fefc4560d16654a8c5f060",
+  "design_sha256": "911adaf1ab75ec59e324358021d6f0902e2938ea2a604de198304164ee21180f",
   "input_records": 1200,
   "outputs": 66000,
   "metrics_sha256": "895bd68a18b664599e9aef7fa254fb1c24ebb20d063aa017f3a228fc64d385d9",

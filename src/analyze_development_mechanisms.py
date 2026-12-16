@@ -14,7 +14,7 @@ import numpy as np
 from phase_correction_budget import center,decompose
 
 ROOT=Path(__file__).resolve().parent.parent
-BASE=ROOT/'baseline/实验'
+BASE=ROOT/'baseline/experiment'
 sys.path.insert(0,str(BASE));sys.path.insert(0,str(BASE/'improvement'))
 from diagnostic_observer import run
 PROTOCOL=ROOT/'configs/development_mechanism_diagnostics.json'
@@ -26,8 +26,8 @@ FEATURES=['prediction_error_ns','posterior_error_ns','prior_drift_error_ns_per_s
 ENERGY=['error_rayleigh','energy_change_ns2','feedback_energy_cross_ns2',
         'forcing_energy_cross_ns2','reset_energy_cross_ns2','update_squared_norm_ns2']
 SOURCES=['src/analyze_development_mechanisms.py','src/phase_correction_budget.py',
-         'baseline/实验/improvement/diagnostic_observer.py',
-         'baseline/实验/src/network_model.py','baseline/实验/src/numerics.py']
+         'baseline/experiment/improvement/diagnostic_observer.py',
+         'baseline/experiment/src/network_model.py','baseline/experiment/src/numerics.py']
 
 
 def sha(path):

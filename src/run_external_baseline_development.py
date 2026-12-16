@@ -15,16 +15,16 @@ import numpy as np
 from external_filter_observers import run as external_run
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT/'baseline/实验'))
+sys.path.insert(0, str(ROOT/'baseline/experiment'))
 from src.error_aware_observer import run as original_run
 
 PROTOCOL = ROOT/'configs/external_baseline_development.json'
 OUTPUT = ROOT/'results/external_baseline_development'
 SOURCES = ['src/external_filter_observers.py',
            'src/run_external_baseline_development.py',
-           'baseline/实验/src/error_aware_observer.py',
-           'baseline/实验/src/network_model.py',
-           'baseline/实验/src/numerics.py']
+           'baseline/experiment/src/error_aware_observer.py',
+           'baseline/experiment/src/network_model.py',
+           'baseline/experiment/src/numerics.py']
 
 
 def sha(path):
