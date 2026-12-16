@@ -32,7 +32,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-sys.path[:0] = [str(HERE), str(ROOT / 'src'), str(ROOT / 'baseline/实验'), str(ROOT)]
+sys.path[:0] = [str(HERE), str(ROOT / 'src'), str(ROOT / 'baseline/experiment'), str(ROOT)]
 
 import numpy as np                                         # noqa: E402
 import run_external_2026_study as R                         # noqa: E402

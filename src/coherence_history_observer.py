@@ -7,7 +7,7 @@ No truth, failure labels, future data or global error measure enters the hook.
 from pathlib import Path
 import sys
 import numpy as np
-sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'baseline/实验'))
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'baseline/experiment'))
 from src.network_model import weights, laplacian
 from src.numerics import eigvalsh, connected_components
 

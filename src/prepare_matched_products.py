@@ -66,7 +66,7 @@ def main():
         for r in subset:assert r['status']=='DOWNLOADED_CHECKSUM_OK' and sha(ROOT/r['file'])==r['sha256']
         code={suffix:next(ROOT/r['file'] for r in subset if r['file'].endswith(suffix)) for suffix in ('CLK.gz','SP3.gz')}
         doy=datetime.fromisoformat(date).timetuple().tm_yday
-        gfz=ROOT/'baseline/实验/data/downloads'
+        gfz=ROOT/'baseline/experiment/data/downloads'
         products=dict(CODE=read_products(code['CLK.gz'],code['SP3.gz'],date,'CODE'),
             GFZ=read_products(gfz/f'GFZ0OPSFIN_2025{doy:03d}0000_01D_30S_CLK.CLK.gz',
                               gfz/f'GFZ0OPSFIN_2025{doy:03d}0000_01D_15M_ORB.SP3.gz',date,'GFZ'))

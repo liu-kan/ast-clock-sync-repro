@@ -27,8 +27,8 @@ SOURCES = ['src/run_validation_selection.py', 'src/prepare_validation_products.p
            'src/dynamic_link_transport.py', 'src/link_scheduler.py',
            'src/coherence_history_observer.py', 'src/external_filter_observers.py',
            'src/run_external_baseline_development.py',
-           'baseline/实验/src/error_aware_observer.py',
-           'baseline/实验/src/network_model.py', 'baseline/实验/src/numerics.py']
+           'baseline/experiment/src/error_aware_observer.py',
+           'baseline/experiment/src/network_model.py', 'baseline/experiment/src/numerics.py']
 
 
 def inside(relative):

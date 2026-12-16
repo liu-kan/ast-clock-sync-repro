@@ -1,8 +1,8 @@
 {
   "status": "FROZEN_BEFORE_RESERVED_EXTENSION_OUTCOMES",
   "frozen_utc": "2026-12-02T02:59:03.933077+00:00",
-  "base_design_sha256": "3dab88af347ad6d2e7d64f97d885d12163fde7d6c8fefc4560d16654a8c5f060",
-  "base_freeze_sha256": "5d007c1c8752af82eeeb82a4d0c84e9faddb545a77a62f6262bd4d8107217585",
+  "base_design_sha256": "911adaf1ab75ec59e324358021d6f0902e2938ea2a604de198304164ee21180f",
+  "base_freeze_sha256": "0a39d9e7c1d11108743fe5fb20c8a9832bcf539f114b407cfe67c94c4b83c384",
   "development_validation_basis": "Parameters locked solely on 4 development dates (2025-07-10..2025-08-24) and verified on 4 validation dates (2025-09-10..2025-10-24) prior to any reserved-date execution.",
   "methods": [
     "bdsr",

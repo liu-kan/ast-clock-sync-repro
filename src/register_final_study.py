@@ -18,8 +18,8 @@ SOURCES=[
  'src/run_dynamic_development.py','src/run_validation_selection.py',
  'src/run_external_baseline_development.py','src/external_filter_observers.py',
  'src/coherence_history_observer.py',
- 'baseline/实验/src/error_aware_observer.py','baseline/实验/src/network_model.py',
- 'baseline/实验/src/numerics.py']
+ 'baseline/experiment/src/error_aware_observer.py','baseline/experiment/src/network_model.py',
+ 'baseline/experiment/src/numerics.py']
 DEPENDENCIES=[
  'configs/dynamic_development_protocol.json','configs/external_baseline_development.json',
  'configs/coherence_history_development.json','configs/validation_selection_protocol.json',

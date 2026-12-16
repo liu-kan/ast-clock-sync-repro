@@ -17,7 +17,7 @@ import sys
 import numpy as np
 
 _ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(_ROOT / 'baseline/实验'))
+sys.path.insert(0, str(_ROOT / 'baseline/experiment'))
 from src.network_model import weights, laplacian
 from src.numerics import eigvalsh, connected_components
 from external_filter_observers import scalar_update

@@ -4,7 +4,7 @@ Reads configs/external_2026_freeze.json and provides non-destructive modes by de
   - No flags: prints CLI usage and exits cleanly (never launches full campaign unprompted).
   - `--check-manifests`: read-only integrity check of frozen observer SHA-256 digests,
     historical frozen preparation script and observer digests (the active observer may differ
-    from its frozen copy only by the stable timestamp sort), products manifest SHA-256, 2025/2026
+    from its frozen copy only by the baseline/experiment import path and the stable timestamp sort), products manifest SHA-256, 2025/2026
     date disjointness, and saved results_summary/external_2026_*.csv finiteness/counts
     (this is a manifest/hash & receipt check, NOT an output-by-output replay).
   - `--smoke-replay`: small numerical replay on a single prepared 2026 product without
@@ -31,7 +31,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'src'))
-sys.path.insert(0, str(ROOT / 'baseline/实验'))
+sys.path.insert(0, str(ROOT / 'baseline/experiment'))
 
 from src.error_aware_observer import run as orig_run
 from constructive_observers import run as constructive_run
@@ -53,12 +53,17 @@ HISTORICAL_SOURCES = {
     'src/prepare_external_2026_products.py': ROOT / 'src/frozen_historical/prepare_external_2026_products_frozen_20261203.py',
     'src/constructive_observers.py': ROOT / 'src/frozen_historical/constructive_observers_frozen_20261203.py',
 }
-# The only change to the active observer (line 280): NumPy's default argsort is not stable, and the
-# order of equal cached-edge timestamps then depends on whether NumPy dispatches the sort to
-# AVX2/AVX-512 code. The frozen 2025 and 2026 outputs match the stable order.
-OBSERVER_PATCH = (b'order = np.argsort(-ks_b)\n',
-                  b"order = np.argsort(-ks_b, kind='stable')  # stable for equal timestamps on every CPU; "
-                  b'frozen copy in src/frozen_historical/\n')
+# Allowed differences between active src/constructive_observers.py and its historical frozen copy:
+#   (1) line 20: ASCII directory rename baseline/experiment;
+#   (2) line 280: stable cached-edge timestamp sort (NumPy's default argsort is not stable across
+#       AVX2/AVX-512 vs scalar dispatch; frozen 2025 and 2026 outputs match kind='stable').
+OBSERVER_PATCHES = (
+    (b"sys.path.insert(0, str(_ROOT / 'baseline/\xe5\xae\x9e\xe9\xaa\x8c'))\n",
+     b"sys.path.insert(0, str(_ROOT / 'baseline/experiment'))\n"),
+    (b'order = np.argsort(-ks_b)\n',
+     b"order = np.argsort(-ks_b, kind='stable')  # stable for equal timestamps on every CPU; "
+     b'frozen copy in src/frozen_historical/\n'),
+)
 
 
 def frozen_source_mismatches(freeze):
@@ -74,10 +79,15 @@ def frozen_source_mismatches(freeze):
             bad.append(rel)
     frozen_obs = HISTORICAL_SOURCES['src/constructive_observers.py']
     if frozen_obs.exists():
-        old, new = OBSERVER_PATCH
         body = frozen_obs.read_bytes()
-        if body.count(old) != 1 or body.replace(old, new) != (ROOT / 'src/constructive_observers.py').read_bytes():
-            bad.append('src/constructive_observers.py (is not its frozen copy with only the stable timestamp sort changed)')
+        ok = True
+        for old, new in OBSERVER_PATCHES:
+            if body.count(old) != 1:
+                ok = False
+                break
+            body = body.replace(old, new, 1)
+        if not ok or body != (ROOT / 'src/constructive_observers.py').read_bytes():
+            bad.append('src/constructive_observers.py (unexpected diff from frozen copy)')
     return bad
 
 
@@ -471,7 +481,7 @@ def check_manifests():
     print(
         f"[PASS] Manifest/hash & summary integrity check passed (NOT output-by-output replay): "
         f"sources=10/10 + historical prep and observer OK (portable prepare_external_2026_products.py sha256={sha(ROOT / 'src/prepare_external_2026_products.py')[:12]}; "
-        f"active constructive_observers.py = frozen copy + stable timestamp sort), "
+        f"active constructive_observers.py = frozen copy + baseline/experiment path + stable timestamp sort), "
         f"date_overlap=0, summary_records={total_records}",
         flush=True,
     )

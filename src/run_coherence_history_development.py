@@ -15,8 +15,8 @@ PROTOCOL=ROOT/'configs/coherence_history_development.json'
 OUTPUT=ROOT/'results/coherence_history_development'
 SOURCES=['src/coherence_history_observer.py','src/run_coherence_history_development.py',
          'src/run_external_baseline_development.py','src/external_filter_observers.py',
-         'baseline/实验/src/error_aware_observer.py','baseline/实验/src/network_model.py',
-         'baseline/实验/src/numerics.py']
+         'baseline/experiment/src/error_aware_observer.py','baseline/experiment/src/network_model.py',
+         'baseline/experiment/src/numerics.py']
 
 
 def sha(path):

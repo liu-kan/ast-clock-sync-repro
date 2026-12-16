@@ -1,6 +1,6 @@
 {
   "status": "VALIDATION_SELECTION_COMPLETE",
-  "protocol_sha256": "223a9b738b903374a9ed6b496ced7ad8cabaae95720a8af1cbf2d309a48c24da",
+  "protocol_sha256": "4ebed67b252bbf60a0a353d7781fdf3d5cea133bbc9da8db9eb18b8543ebc2b1",
   "metrics_sha256": "66411f40e048adbe69ea04b6dbe9ca0036181ce4b21b05cbdd4e1575738ca331",
   "records_sha256": "12436d336e823759db18aa9cda30df2ad9a130de96fc633b47e935d8c8d982a4",
   "complete_numeric_replay_pass": true,

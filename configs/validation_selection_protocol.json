@@ -91,18 +91,18 @@
   "candidate_decision": "CHR and its one-round ablation are evaluated unchanged; no new variant or threshold may be designed from validation outcomes and then described as independent validation.",
   "seed_rule": "original seed; day integer = YYYYMMDD*10 + constellation code (GPS=1, Galileo=2, BDS3=3); repetition=0. Delay stream SeedSequence([experiment_seed,day_integer,rep,260]). Shared inputs across methods and network modes.",
   "frozen_source_sha256": {
-    "src/run_validation_selection.py": "b8fda6d60fb5841e53cca8dc78986bca63e10d815776b6e0d761e8332e8ca52d",
+    "src/run_validation_selection.py": "29a67b9b90183fa9a4ca0dcd123ab0b994aeabd2b5272588dc64b769dae414a1",
     "src/prepare_validation_products.py": "763043078f267288b471e2cbf3f61413973d1b92f4eb25654fc3f589e2e2ab65",
     "src/prepare_development_products.py": "c8573f53199245c9797a9077b57d645970ad0c54c7a41a7f5b20408fae826a07",
     "src/product_observations.py": "cf7bfe867d215d52ae0b90b7fe0bba043ec4818908468a71e7f5c57146cdb599",
     "src/dynamic_link_transport.py": "99dca020015e7a4e85da26c28a856f787815ba55635809b8dcbda94f26023f21",
     "src/link_scheduler.py": "75a8433ee76514340039438e53d08055351644afbaa8bd69392ce2ecda730f67",
-    "src/coherence_history_observer.py": "8b63fb41f579987f7ef7c9aece29aa4241d3a9746191d9885a974484a20270c8",
+    "src/coherence_history_observer.py": "a4743258fd9e1503a5c3343a28508decc28c02973c782254bb614a3434672219",
     "src/external_filter_observers.py": "c64cef84a4f34a1bea5dbb4f7652120ab688401680e5b5797ead927c8286bfe8",
-    "src/run_external_baseline_development.py": "ae0150f50247638e83ef2c84ec43c30a5644f1caa5e57941a110ff0496957e7f",
-    "baseline/实验/src/error_aware_observer.py": "895b9677e66db1b1e6a4b4b2f26516631587a3a84980e9912bc5ad475146da77",
-    "baseline/实验/src/network_model.py": "fb3d592cdc8901479d6794c80acc6c7c4711fe349bdf0be45a213d796101f8e4",
-    "baseline/实验/src/numerics.py": "d71a9f5cd580b2e2bb4c4b4714f5f8143ce770fb2858416a14436deb1a6fd6c0"
+    "src/run_external_baseline_development.py": "e99f29f74873a0262d4b4427602687dceb60d88eb838d40ad573bd2e53ebcece",
+    "baseline/experiment/src/error_aware_observer.py": "895b9677e66db1b1e6a4b4b2f26516631587a3a84980e9912bc5ad475146da77",
+    "baseline/experiment/src/network_model.py": "fb3d592cdc8901479d6794c80acc6c7c4711fe349bdf0be45a213d796101f8e4",
+    "baseline/experiment/src/numerics.py": "d71a9f5cd580b2e2bb4c4b4714f5f8143ce770fb2858416a14436deb1a6fd6c0"
   },
   "analysis_source_sha256": "26ce0c18d856d5d30b68bdbb663b13455ceada2d0335834665cf6c8784b6160f",
   "dependency_protocol_sha256": {

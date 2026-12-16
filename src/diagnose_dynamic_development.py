@@ -8,7 +8,7 @@ import argparse,csv,hashlib,json,sys
 import numpy as np
 
 ROOT=Path(__file__).resolve().parent.parent
-EXP=ROOT/'baseline/实验'
+EXP=ROOT/'baseline/experiment'
 sys.path.insert(0,str(EXP))
 sys.path.insert(0,str(EXP/'improvement'))
 from diagnostic_observer import run
