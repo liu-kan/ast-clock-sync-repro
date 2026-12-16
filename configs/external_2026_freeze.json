@@ -253,9 +253,9 @@
     "src/link_scheduler.py": "75a8433ee76514340039438e53d08055351644afbaa8bd69392ce2ecda730f67",
     "src/formal_study.py": "b5523fcae4dfe66cfbe750bf3a01368007c29658a91865662af95cc23abb01c4",
     "src/prepare_external_2026_products.py": "141f9a3bcec0307f12f6414ad46d158f365d740859b3bd678464a6246598fa03",
-    "baseline/实验/src/error_aware_observer.py": "895b9677e66db1b1e6a4b4b2f26516631587a3a84980e9912bc5ad475146da77",
-    "baseline/实验/src/network_model.py": "fb3d592cdc8901479d6794c80acc6c7c4711fe349bdf0be45a213d796101f8e4",
-    "baseline/实验/src/numerics.py": "d71a9f5cd580b2e2bb4c4b4714f5f8143ce770fb2858416a14436deb1a6fd6c0"
+    "baseline/experiment/src/error_aware_observer.py": "895b9677e66db1b1e6a4b4b2f26516631587a3a84980e9912bc5ad475146da77",
+    "baseline/experiment/src/network_model.py": "fb3d592cdc8901479d6794c80acc6c7c4711fe349bdf0be45a213d796101f8e4",
+    "baseline/experiment/src/numerics.py": "d71a9f5cd580b2e2bb4c4b4714f5f8143ce770fb2858416a14436deb1a6fd6c0"
   },
   "products_manifest_sha256": "50ddbfc2ee3b183fbc9dec010e77e1a139422ecc8a501a98b4c5632de2214fcb"
 }

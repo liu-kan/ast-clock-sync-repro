@@ -2,7 +2,7 @@
   "status": "PASS",
   "completed_utc": "2026-12-02T03:12:48.837034+00:00",
   "role": "reserved_test_extension",
-  "design_sha256": "3dab88af347ad6d2e7d64f97d885d12163fde7d6c8fefc4560d16654a8c5f060",
+  "design_sha256": "911adaf1ab75ec59e324358021d6f0902e2938ea2a604de198304164ee21180f",
   "constructive_observers_sha256": "bf348cffbc7ba656de0d6a9b4c4efb43d433e6d54c389f886a66476b8bd924e5",
   "run_extension_study_sha256": "1817dd20f75236524a1248919b774738ff54d885be6a7d2268e96726253db8c9",
   "metrics_sha256": "94ed2c233e29b425fa384a2a0221eb683bc8a7185a31bbc12c05a211b79caa29",

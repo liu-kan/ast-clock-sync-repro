@@ -37,9 +37,9 @@ def main():
         'src/link_scheduler.py',
         'src/formal_study.py',
         'src/prepare_external_2026_products.py',
-        'baseline/实验/src/error_aware_observer.py',
-        'baseline/实验/src/network_model.py',
-        'baseline/实验/src/numerics.py',
+        'baseline/experiment/src/error_aware_observer.py',
+        'baseline/experiment/src/network_model.py',
+        'baseline/experiment/src/numerics.py',
     ]
 
     freeze = {

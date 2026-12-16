@@ -14,7 +14,7 @@ CC BY 4.0 licenses above.
 | Material | License | Location |
 |---|---|---|
 | Original source code (Python/MATLAB scripts, configs, manifests) | MIT | `LICENSE` |
-| Original aggregate summary datasets | CC BY 4.0 | `results/`, `results_summary/` |
+| Original aggregate summary datasets | CC BY 4.0 | `results/`, `results_summary/`, `prior_sensitivity/results/` |
 | Original manuscript figures | CC BY 4.0 | `figures/Fig1.pdf`–`Fig9.pdf` |
 | Third-party GNSS products (IGS, CODE/AIUB, GFZ) | Provider terms; not redistributed | downloaded inputs only |
 | Publisher PDFs / externally sourced literature | Provider terms; not included | — |

@@ -3,7 +3,7 @@
   "role": "development_check",
   "input_records": 24,
   "outputs": 1320,
-  "design_sha256": "3dab88af347ad6d2e7d64f97d885d12163fde7d6c8fefc4560d16654a8c5f060",
+  "design_sha256": "911adaf1ab75ec59e324358021d6f0902e2938ea2a604de198304164ee21180f",
   "full_numeric_replay_pass": true,
   "metrics_sha256": "e14c9ef55ad600db2fcb6d225dd5cc900da06a9eadd45d49f1cd80f73e1f145b",
   "records_sha256": "45835c96607b253e1586146faebd9616208b705e8a5c39a5d939428cc47aca84",

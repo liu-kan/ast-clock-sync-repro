@@ -17,7 +17,7 @@ import sys
 import numpy as np
 
 _ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(_ROOT / 'baseline/实验'))
+sys.path.insert(0, str(_ROOT / 'baseline/experiment'))
 from src.network_model import weights, laplacian
 from src.numerics import eigvalsh, connected_components
 from external_filter_observers import scalar_update
@@ -277,7 +277,7 @@ def _run_core(obs, cfg, method='bdsr', *, compute_spectral=False):
                     sign_b = sign[fresh_buf]
                     age_b = age[fresh_buf]
                     ks_b = buf_k[es_b]
-                    order = np.argsort(-ks_b)
+                    order = np.argsort(-ks_b, kind='stable')  # stable for equal timestamps on every CPU; frozen copy in src/frozen_historical/
                     es_b, sign_b, age_b, ks_b = es_b[order], sign_b[order], age_b[order], ks_b[order]
                     evote = sign_b * buf_change_sign[es_b]
                     if evote[0] == 0:

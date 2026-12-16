@@ -342,7 +342,7 @@
   "candidate_policy": "One fixed three-round CHR candidate and its one-round ablation; no variant, parameter or seed may be changed after viewing reserved outcomes.",
   "source_sha256": {
     "src/formal_study.py": "b5523fcae4dfe66cfbe750bf3a01368007c29658a91865662af95cc23abb01c4",
-    "src/register_final_study.py": "ac9e292b40bf19c9d26ebecd92004627ad863df9be2ce2184881437a1a2d2b78",
+    "src/register_final_study.py": "d3f3350330fa062e7533c29982e89e531ce49ba34a6ac7097375cd15336660e2",
     "src/prepare_final_products.py": "eff819a8992337486a82fe9bba60cf3f4732632502b083b29751e4f10db15de0",
     "src/run_final_study.py": "7faab8b6dac6cbe993a110e0ae6faabe0632b1f940484eaf7958d86b58174243",
     "src/summarize_final_study.py": "3479c98821805b72bb7142743e456409fb8819ab508d7cbeda8012acf454b091",
@@ -351,22 +351,22 @@
     "src/product_observations.py": "cf7bfe867d215d52ae0b90b7fe0bba043ec4818908468a71e7f5c57146cdb599",
     "src/dynamic_link_transport.py": "99dca020015e7a4e85da26c28a856f787815ba55635809b8dcbda94f26023f21",
     "src/link_scheduler.py": "75a8433ee76514340039438e53d08055351644afbaa8bd69392ce2ecda730f67",
-    "src/run_dynamic_development.py": "d8c1136fd20232b762a7b8ab2c2470f7a17a1eec63c6ae3dfeeb007476945eb6",
-    "src/run_validation_selection.py": "b8fda6d60fb5841e53cca8dc78986bca63e10d815776b6e0d761e8332e8ca52d",
-    "src/run_external_baseline_development.py": "ae0150f50247638e83ef2c84ec43c30a5644f1caa5e57941a110ff0496957e7f",
+    "src/run_dynamic_development.py": "cef594daf841ee5294f66576be7a59a767029fdcc3fa7522d8b26e5acfb135e1",
+    "src/run_validation_selection.py": "29a67b9b90183fa9a4ca0dcd123ab0b994aeabd2b5272588dc64b769dae414a1",
+    "src/run_external_baseline_development.py": "e99f29f74873a0262d4b4427602687dceb60d88eb838d40ad573bd2e53ebcece",
     "src/external_filter_observers.py": "c64cef84a4f34a1bea5dbb4f7652120ab688401680e5b5797ead927c8286bfe8",
-    "src/coherence_history_observer.py": "8b63fb41f579987f7ef7c9aece29aa4241d3a9746191d9885a974484a20270c8",
-    "baseline/实验/src/error_aware_observer.py": "895b9677e66db1b1e6a4b4b2f26516631587a3a84980e9912bc5ad475146da77",
-    "baseline/实验/src/network_model.py": "fb3d592cdc8901479d6794c80acc6c7c4711fe349bdf0be45a213d796101f8e4",
-    "baseline/实验/src/numerics.py": "d71a9f5cd580b2e2bb4c4b4714f5f8143ce770fb2858416a14436deb1a6fd6c0"
+    "src/coherence_history_observer.py": "a4743258fd9e1503a5c3343a28508decc28c02973c782254bb614a3434672219",
+    "baseline/experiment/src/error_aware_observer.py": "895b9677e66db1b1e6a4b4b2f26516631587a3a84980e9912bc5ad475146da77",
+    "baseline/experiment/src/network_model.py": "fb3d592cdc8901479d6794c80acc6c7c4711fe349bdf0be45a213d796101f8e4",
+    "baseline/experiment/src/numerics.py": "d71a9f5cd580b2e2bb4c4b4714f5f8143ce770fb2858416a14436deb1a6fd6c0"
   },
   "dependency_sha256": {
     "configs/dynamic_development_protocol.json": "98d48782e2cc4f2e7feee7a9436c1a80fadf123bcbf3541ebbe257c8350719b7",
     "configs/external_baseline_development.json": "c846aba4dd0cf48f8e83d8cfd4686d5b3ea282f9365ae04495394783cf4d102d",
     "configs/coherence_history_development.json": "253ff27ccf9c2e3d1ac436dfbcc8c1cc473b06398e41750178f221bac44003c5",
-    "configs/validation_selection_protocol.json": "223a9b738b903374a9ed6b496ced7ad8cabaae95720a8af1cbf2d309a48c24da",
+    "configs/validation_selection_protocol.json": "4ebed67b252bbf60a0a353d7781fdf3d5cea133bbc9da8db9eb18b8543ebc2b1",
     "configs/dataset_manifest.csv": "e4bae632e8f9b9d0cf556655b8c3ce252c674deb882fec1cb6159bc3f2a6766a",
-    "results/validation_selection/selection.json": "ed96bdaac4812d75add23b88c5151bca824d2092cf12a297637013ef55326aaa",
-    "results/validation_selection/verification.json": "a6230474591ccfbf099d2a5950aa19ebb8dbeda6cceb2ea279ed012b63c701f3"
+    "results/validation_selection/selection.json": "cb924eefb88a158d63b334912d75012a7fd0e8989b97fcc5cf5c5254470cf26e",
+    "results/validation_selection/verification.json": "ecc527e072204c7b9c290e87e57d10b23bd96adc087d8387d8df52a707decd8c"
   }
 }
