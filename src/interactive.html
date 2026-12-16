@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inter-satellite clock synchronization | Interactive figures</title>
+<style>
+{{CHART_FONTS}}
+:root { color-scheme:light; --ink:#1d2438; --blue:#164d83; --line:#d4ddeb; }
+* { box-sizing:border-box }
+body { margin:0 auto; max-width:1120px; padding:18px 22px; font:16px/1.45 system-ui,sans-serif; color:var(--ink) }
+header { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--line) }
+header b { margin-right:auto; font-size:15px; letter-spacing:.01em }
+nav { display:flex; align-items:center; gap:5px }
+button, select { background:white; color:var(--blue); font:inherit; font-size:15px; font-weight:600; border:1px solid #a8b9cd; padding:6px 10px; border-radius:5px; cursor:pointer; min-height:38px }
+button:hover, select:hover, button[aria-pressed="true"] { background:#ecf5fc }
+button:focus-visible, select:focus-visible, a:focus-visible { outline:3px solid #b57814; outline-offset:2px }
+h1 { margin:16px 0 2px; font-size:clamp(19px,2.5vw,24px); line-height:1.24 }
+p { margin:5px 0; font-size:15px }
+a { color:var(--blue); text-underline-offset:3px }
+#guide { color:#455573; font-size:14px; margin:7px 0 12px }
+#scroll { overflow:auto; padding:0; margin:0; width:100% }
+#wrap { position:relative; margin:0 auto; overflow:hidden }
+#chart { position:absolute; inset:0 auto auto 0; transform-origin:0 0 }
+#chart, #chart * { box-sizing:content-box }
+footer { border-top:1px solid var(--line); margin-top:12px; padding-top:10px; font-size:13px; color:#455573; display:flex; gap:8px 18px; flex-wrap:wrap; align-items:baseline }
+footer span { margin-right:auto } summary { cursor:pointer } pre { white-space:pre-wrap; overflow-wrap:anywhere }
+@media (max-width:640px) { body { padding:10px } header { gap:6px } header b { width:100% } }
+@media print { header,footer,#guide { display:none } body { padding:0 } #scroll { overflow:visible } }
+</style>
+</head>
+<body>
+<header>
+  <b>Inter-satellite clock synchronization</b>
+  <nav aria-label="Figure navigation">
+    <button type="button" id="prev" aria-label="Previous figure">←</button>
+    <select id="pick" aria-label="Choose a figure"></select>
+    <button type="button" id="next" aria-label="Next figure">→</button>
+  </nav>
+  <button type="button" id="zoom" aria-pressed="false">Enlarge</button>
+</header>
+<main>
+  <h1 id="title" aria-live="polite">Interactive figures</h1>
+  <p id="caption"></p>
+  <p id="guide">Hover over a data point or table cell to inspect its value. Use the arrow buttons to change figures.</p>
+  <noscript>Open this file in a browser with JavaScript enabled. The nine vector PDFs are in the figures directory of the repository.</noscript>
+  <div id="scroll" tabindex="0" role="region" aria-labelledby="title" aria-describedby="caption">
+    <div id="wrap"><div id="chart"></div></div>
+  </div>
+</main>
+<footer>
+  <span>Figures and data © 2027 WUST · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+  <a id="link" href="#Fig1">Link to figure</a>
+  <a href="https://github.com/nulqdt/ast-clock-sync-repro">Source code and data</a>
+  <details><summary>Plotly.js license</summary><pre>{{PLOTLY_LICENSE}}</pre></details>
+  <details><summary>DejaVu Sans license</summary><pre>{{FONT_LICENSE}}</pre></details>
+</footer>
+<script>{{PLOTLY_JS}}</script>
+<script>
+'use strict';
+const data={{FIGURES}};
+const notes=[
+  ['Study design and method selection','The diagram separates the 2025 study, the independent 2026 tests and the subsequent analyses.'],
+  ['Clock drift and the Galileo case study','Panel (b) tracks satellite E16 on 10 July 2025. The E14/E11 pair defines the drift pattern examined in the intervention.'],
+  ['Response to a clock jump and bounds on propagation error','The fine dotted lines mark the jump at 2 h. At age τ = 8, a single candidate makes the mean and 95th percentile identical. Panel (c) lists that observation separately.'],
+  ['Performance on the 2025 reserved dates','The comparison covers eleven methods and eight scenarios. The networks differ in link availability and scheduling capacity.'],
+  ['Component ablation and parameter sensitivity','Development and validation results show how the recovery rule, Huber threshold and other parameters affect tracking.'],
+  ['Constrained links and switching','The panels compare link schedules, drift estimation, switching transients and the treatment of delayed measurements.'],
+  ['Independent validation on 20 dates in 2026','The panels show variation across dates, randomized faults, paired confidence intervals and agreement between years.'],
+  ['Continuous tracking and clock-product sensitivity','The time deviation in panel (b) measures relative tracking errors over the final 12 h. It excludes the common constellation clock offset.'],
+  ['Reliability and computational cost','The reliability metrics use the 2026 tests. The resource estimates come from the 2025 host-computer benchmark.']
+];
+const get=id=>document.getElementById(id);
+const pick=get('pick'), chart=get('chart'), frame=get('scroll'), wrap=get('wrap');
+const keys=Object.keys(data);
+keys.forEach((key,i)=>pick.add(new Option('Figure '+(i+1),key)));
+let enlarged=false;
+function fit() {
+  const a=data[pick.value].layout;
+  const width=enlarged?Math.max(1260,frame.clientWidth*1.35):frame.clientWidth;
+  const scale=width/a.width;
+  chart.style.transform='scale('+scale+')';
+  wrap.style.width=width+'px';
+  wrap.style.height=Math.ceil(a.height*scale)+'px';
+}
+function show(key) {
+  pick.value=keys.includes(key)?key:keys[0];
+  const i=pick.selectedIndex, a=data[pick.value], hash='#'+pick.value;
+  get('title').textContent='Figure '+(i+1)+'. '+notes[i][0];
+  get('caption').textContent=notes[i][1];
+  get('link').href=hash;
+  get('guide').textContent=(i===0?'':'Hover over a data point or table cell to inspect its value. ')+
+      'Use the arrow buttons to change figures.';
+  document.title=get('title').textContent+' | Inter-satellite clock synchronization';
+  frame.scrollLeft=0;
+  fit();
+  Plotly.newPlot(chart,a.data,a.layout,{displayModeBar:false,scrollZoom:false,responsive:false,mathjax:false});
+  try { history.replaceState(null,'',hash); } catch (e) { /* Some file viewers disable history. */ }
+}
+function step(d) { show(keys[(pick.selectedIndex+d+keys.length)%keys.length]); }
+pick.onchange=()=>show(pick.value);
+get('prev').onclick=()=>step(-1);
+get('next').onclick=()=>step(1);
+get('zoom').onclick=()=>{
+  enlarged=!enlarged;
+  get('zoom').setAttribute('aria-pressed',String(enlarged));
+  get('zoom').textContent=enlarged?'Fit width':'Enlarge';
+  fit();
+};
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+window.addEventListener('resize',fit);
+// Plotly measures labels on first draw. Wait for both weights to avoid fallback metrics.
+const start=()=>show(location.hash.slice(1));
+if (document.fonts && document.fonts.load) {
+  Promise.all([400,700].map(w=>document.fonts.load(w+' 16px "DejaVu Sans"'))).then(start,start);
+} else { start(); }
+</script>
+</body>
+</html>

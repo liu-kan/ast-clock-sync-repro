@@ -3,7 +3,9 @@
 # preventing Windows core.autocrlf=true from introducing CRLF on checkout.
 * text=auto eol=lf
 *.py text eol=lf
-*.m text eol=lf
+*.html text eol=lf
+# Generated and self-contained, including a minified Plotly.js distribution.
+docs/index.html -diff
 *.csv text eol=lf
 *.json text eol=lf
 *.yaml text eol=lf

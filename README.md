@@ -6,24 +6,30 @@ This repository provides the simulation source code, frozen experimental protoco
 
 - Repository: https://github.com/nulqdt/ast-clock-sync-repro
 - DOI: https://doi.org/10.5281/zenodo.24902926
+- **Interactive figures (Plotly)** — [Figures 1–9](https://nulqdt.github.io/ast-clock-sync-repro/) · [Figure 3](https://nulqdt.github.io/ast-clock-sync-repro/#Fig3) · [Offline file](docs/index.html)
+- **Manuscript figures (Matplotlib)** — [Nine vector PDFs](figures/) · [Rebuild instructions](#regenerating-figures)
+
+The online links target the GitHub Pages edition. For this exact checkout, open `docs/index.html` locally in a browser. If Pages is unavailable, download the file from GitHub using **Download raw file**. The viewer includes the figure data, Plotly.js and the DejaVu Sans glyphs used in the plots and works without a network connection.
 
 ## Software Requirements
 
 - **Python**: CPython 3.11+ (validated under CPython 3.13.9) with `numpy`, `scipy`, and `pandas` (`requirements.txt`).
-- **MATLAB**: MATLAB R2024b (optional; used only to regenerate publication figures from the frozen summary CSV tables).
+- **Optional figure tools** — Matplotlib for the published PDFs and Plotly for the interactive HTML. Install [requirements-figures.txt](requirements-figures.txt) only to regenerate figures. Viewing the supplied files requires no Python environment.
 
 All file paths in the source scripts resolve relative to this repository root.
 
 ## Directory Layout
 
 - `configs/` — Frozen experimental protocols, split definitions, parameter-selection criteria, and SHA-256 source/dependency digests (`final_study_design.json`, `final_study_freeze.json`).
-- `src/` — Python simulation, product-preparation, mechanism-attribution, statistical-summary, and verification scripts, plus copies of the MATLAB figure scripts.
+- `src/` — Python simulation, product-preparation, mechanism-attribution, statistical-summary, verification and figure-generation scripts.
 - `baseline/` — Core phase–drift observer modules referenced by the locked SHA-256 study design.
 - `results_summary/` — Consolidated primary summary CSV tables, paired bootstrap intervals, verification receipts, and `Data_Manifest.csv` for direct inspection.
 - `results/` — Complete structured summary CSVs and verification JSON receipts consumed by the statistical and figure scripts.
 - `reports/Data_Manifest.csv` — Official URLs, target relative paths, byte lengths, and SHA-256 checksums for all required IGS, CODE, and GFZ input products.
 - `prior_sensitivity/` — Post hoc clock-prior sensitivity analysis of Supplementary Section S20, added after the 2026-12-03 freeze and not part of the frozen protocol: scripts, broadcast-navigation manifest, per-run outputs and the data behind Tables S22–S25 (`prior_sensitivity/README.md`).
-- `figures/` — Final publication figure PDFs (`Fig1.pdf`–`Fig9.pdf`). Superseded v1 figure outputs and legacy scripts are retained in the private archive, not in this public package.
+- `figures/` — Matplotlib vector PDFs for the nine manuscript figures.
+- `docs/index.html` — Self-contained Plotly companion for the same nine figures.
+- `licenses/` — Font and Plotly.js license notices.
 
 ## Cloning and Environment Setup
 
@@ -180,22 +186,40 @@ A numerical replay additionally needs the prepared 2025 and 2026 products, the C
 
 ## Regenerating Figures
 
-In MATLAB R2024b, run `src/render_v2_figures.m` (`render_v2_figures`) from the package root (`src/` on path) to generate the current manuscript Figures 1–9 (`Fig1.pdf`–`Fig9.pdf`) directly into `figures/` using public `results_summary/` CSVs without requiring internal archive paths:
+From the repository root, the following commands rebuild the nine Matplotlib vector PDFs in `figures/` and the Plotly page in `docs/index.html`. Both use the same tables in `results_summary/` and `results/`. No orbit products, previously exported graphics, browser installation or replay of the simulations are required for rendering.
 
-```matlab
-addpath('src');
-render_v2_figures;
+```sh
+python -m pip install -r requirements-figures.txt
+python src/render_figures.py --engine both
+python src/test_figures.py
 ```
+
+To inspect the output in a separate directory, use `--out build`. To regenerate one format or inspect the other study figures, use the appropriate command below.
+
+```sh
+# Manuscript PDFs only, at the original 164 mm placement width
+python src/render_figures.py
+# Standalone interactive page only
+python src/render_figures.py --engine html
+# Paper figures for Word and print, including 600 dpi PNGs and editable SVGs
+python src/render_figures.py --formats pdf png svg --dpi 600 --out build
+# All nine main figures and seven earlier study/diagnostic figures
+python src/render_figures.py --suite all --out build
+```
+
+The last command puts the seven additional plots in `build/figures/diagnostics/`. They are excluded from the online manuscript edition. The renderer checks axis ranges, numerical traces and labels across the two representations. The PDF and HTML may use different colours. Figure 3(a,b) uses fine ochre dots at 2 h. Figure 3(c) lists the single age-8 candidate separately because its mean and 95th percentile coincide.
+
+For online publication, the GitHub Pages project site uses the [`docs/` folder](docs/) of the publication branch as its [publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). The fragment `#Fig1` through `#Fig9` selects a figure. The prebuilt HTML file can also be served unchanged on a static web server.
 
 Manuscript figure correspondence (`Fig1.pdf`–`Fig9.pdf`):
 - **Figure 1**: `Fig1.pdf` — Time-isolated 2025/2026 verification architecture, coordinated quorum-gated `BDSR-Async+` framework, and post-confirmatory extensions
-- **Figure 2**: `Fig2.pdf` — Reference-clock-product-driven drift-dipole regimes across 12 dates, nominal E14/E11 collapse, and semi-synthetic Galileo interventions
-- **Figure 3**: `Fig3.pdf` — Theoretical verification: post-jump phase contraction, drift contraction with joint reset, and Theorem 2 lag error bounds with per-age sample counts (`n = 1` non-representative boundary at `tau = 8`)
+- **Figure 2**: `Fig2.pdf` — Reference-clock-product-driven drift-dipole regimes across 12 dates, nominal error at E16 on 10 July 2025, and Galileo interventions on the E14/E11 drift pair
+- **Figure 3**: `Fig3.pdf` — Implementation checks of post-jump phase contraction, drift contraction with joint reset, and Theorem 2 lag error bounds with per-age sample counts (`n = 1` non-representative boundary at `tau = 8`)
 - **Figure 4**: `Fig4.pdf` — 2025 reserved-set comparison across all 11 methods (`T0` confirmation, mixed-stress RMSE, 8-scenario heatmap across `Normal`/`Het-5`/`Step`/`Freq`/`Bias-5s`/`Burst`/`Blk-70%`/`Mixed`, `T1/4` attainment)
 - **Figure 5**: `Fig5.pdf` — Non-monotonic Dev/Val component ablation, sensitivity to Huber threshold `kappa`, and parameter sensitivity plateaus
 - **Figure 6**: `Fig6.pdf` — Constrained scheduling (`T1/1`, `T2/4`, `T2/1`), state-memory vs. finite differences, coordinated vs. post-confirmatory LWW-Bitset switching & bumpless handoff (`Step` vs. `Mixed`), and causal OOSM sensitivity
 - **Figure 7**: `Fig7.pdf` — 2026 independent 20-date generalization across months, randomized multi-faults, hierarchical bootstrap 95% CIs (`Step`/`Mixed`/`Norm`), and 2025–2026 consistency
-- **Figure 8**: `Fig8.pdf` — 24-hour continuous tracking stability, overlapping `TDEV(tau)` up to 7,200 s, and 6-date CODE vs. GFZ cross-center sensitivity
+- **Figure 8**: `Fig8.pdf` — 24-hour continuous tracking stability, overlapping `TDEV(tau)` of relative tracking errors over the final 12 hours up to 7,200 s, and 6-date CODE vs. GFZ cross-center sensitivity
 - **Figure 9**: `Fig9.pdf` — 2026 aerospace reliability (`worst-node p95`, outage duration, unconditional re-loss, drift RMSE) and 2025 host-PC CPython compute/RAM budget (not flight HW)
 
 ## Third-Party Dataset Redistribution and Terms Audit
@@ -217,7 +241,7 @@ Each external dataset was audited individually on **2026-12-06** (no account reg
 ## License and License Boundaries
 
 - **Original source code**: Released under the **MIT License** (see [`LICENSE`](LICENSE)).
-- **Original summary datasets and figures**: Original aggregate summary tables (`results/`, `results_summary/`) and original manuscript figures (`figures/Fig1.pdf`–`Fig9.pdf`) are released under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)** (`https://creativecommons.org/licenses/by/4.0/`).
+- **Original summary datasets and figures**: Original aggregate summary tables (`results/`, `results_summary/`) and original manuscript graphics in the PDFs and interactive viewer are released under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)** (`https://creativecommons.org/licenses/by/4.0/`).
 - **Third-party data boundary**: Third-party GNSS products (IGS, CODE/AIUB, GFZ), publisher PDFs, and any other externally sourced materials remain governed solely by their respective provider terms and are **not** covered by the MIT or CC BY 4.0 licenses above.
 
 > See [`NOTICES.md`](NOTICES.md) for the exact scope of each license and the third-party notice.

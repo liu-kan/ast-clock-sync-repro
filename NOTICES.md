@@ -13,9 +13,11 @@ CC BY 4.0 licenses above.
 
 | Material | License | Location |
 |---|---|---|
-| Original source code (Python/MATLAB scripts, configs, manifests) | MIT | `LICENSE` |
+| Original source code (Python scripts, viewer template, configs, manifests) | MIT | `LICENSE` |
 | Original aggregate summary datasets | CC BY 4.0 | `results/`, `results_summary/`, `prior_sensitivity/results/` |
-| Original manuscript figures | CC BY 4.0 | `figures/Fig1.pdf`–`Fig9.pdf` |
+| Original manuscript figures | CC BY 4.0 | `figures/Fig1.pdf`–`Fig9.pdf` and the graphics in `docs/index.html` |
+| Plotly.js embedded in the standalone viewer | MIT, with bundled notices retained | [Plotly.js license](licenses/Plotly-js-MIT.txt) and `docs/index.html` |
+| DejaVu Sans font subsets embedded in the PDFs and the standalone viewer | Bitstream Vera and applicable font notices | [Font license](licenses/DejaVu-Sans.txt) |
 | Third-party GNSS products (IGS, CODE/AIUB, GFZ) | Provider terms; not redistributed | downloaded inputs only |
 | Publisher PDFs / externally sourced literature | Provider terms; not included | — |
 
@@ -24,6 +26,8 @@ The root `LICENSE` file contains the MIT text and applies to the original source
 CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 
 Third-party GNSS products are not redistributed in this repository. See README Part B for the official download and preparation workflow.
+
+The published PDFs are generated with Matplotlib. The interactive figures use Plotly.js. The original data and graphics in the viewer carry the same attribution as the print figures. The embedded library and font software retain their respective licenses.
 
 ## Verification scope
 

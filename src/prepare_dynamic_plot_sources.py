@@ -1,4 +1,4 @@
-"""Export already computed diagnostic traces to a standard MATLAB CSV input."""
+"""Export already computed diagnostic traces to CSV for the Matplotlib figures."""
 from pathlib import Path
 import csv,hashlib,json
 import numpy as np
