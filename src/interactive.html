@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Inter-satellite clock synchronization | Interactive figures</title>
+<title>Correction suppression in satellite clock observers | Interactive figures</title>
 <style>
 {{CHART_FONTS}}
 :root { color-scheme:light; --ink:#1d2438; --blue:#164d83; --line:#d4ddeb; }
@@ -31,7 +31,8 @@ footer span { margin-right:auto } summary { cursor:pointer } pre { white-space:p
 </head>
 <body>
 <header>
-  <b>Inter-satellite clock synchronization</b>
+  <b>Correction suppression in satellite clock observers</b>
+  <a href="recovery.html">Explore Theorem 1</a> <a href="hold.html">Change the recovery criterion</a>
   <nav aria-label="Figure navigation">
     <button type="button" id="prev" aria-label="Previous figure">←</button>
     <select id="pick" aria-label="Choose a figure"></select>
@@ -43,7 +44,7 @@ footer span { margin-right:auto } summary { cursor:pointer } pre { white-space:p
   <h1 id="title" aria-live="polite">Interactive figures</h1>
   <p id="caption"></p>
   <p id="guide">Hover over a data point or table cell to inspect its value. Use the arrow buttons to change figures.</p>
-  <noscript>Open this file in a browser with JavaScript enabled. The nine vector PDFs are in the figures directory of the repository.</noscript>
+  <noscript>Open this file in a browser with JavaScript enabled. The ten vector PDFs are in the figures directory of the reproducibility package.</noscript>
   <div id="scroll" tabindex="0" role="region" aria-labelledby="title" aria-describedby="caption">
     <div id="wrap"><div id="chart"></div></div>
   </div>
@@ -51,7 +52,7 @@ footer span { margin-right:auto } summary { cursor:pointer } pre { white-space:p
 <footer>
   <span>Figures and data © 2027 WUST · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
   <a id="link" href="#Fig1">Link to figure</a>
-  <a href="https://github.com/nulqdt/ast-clock-sync-repro">Source code and data</a>
+  <a href="https://github.com/nulqdt/ast-clock-sync-repro">Study repository</a>
   <details><summary>Plotly.js license</summary><pre>{{PLOTLY_LICENSE}}</pre></details>
   <details><summary>DejaVu Sans license</summary><pre>{{FONT_LICENSE}}</pre></details>
 </footer>
@@ -60,15 +61,46 @@ footer span { margin-right:auto } summary { cursor:pointer } pre { white-space:p
 'use strict';
 const data={{FIGURES}};
 const notes=[
-  ['Study design and method selection','The diagram separates the 2025 study, the independent 2026 tests and the subsequent analyses.'],
-  ['Clock drift and the Galileo case study','Panel (b) tracks satellite E16 on 10 July 2025. The E14/E11 pair defines the drift pattern examined in the intervention.'],
-  ['Response to a clock jump and bounds on propagation error','The fine dotted lines mark the jump at 2 h. At age τ = 8, a single candidate makes the mean and 95th percentile identical. Panel (c) lists that observation separately.'],
-  ['Performance on the 2025 reserved dates','The comparison covers eleven methods and eight scenarios. The networks differ in link availability and scheduling capacity.'],
-  ['Component ablation and parameter sensitivity','Development and validation results show how the recovery rule, Huber threshold and other parameters affect tracking.'],
-  ['Constrained links and switching','The panels compare link schedules, drift estimation, switching transients and the treatment of delayed measurements.'],
-  ['Independent validation on 20 dates in 2026','The panels show variation across dates, randomized faults, paired confidence intervals and agreement between years.'],
-  ['Continuous tracking and clock-product sensitivity','The time deviation in panel (b) measures relative tracking errors over the final 12 h. It excludes the common constellation clock offset.'],
-  ['Reliability and computational cost','The reliability metrics use the 2026 tests. The resource estimates come from the 2025 host-computer benchmark.']
+ [
+  "Study design and output selection",
+  "The historical benchmark, the held-out dates and the subsequent tests answer different questions. Only track selection uses the smoothed network-wide statistic."
+ ],
+ [
+  "Frequency contrasts and the Galileo example",
+  "Panel (b) shows E16 on 10 July 2025. The E14 and E11 interventions change the forcing of the whole network. These product patterns do not establish a satellite malfunction."
+ ],
+ [
+  "Jump response and the propagation bound",
+  "Fine dotted lines mark the jump at 2 h. At age τ = 8 there is a single candidate. Its mean and 95th percentile coincide and are shown separately."
+ ],
+ [
+  "Reserved dates in 2025",
+  "Eleven estimators face the same inputs within each setting. The networks differ in their link schedules and contact capacity."
+ ],
+ [
+  "Ablation and sensitivity",
+  "Development and validation runs isolate changes in the offset scale, precision weights and release rule."
+ ],
+ [
+  "Contact limits and switching",
+  "The fixed schedules and the within-record transitions test different uses of edge memory. The delayed-packet arm is a sensitivity test."
+ ],
+ [
+  "Twenty held-out dates in 2026",
+  "Compound results use the corrected burst transition. Intervals use paired date resampling. Runs on a date share the reference products."
+ ],
+ [
+  "Long windows and clock products",
+  "Panel (b) shows time deviation of the centred estimation residual on the final 12 h. It excludes common clock motion. The six matched dates exclude 10 February."
+ ],
+ [
+  "Tracking and host-computer costs",
+  "Post-confirmation exceedance in (b) uses all runs as its denominator. The cost measurements in (d) are from the 2025 host benchmark."
+ ],
+ [
+  "Correction suppression and recovery",
+  "Panel (a) uses CODE. The GFZ and ESA final clock files omit E14 on this date. Full-product interventions and a same-state recomputation probe the effect of historical weighting. The controlled offsets use a service-screened Galileo roster. In (e) and (f) the same contact can repeat. In (f), λ = 0 removes the entire fixed model and λ = 1 leaves the input uncompensated. The oracle uses unavailable truth. The restricted rule updates the increment only at gaps of 3–20 epochs."
+ ]
 ];
 const get=id=>document.getElementById(id);
 const pick=get('pick'), chart=get('chart'), frame=get('scroll'), wrap=get('wrap');
@@ -91,7 +123,7 @@ function show(key) {
   get('link').href=hash;
   get('guide').textContent=(i===0?'':'Hover over a data point or table cell to inspect its value. ')+
       'Use the arrow buttons to change figures.';
-  document.title=get('title').textContent+' | Inter-satellite clock synchronization';
+  document.title=get('title').textContent+' | Correction suppression in satellite clock observers';
   frame.scrollLeft=0;
   fit();
   Plotly.newPlot(chart,a.data,a.layout,{displayModeBar:false,scrollZoom:false,responsive:false,mathjax:false});

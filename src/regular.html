@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When does link history delay recovery? · Theorem 1</title>
+<style>
+:root{color-scheme:light;--ink:#142c40;--dim:#425c71;--blue:#155a97;--rust:#b44321;--hair:#ccd9e3;--wash:#f2f6f9;--good:#146340}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 24px 24px;max-width:1160px;background:white;color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--blue);text-underline-offset:3px}
+header,footer,.row,.pair,.controls,.options{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+header,footer{font-size:14px;padding:15px 0;border-bottom:1px solid var(--hair)}
+header strong,.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+h1{font-size:clamp(26px,3vw,37px);line-height:1.2;margin:24px 0 9px;letter-spacing:-.028em}
+p{margin:6px 0 15px;max-width:86ch}
+.intro{color:var(--dim);margin-bottom:20px}
+.controls{display:grid;grid-template-columns:minmax(230px,1fr) minmax(260px,1.4fr) auto;gap:24px;align-items:end;background:var(--wash);border-top:2px solid var(--ink);padding:16px 18px}
+.select{display:grid;gap:7px}
+label,.small{font-size:14px;font-weight:600}
+button,input,select{font:inherit;color:var(--ink);height:40px}
+button,input[type=number],select{border:1px solid #9eb2c3;border-radius:5px;background:white;padding:6px 10px}
+select{width:100%;font-size:15px}
+button{cursor:pointer;font-size:14px;font-weight:600}
+button:hover{border-color:var(--ink);background:#e8f1f6}
+:focus-visible{outline:3px solid #3378ba;outline-offset:3px}
+input[type=number]{width:103px;font-size:17px}
+input[type=range]{flex:1;width:100%;min-width:82px;margin:0;accent-color:var(--blue)}
+.options{gap:8px;justify-content:flex-start}
+.options button{height:31px;font-size:13px;font-weight:500;padding:3px 9px}
+.examples{margin:13px 0 18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:24px}
+.arm{padding:13px 3px 9px;border-top:3px solid var(--blue)}
+.arm:nth-child(2){border-top:3px dashed var(--rust)}
+.arm strong{font-size:17px}
+.status{display:inline-block;font-weight:700;letter-spacing:.01em;color:#a03315;font-size:14px}
+.status.met{color:var(--good)}
+.stats{display:flex;gap:13px;justify-content:space-between;margin-top:9px}
+.stats span{display:block;font-size:13px;color:var(--dim)}
+.stats b{font-size:clamp(15px,1.7vw,19px);font-weight:600}
+.kind{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--hair);padding-top:14px;margin-top:10px}
+.kind select{width:auto;max-width:100%;min-width:160px}
+.key{font-size:14px;font-weight:600}
+.key i{display:inline-block;width:24px;vertical-align:.27em;border-top:3px solid var(--blue);margin-right:6px}
+.key i:last-of-type{margin-left:14px;border-top:3px dashed var(--rust)}
+#figure{height:clamp(290px,38vh,420px);width:100%}
+#note{font-size:14px;color:var(--dim);max-width:none}
+#interpret{font-size:16px;font-weight:500;margin:9px 0 4px}
+details{border-top:1px solid var(--hair);margin-top:14px;padding:12px 0;font-size:15px}
+summary{cursor:pointer;color:var(--blue);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+td,th{text-align:center;border-bottom:1px solid var(--hair);padding:8px 10px}
+th{background:var(--wash)}
+tr[data-selected="yes"]{background:#ebf8f3;font-weight:600}
+td button{height:30px;padding:4px 9px}
+.scroller{overflow-x:auto}
+footer{border:0;border-top:1px solid var(--hair);color:var(--dim)}
+footer details{margin:0;border:0;padding:0}
+pre{max-width:100%;white-space:pre-wrap;font-size:12px}
+@media(max-width:820px){.controls{grid-template-columns:1fr 1fr;gap:12px}.controls button{grid-column:1/-1;justify-self:start;height:30px;padding:2px 10px}.stats{flex-wrap:wrap}}
+@media(max-width:670px){body{padding:0 14px 12px}.pair,.controls{grid-template-columns:1fr;gap:10px}.controls{padding:12px}.stats{gap:7px;margin-top:5px}.arm{padding:8px 0 3px}.key{font-size:13px}.kind select{width:100%}.intro{font-size:15px}.options{gap:6px}.stats span{font-size:12px}.arm strong{font-size:16px}}
+@media print{.options,#reset,header a,footer details{display:none}main{break-inside:auto}#figure{height:320px}.arm{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><strong>Satellite clock synchronization &nbsp; / &nbsp; Theorem 1</strong><a href="hold.html">Change the recovery criterion</a><a href="index.html#Fig10">Back to Figure 10</a></header>
+<main>
+<h1>When does link history delay recovery?</h1>
+<p class="intro">Two equally sized groups start with the same phase. Their clocks gain and lose equal amounts each epoch. Change the difference between the groups or move a contact across the boundary. Both observers receive exact measurements on the same fixed graph.</p>
+<noscript>JavaScript is needed for the interactive model. See Table S10a in the supplementary material for the verified bounds.</noscript>
+<section class="controls" aria-label="Experiment controls">
+<div class="select"><label for="graph">Contacts per node</label><select id="graph">{{OPTIONS}}</select></div>
+<div class="select"><label for="amount">Difference between groups (ns per 30 s)</label>
+<div class="row"><input id="offset" type="range" min="0" max="24" step="0.001" value="6" aria-label="Difference between groups in ns per 30 seconds"><input type="number" min="0" max="24" step="0.001" id="amount" value="6.000" inputmode="decimal"></div></div>
+<button type="button" id="reset">Reset</button>
+</section>
+<div class="row examples">
+<div class="options">
+<span class="small">Compare</span>
+<button type="button" id="inside">3 within + 1 across</button>
+<button type="button" id="across">2 within + 2 across</button>
+<button type="button" id="edgeLow">Lower endpoint</button>
+<button type="button" id="edgeHigh">Upper endpoint</button>
+</div>
+<a id="link" href="#3-1-6000-phase">Link to this setting</a>
+</div>
+<section aria-label="Comparison" class="pair" aria-live="polite">
+<article class="arm">
+<div class="row"><strong>Full OMCO</strong><span id="mark0" class="status"></span></div>
+<div class="stats"><div><span>Critical range¹</span><b id="limit0"></b></div><div><span>Best peak²</span><b id="best0"></b></div><div><span>Confirmed³</span><b id="at0"></b></div></div>
+</article>
+<article class="arm">
+<div class="row"><strong>History fixed at one</strong><span id="mark1" class="status"></span></div>
+<div class="stats"><div><span>Critical range¹</span><b id="limit1"></b></div><div><span>Best peak²</span><b id="best1"></b></div><div><span>Confirmed³</span><b id="at1"></b></div></div>
+</article>
+</section>
+<div class="kind">
+<div class="key"><i></i>Full OMCO <i></i>History fixed at one</div>
+<select id="view" aria-label="Plotted quantity"><option value="phase">Relative phase RMSE</option><option value="step">Increment error</option><option value="gain">Correction fraction</option><option value="memory">Cross-group history</option></select>
+</div>
+<div id="figure" role="region" aria-label="Time histories over 479 updates" aria-describedby="note interpret"></div>
+<p id="interpret"></p>
+<p id="note"></p>
+<details open><summary>How to read the comparison</summary>
+<p>¹ The critical difference is in ns per 30 s. Each bracket in Table S10a was checked with outward rounding and direct observer runs. The endpoint buttons select the limits for Full OMCO. The search stops at 24.</p>
+<p>² The best peak is the smallest maximum relative phase error over a 15-sample block starting at epochs 240 through 465. The criterion is approximately 0.1668 ns. A run can meet it and later leave tolerance.</p>
+<p>³ Confirmation is reported in seconds from epoch 240. The first possible value is 420 s. Threshold decisions use the full computed values. The graph truncates very small errors only for display.</p>
+</details>
+<details><summary>Six graph designs and verified limits</summary>
+<div class="scroller"><table><thead><tr><th>Within</th><th>Across</th><th>Degree</th><th>Full OMCO</th><th>History fixed</th><th>Load</th></tr></thead><tbody>{{TABLE}}</tbody></table></div>
+<p>Holding the degree fixed, moving one contact from inside to across the groups raises the critical difference within this family. Holding the number of cross-group contacts fixed, adding internal contacts lowers it. Local normalization is shared by the two types of edges.</p>
+</details>
+<details><summary>Assumptions and reproducibility</summary>
+<p>Each group has a constant phase increment, one positive and one negative. Their difference is the control above. All links are available at every epoch. The declared uncertainty is 0.08339102379953801 ns. Only cross-group neighbours can vote for a phase step and their fraction never exceeds one half. No alarm reaches the 60% vote requirement.</p>
+<p>The curves use the scalar recurrence proved in Section S14.2a, evaluated in JavaScript. The critical ranges come from <code>analyses/experiments/regular/critical.csv</code>. These static regular graphs do not reproduce the changing orbital geometries, measurement noise or satellite trajectories used in Figure 10.</p>
+</details>
+</main>
+<footer><span>Figures and data © 2027 WUST · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><a href="index.html">All figures</a>
+<details><summary>Plotly.js license</summary><pre>{{PLOTLY_LICENSE}}</pre></details></footer>
+<script>{{PLOTLY_JS}}</script>
+<script id="model">
+'use strict';
+const designs={{RANGES}};
+const unit=0.08339102379953801;
+function historyRun(q,r,milli,on) {
+  let E=milli/1000/unit, C=360, H=1, best=Infinity, confirmation=null, blockStart=240;
+  const phase=[0], step=[0], gain=[0], memory=[1];
+  for (let k=1;k<480;k++) {
+    const norm=Math.hypot(k,1)*E;
+    const g=norm>0 ? Math.min(1,2.5*Math.sqrt(1.5+2*C)/norm) : 1;
+    const mu=(q+r*H)/(q+r);
+    const a=1.6*r*g*H/(mu+q+r*g*H);
+    C=Math.max(2,.9*C+.025*(1+k*k)*(a*E)**2);
+    E*=(1-a);
+    if (on) H=.95*H+.05*Math.max(.15,g);
+    phase.push(k*E*unit/2);
+    step.push(E*unit);
+    gain.push(a);
+    memory.push(H);
+  }
+  for (let t=240;t<=465;t++) {
+    let peak=0;
+    for (let j=t;j<t+15;j++) peak=Math.max(peak,phase[j]);
+    if (peak<best) {best=peak;blockStart=t;}
+    if (peak<=2*unit && confirmation===null) confirmation=(t+14-240)*30;
+  }
+  return {phase,step,gain,memory,best,blockStart,confirmation,met:confirmation!==null};
+}
+function descriptor(q,r,milli,view) {
+  return '#'+[q,r,milli,view].join('-');
+}
+</script>
+<script id="controls">
+'use strict';
+(function(){
+  const get=id=>document.getElementById(id);
+  const views={
+    phase:['Relative phase RMSE (ns)','The dotted line marks the phase criterion.'],
+    step:['Increment error contrast (ns per epoch)','This contrast is twice the per-group increment error magnitude.'],
+    gain:['Fraction corrected','The fraction corrected on each update depends on the joint gate and local normalization.'],
+    memory:['Cross-group history','Internal links retain unit history. The memory floor for cross-group links is 0.15.']
+  };
+  const graph=get('graph'), number=get('amount'), slider=get('offset'), select=get('view'), canvas=get('figure');
+  const keys=Object.keys(designs);
+  let design=designs['3-1'], milli=6000, mode='phase', pending=false;
+  const timeline=Array.from({length:479},(_,i)=>i+1);
+  const ns=x=>x<.0001?'<0.0001 ns':(x<1?x.toFixed(4):x.toFixed(2))+' ns';
+  function schedule(){
+    if (pending) return;
+    pending=true;
+    requestAnimationFrame(()=>{pending=false;paint();});
+  }
+  function set(key,amount,kind){
+    design=designs[key]||designs['3-1'];
+    milli=Number.isFinite(amount)?Math.max(0,Math.min(24000,Math.round(amount))):6000;
+    mode=Object.hasOwn(views,kind)?kind:'phase';
+    graph.value=design.q+'-'+design.r;
+    select.value=mode;
+    number.value=(milli/1000).toFixed(3);
+    slider.value=String(milli);
+    get('link').href=descriptor(design.q,design.r,milli,mode);
+    get('edgeLow').textContent='Try '+design.on[0];
+    get('edgeHigh').textContent='Try '+design.on[1];
+    keys.forEach(k=>get('row-'+k).setAttribute('data-selected',k===graph.value?'yes':'no'));
+    schedule();
+  }
+  function paint(){
+    const {q,r}=design;
+    const runs=[historyRun(q,r,milli,true),historyRun(q,r,milli,false)];
+    const log=mode==='phase'||mode==='step';
+    const floor=1e-4;
+    runs.forEach((x,i)=>{
+      const a=i?design.off:design.on;
+      get('mark'+i).textContent=x.met?'Criterion met':'Not attained';
+      get('mark'+i).className='status'+(x.met?' met':'');
+      get('limit'+i).textContent=a[1]?a[0]+'–'+a[1]:'Above 24';
+      get('best'+i).textContent=ns(x.best);
+      get('at'+i).textContent=x.met?x.confirmation+' s':'—';
+    });
+    const message=runs[0].met?'Both settings meet the criterion.':runs[1].met?
+      'Only the observer with history fixed at one meets the criterion.':'Both settings miss the criterion.';
+    get('interpret').textContent=message+' Each node has '+q+' contacts within its group and '+r+' across groups.';
+    get('note').textContent=views[mode][1]+' Shading marks the evaluation window.'+
+      (log?' Log scale. Values below 0.0001 are shown at the lower edge.':'')+' Coincident curves may overlap.';
+    let traces=runs.map((s,i)=>({
+      type:'scatter',x:timeline,y:s[mode].slice(1).map(z=>log?Math.max(floor,z):z),
+      customdata:s[mode].slice(1).map(z=>log&&z<floor?'<0.0001':z.toPrecision(5)),
+      mode:'lines',name:i?'History fixed at one':'Full OMCO',
+      line:{color:i?'#b44321':'#155a97',width:i?2.3:2.85,dash:i?'dash':'solid',simplify:false},
+      hovertemplate:'%{customdata}<extra>%{fullData.name}</extra>'
+    }));
+    const shapes=[{type:'rect',xref:'x',x0:240,x1:479,yref:'paper',y0:0,y1:1,line:{width:0},fillcolor:'#edf5f4',layer:'below'}];
+    const annotations=[{xref:'x',x:360,yref:'paper',y:1.01,yanchor:'bottom',showarrow:false,text:'Evaluation',font:{color:'#35635b',size:12}}];
+    if(mode==='phase'){
+      shapes.push({type:'line',xref:'x',x0:0,x1:479,yref:'y',y0:2*unit,y1:2*unit,line:{color:'#4f5262',width:1.5,dash:'dot'}});
+      annotations.push({x:478,y:Math.log10(2*unit),xanchor:'right',yanchor:'bottom',showarrow:false,text:'0.1668 ns',bgcolor:'#edf5f4',font:{size:11,color:'#424353'}});
+    }
+    const narrow=canvas.clientWidth<490;
+    const style={gridcolor:'#d8e2e8',zeroline:false,fixedrange:true,showline:true,linecolor:'#8da4b5',automargin:true,tickfont:{size:12}};
+    const yaxis=Object.assign({},style,{title:{text:views[mode][0],font:{size:narrow?12:14}},type:log?'log':'linear',
+          range:log?[-4.12,mode==='phase'?3.95:1.55]:[0,1.045]});
+    if(log){
+      yaxis.tickmode='array';
+      yaxis.tickvals=mode==='phase'?[.0001,.001,.01,.1,1,10,100,1000]:[.0001,.001,.01,.1,1,10];
+      yaxis.ticktext=yaxis.tickvals.map(x=>x===floor?'≤0.0001':String(x));
+    }
+    Plotly.react(canvas,traces,{
+      margin:{l:narrow?64:91,r:19,b:54,t:30},font:{family:'system-ui, sans-serif',size:13,color:'#173549'},
+      showlegend:false,hovermode:'x unified',hoverlabel:{namelength:-1},shapes,annotations,
+      xaxis:Object.assign({},style,{title:{text:'Epoch (30 s per update)',font:{size:14}},range:[0,479],
+        tickmode:'array',tickvals:narrow?[1,120,240,360,479]:[1,60,120,180,240,300,360,420,479]}),yaxis
+    },{displayModeBar:false,responsive:true,scrollZoom:false,displaylogo:false});
+  }
+  function restore(){
+    const m=location.hash.match(/^#(\d+-\d+)-(\d{1,5})-(phase|step|gain|memory)$/);
+    if(m&&keys.includes(m[1])&&Number(m[2])<=24000)set(m[1],Number(m[2]),m[3]);
+    else set('3-1',6000,'phase');
+  }
+  number.onchange=()=>set(graph.value,number.value===''?milli:Number(number.value)*1000,mode);
+  slider.oninput=()=>set(graph.value,Number(slider.value),mode);
+  graph.onchange=()=>set(graph.value,milli,mode);
+  select.onchange=()=>set(graph.value,milli,select.value);
+  get('inside').onclick=()=>set('3-1',milli,mode);
+  get('across').onclick=()=>set('2-2',milli,mode);
+  get('edgeLow').onclick=()=>set(graph.value,1000*Number(design.on[0]),'phase');
+  get('edgeHigh').onclick=()=>set(graph.value,1000*Number(design.on[1]),'phase');
+  get('reset').onclick=()=>set('3-1',6000,'phase');
+  keys.forEach(k=>get('load-'+k).onclick=()=>set(k,milli,mode));
+  window.addEventListener('hashchange',restore);
+  window.addEventListener('resize',schedule);
+  restore();
+})();
+</script>
+</body>
+</html>

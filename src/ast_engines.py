@@ -212,12 +212,15 @@ def html_book(pages, dest):
     font_license = here.parent/"licenses"/"DejaVu-Sans.txt"
     template = (here/"interactive.html").read_text(encoding="utf-8")
     specs = {key: json.loads(plotly_figure(page, 1024).to_json()) for key, page in pages.items()}
-    if list(specs) != [f"Fig{i}" for i in range(1, 10)]:
-        raise ValueError("The interactive companion requires Figs. 1–9 in order.")
+    if list(specs) != [f"Fig{i}" for i in range(1, 11)]:
+        raise ValueError("The interactive companion requires Figs. 1–10 in order.")
     data = json.dumps(specs, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
+    plotly = get_plotlyjs()
     doc = (template.replace("{{PLOTLY_LICENSE}}", escape(license_file.read_text(encoding="utf-8")))
            .replace("{{FONT_LICENSE}}", escape(font_license.read_text(encoding="utf-8")))
            .replace("{{CHART_FONTS}}", web_fonts(specs))
-           .replace("{{FIGURES}}", data).replace("{{PLOTLY_JS}}", get_plotlyjs()))
+           .replace("{{FIGURES}}", data).replace("{{PLOTLY_JS}}", plotly))
     dest.mkdir(exist_ok=True, parents=True)
+    from ast_companions import companion_pages
+    companion_pages(dest, plotly)
     (dest/"index.html").write_text(doc, encoding="utf-8", newline="\n")

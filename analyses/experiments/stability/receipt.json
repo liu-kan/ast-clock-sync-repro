@@ -1,0 +1,26 @@
+{
+  "trajectories": 198,
+  "window_samples": 1440,
+  "tau_s": [
+    30,
+    60,
+    120,
+    300,
+    600,
+    1200,
+    3600,
+    7200
+  ],
+  "series_values": 3168,
+  "aggregate_values": 176,
+  "largest_absolute_differences": {
+    "abs_oadev_difference": 4.0389678347315804e-28,
+    "abs_tdev_difference_ns": 8.326672684688674e-17,
+    "common_oadev_change": 1.0097419586828951e-27,
+    "common_tdev_change_ns": 5.551115123125783e-17
+  },
+  "largest_difference_from_published_mean": {
+    "oadev": 2.0194839173657902e-28,
+    "tdev_ns": 5.204170427930421e-18
+  }
+}

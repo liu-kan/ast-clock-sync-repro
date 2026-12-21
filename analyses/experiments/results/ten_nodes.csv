@@ -1,0 +1,7 @@
+case,k2,node,secant,centered_increment,common_slope,abs_eps0,abs_eps2,raw_error,corrected_error,bound,written
+single,64,1,5,4.5,0,3,4,0.5,0.5,3.5,1
+extra_phase,64,1,5,4.5,0,3,4,0.5,0.5,3.5,1
+extra_phase,92,0,0,-0.5,0.5,3,3,0.5,0,3,0
+balanced,64,1,5,4.5,0,3,4,0.5,0.5,3.5,1
+balanced,92,0,5,4.5,0.5,0,0,0.5,0,0,1
+balanced,92,2,-5,-5.5,0.5,0,0,0.5,0,0,1

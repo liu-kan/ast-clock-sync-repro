@@ -64,7 +64,7 @@ def render(out, suite="current", engine="matplotlib", formats=("pdf",), dpi=600)
                 issues = mpl_render(page, name, folder, formats, dpi)
                 require(not issues, f"{name} layout errors: {issues}")
         if engine in ("html", "both"):
-            # Additional diagnostic suites must never replace the nine-figure website.
+            # Additional diagnostic suites must never replace the ten-figure website.
             current = {k: v for k, v in web.items() if k not in ast_legacy.FILES}
             if current:
                 html_book(current, work/"docs")
@@ -79,9 +79,9 @@ def render(out, suite="current", engine="matplotlib", formats=("pdf",), dpi=600)
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--engine", choices=["matplotlib", "html", "both", "check"],
-                    default="matplotlib", help="Default: Matplotlib. Use html for the Plotly page.")
+                    default="matplotlib", help="Default: Matplotlib. Use html for the three Plotly pages.")
     ap.add_argument("--suite", choices=["current", "study", "dynamic", "all"], default="current",
-                    help="Nine paper figures (default), six study plots, one diagnostic, or all 16.")
+                    help="Ten paper figures (default), six study plots, one diagnostic, or all 17.")
     ap.add_argument("--out", type=Path, default=ROOT,
                     help="Output root for figures/ and docs/. Defaults to the repository root.")
     ap.add_argument("--formats", nargs="+", choices=["pdf", "png", "svg", "tif"], default=["pdf"],

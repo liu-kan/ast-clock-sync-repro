@@ -1,4 +1,4 @@
-"""Nine publication-size figures for the current submission."""
+"""Ten publication-size figures for the current submission."""
 import numpy as np
 
 from ast_data import (AERO, ASYNC, BDSR, DKCF, FIVE, FULL, HUBER, MAIN, NET_METHODS,
@@ -22,11 +22,11 @@ def fig1(p, d):
     for j, (name, a, b, e, color) in enumerate([
         ("2025  ·  CODE MGEX", "GPS, Galileo and BDS-3", "12 dates, 30 s sampling",
          "4 development, 4 validation,", c.blue),
-        ("Protocol freeze", "25 baseline files (SHA-256)", "DKCF, RDIF and BDSR",
-         "fixed on development", c.green),
+        ("Protocol freeze", "25 baseline files (SHA-256)", "Estimator settings and",
+         "nine contrasts fixed", c.green),
         ("2026  ·  External tests", "20 dates, January to October", "Random faults and OOSM",
          "24 h runs and 6 dates", c.violet)]):
-        last = ["4 reserved", "and validation dates", "matched to GFZ"][j]
+        last = ["4 reserved", "before the 2026 tests", "matched to GFZ"][j]
         block(p, 5+155*j, 5, 145, 65, name, [a, b, e, last], color, title_size=8.9)
     for x in (151, 306):
         p.arrow(x, 37, x+8, 37)
@@ -38,7 +38,7 @@ def fig1(p, d):
     for x in (115, 350):
         p.arrow(x, 131, x, 142)
     block(p, 5, 144, 222, 71, "Track A   ·   BDSR / BDSR-Async",
-          ["Separate drift scale and coupled gate",
+          ["Separate offset scale and coupled gate",
            "Precision-weighted quarantine and reset",
            "Three-point secant at quarantine release",
            "Async buffer of fresh peer data (W = 8)"], c.blue)
@@ -50,23 +50,23 @@ def fig1(p, d):
     for x in (115, 350):
         p.arrow(x, 216, x, 227)
     block(p, 5, 229, 455, 48, "BDSR-Async+   ·   Coordinated output selection",
-          ["The coverage EMA tracks the fraction of nodes with at least three usable peers.",
+          ["Smooth the fraction with ≥ 3 fresh peers also seen in the preceding two epochs.",
            "Select A for k < 30 or EMA ≥ 0.50. Otherwise select B."], c.green, center=True)
     p.arrow(232, 278, 232, 289)
     block(p, 5, 291, 455, 56, "Evaluation",
-          ["Coupled dynamics, Rayleigh recovery, time-varying stability, secant and buffer bounds",
-           "20-date bootstrap, Holm adjustment, 2^{20} sign flips, 24 h TDEV and host CPU / memory",
-           "Post-confirmatory 2025 comparisons with LWW-Bitset and bumpless handoff"],
+          ["Directional correction, conditional tracking, secant and buffer bounds",
+           "20-date bootstrap, Holm adjustment, 2^{20} sign flips, residual TDEV and host CPU / memory",
+           "Post hoc tests of history, clock priors, controlled offsets, contacts and handoff"],
           c.ink, center=True)
 
 
 def fig2(p, d):
     c = p.c
-    p.title(5, 10, "a", "Drift regimes across 12 dates")
+    p.title(5, 10, "a", "Offset patterns across 12 dates")
     p.title(235, 10, "b", "Galileo E16 on 10 July 2025")
     a = p.graph((39, 42, 179, 125), (.28, 12.5), (.028, 7.6), xlog=True, ylog=True,
                 xt=[.3, .5, 1, 2, 5, 10], yt=[.05, .1, .2, .5, 1, 2, 5],
-                xlabel="Dipole RMS of L^{+}d, epochs 0–14 (ns)", ylabel="Fiedler projection, epochs 0–59",
+                xlabel="RMS of L^{+}d, epochs 0–14 (ns)", ylabel="Fiedler projection, epochs 0–59",
                 grid="xy", ylabelpad=28)
     for (system, color, marker, label, x, y, hollow) in (
             ("gps", c.blue, "o", "GPS", 32, 23, False),
@@ -109,9 +109,9 @@ def fig2(p, d):
 def fig3(p, d):
     c = p.c
     p.title(5, 10, "a", "Phase RMSE (ns)")
-    p.title(237, 10, "b", "Drift RMSE (ps/s)")
-    p.key(347, 10, "Full OMCO", c.red)
-    p.key(413, 10, "BDSR", c.blue, ls="dash")
+    p.title(226, 10, "b", "Offset RMSE (ps/s)")
+    p.key(352, 10, "Full OMCO", c.red)
+    p.key(417, 10, "BDSR", c.blue, ls="dash")
     for i, (yr, ticks) in enumerate([((.01, 70), [.02, .1, 1, 10, 50]),
                                      ((.38, 110), [.5, 2, 10, 50])]):
         x0 = [32, 265][i]
@@ -123,7 +123,7 @@ def fig3(p, d):
             ax.plot(d["hours"][1:], d["rmse"][2*i+j, 1:], col, NAMES[m], ls=ls, lw=1.04)
     p.rule(109)
     age, n, *lines, violations = d["lag"]
-    p.title(5, 120, "c", "BDSR-Async propagation error and Theorem 2 bounds (ns)", size=8.7)
+    p.title(5, 120, "c", "BDSR-Async propagation error and Theorem 3 bounds (ns)", size=8.7)
     p.text(459, 120, f"{int(sum(violations))} violations in {int(sum(n)):,} cases",
            7.7, align="right", color=c.green, bold=True)
     ax = p.graph((45, 144, 296, 53), (-.36, 7.36), (6, 61), ylog=True, yt=[8, 12, 20, 35, 55],
@@ -208,8 +208,8 @@ def fig5(p, d):
     p.title(251, 10, "b", "Huber threshold κ")
     p.key(77, 25, "Late window", c.blue, "o", "")
     p.key(159, 25, "Post-fault", c.orange, "s", "", hollow=True)
-    labels = ("V0   R+H", "V1   + drift scale", "V2   + precision", "V3   BDSR",
-              "V4   BDSR-A", "No drift scale", "No precision", "No drift reset")
+    labels = ("V0   R+H", "V1   + offset scale", "V2   + precision", "V3   BDSR",
+              "V4   BDSR-A", "No offset scale", "No precision", "No offset reset")
     ax = p.graph((76, 35, 157, 107), (0, 1), (7.5, -.5), xt=[0, .2, .4, .6, .8, 1],
                  grid="x", frame="x", xlabel="Mean RMSE (ns)", xlabelpad=20)
     for i, (label, v) in enumerate(zip(labels, d["ablation"])):
@@ -237,7 +237,7 @@ def fig5(p, d):
                 ylabel="RMSE (ns)", ylabelpad=36)
     a.vert(1)
     colors = (c.blue, c.orange, c.green, c.violet, c.red)
-    keys = ("Drift scale", "Gate multiplier", "Slope tolerance", "Window W", "Drift noise")
+    keys = ("Offset scale", "Gate multiplier", "Slope tolerance", "Window W", "Offset noise")
     for i, ((x, y), lab, color, mark) in enumerate(zip(d["sweep"].values(), keys, colors, "os^Dv")):
         ls = ("solid", "dash", "dot", "solid", "dashdot")[i]
         p.key([20, 93, 189, 285, 367][i], 199, lab, color, mark, ls, hollow=i % 2 == 1)
@@ -301,7 +301,7 @@ def fig7(p, d):
     p.matrix((305, 45, 154, 66), d["faults"].T, [NAMES[m] for m in FIVE],
              ["Step", "Frequency", "Compound"], limits=(-1.8, 2.1), size=7.6,
              fmt=lambda v: short(v, 4 if v < .1 else 3))
-    p.text(305, 119, "Darker cells indicate higher RMSE.", 7.6, color=c.mid)
+    p.text(305, 119, "Compound uses the repaired chain.", 7.6, color=c.mid)
     p.rule(130)
     p.title(5, 141, "c", "Paired contrasts across 20 dates")
     p.text(459, 141, "A+ = BDSR-Async+      A = BDSR-Async", 7.5, align="right", color=c.mid)
@@ -315,7 +315,7 @@ def fig7(p, d):
             ("T1/4  Mixed", "A+ − Student-t", "Tail (ns)"), ("T1/1  Mixed", "A+ − A", "Att. (pp)"),
             ("T2/4  Mixed", "A+ − A", "Att. (pp)"), ("T2/1  Step", "A+ − A", "Att. (pp)"),
             ("T0  Step", "BDSR − Huber", "Conf. (s)")]
-    for start, end, lim, color, prec in [(0, 5, (-7.1, 2.2), c.blue, 3),
+    for start, end, lim, color, prec in [(0, 5, (-7.1, 2.2), c.blue, 4),
                                          (5, 8, (-5, 105), c.green, 1),
                                          (8, 9, (-460, 20), c.violet, 1)]:
         top, step = 162+start*12, 12
@@ -359,7 +359,7 @@ def fig8(p, d):
     p.matrix((61, 52, 144, 84), d["day"].T, [NAMES[m] for m in FIVE],
              ("Normal", "Compound"), limits=(-1.7, 2.4), size=8.1, colsize=7.8,
              fmt=lambda v: short(v, 4 if v < 1 else 3))
-    p.text(5, 148, "Compound = randomized compound fault.", 7.5, color=c.mid)
+    p.text(5, 148, "Compound uses the repaired burst chain.", 7.5, color=c.mid)
     for i, m in enumerate(FIVE):
         p.method_key([248, 329, 398, 248, 329][i], 25+(i//3)*12, m)
     b = p.graph((265, 52, 190, 84), (24, 9100), (.0024, .039), xlog=True, ylog=True,
@@ -397,7 +397,7 @@ def fig8(p, d):
 def fig9(p, d):
     c = p.c
     p.title(5, 10, "a", "2026 T0 worst-node error")
-    p.title(240, 10, "b", "2026 T1/4 outage and re-loss")
+    p.title(240, 10, "b", "2026 T1/4 outage and exceedance")
     a = p.graph((37, 30, 185, 113), (.043, 14), (4.0, 52), xlog=True, ylog=True,
                 xt=[.05, .1, .3, 1, 3, 10], yt=[5, 10, 20, 40], grid="xy",
                 xlabel="Late-window RMSE (ns)", ylabel="Post-fault p95 (ns)", ylabelpad=27)
@@ -411,7 +411,7 @@ def fig9(p, d):
             a.label(x, y, dx, dy, NAMES[m] if i != 7 else "A / A+",
                     align="right" if dx < 0 else "left")
     p.text(296, 25, "Outage (s)", 7.8, bold=True, color=c.blue)
-    p.text(384, 25, "Re-loss (%)", 7.8, bold=True, color=c.orange)
+    p.text(382, 25, "Exceed. (%)", 7.8, bold=True, color=c.orange)
     for j, (v, x, lim, xt, color) in enumerate([
             (d["outage"], 296, (0, 6200), [0, 3000, 6000], c.blue),
             (d["relapse"], 385, (0, 60), [0, 30, 60], c.orange)]):
@@ -424,13 +424,13 @@ def fig9(p, d):
             b.plot(val, i, color, NAMES[m], lw=0, marker=("o", "s")[j], ms=3.3,
                    hover=[f"{NAMES[m]}: {val:.7g} "+("s" if not j else "%")])
             p.text(x+75, y, f"{val:.{j}f}", 7.5, align="right")
-    p.text(247, 166, "Re-loss is unconditional across runs.", 7.6, color=c.mid)
+    p.text(247, 166, "Later exceedance as a fraction of all runs.", 7.6, color=c.mid)
     p.rule(179)
-    p.title(5, 191, "c", "2026 T0 drift error")
+    p.title(5, 191, "c", "2026 T0 frequency offset")
     p.title(240, 191, "d", "2025 host CPU and memory")
     dot_rows(p, (61, 207, 131, 108), AERO, d["drift"], (0, 4.1),
              [0, 1, 2, 3, 4], unit="ps/s", digits=3)
-    p.text(126, 336, "Late-window drift RMSE (ps/s)", 8, align="center")
+    p.text(126, 336, "Tail frequency-offset RMSE (ps/s)", 8, align="center")
     cost = p.graph((277, 207, 180, 108), (.08, .87), (0, 1900),
                    xt=[.1, .3, .5, .7], yt=[0, 500, 1000, 1500],
                    ylabel="Peak traced memory (KiB)", xlabel="Runtime per epoch (ms)", grid="xy",
@@ -445,11 +445,124 @@ def fig9(p, d):
            7.5, color=c.mid)
 
 
+def fig10(p, d):
+    """Case, interventions, imposed offsets, repeat spacing and incomplete priors."""
+    c = p.c
+    def frame(name):
+        return d[name].copy()
+
+    p.title(5,10,'a','E14 on 10 February 2026')
+    p.title(237,10,'b','Full-roster interventions')
+    p.key(20,26,'E14',c.blue)
+    p.key(74,26,'E11',c.violet,ls='dot')
+    p.key(121,26,'Fixed prior for E14',c.orange,ls='dash')
+    df=frame('event_steps')
+    df['h']=np.arange(len(df))/120.
+    df=df[(df.h>=7)&(df.h<=16)]
+    g=p.graph((40,41,179,96),(7,16),(-17,18),xt=[7,9,12,14,16],yt=[-15,-10,-5,0,5,10,15],
+              xlabel='GPS time (h)',ylabel='Increment (ns per 30 s)',ylabelpad=31)
+    g.event_dots(12,color=c.mid,diameter=.68,pitch=2.1)
+    for name,target,col,ls,width in [('E14','E14',c.blue,'solid',1.08),('E11','E11',c.violet,'dot',1.2),('prior','Fixed prior for E14',c.orange,'dash',1.35)]:
+        a=df[df.h>12] if name=='prior' else df
+        g.plot(a.h,a[name],col,target,lw=width,ls=ls,hover=[f'{target}, {s[11:]} GPST<br>{y:+.5f} ns per 30 s' for s,y in zip(a.end_GPST,a[name])])
+    event = df[df.end_GPST == "2026-02-10 09:13:00"]
+    require(len(event) == 1, "Missing E14 transition epoch")
+    g.label(round(9+13/60, 4),round(float(event.E14.iloc[0]), 5),10,10,'09:13',size=7.5,color=c.blue)
+    p.text(g.x(14),g.y(-6.65),'Test window',7.55,align='center',color=c.mid)
+    p.text(242,26,'Nominal T0  ·  32 dates × 3 repeats',7.6,color=c.mid)
+    x=frame('diagnostic')
+    y=frame('history_trajectory')
+    w=frame('mass_cap')
+    g=p.graph((334,38,108,99),(-1,36),(-.6,5.6),xt=[0,10,20,30],grid='x',frame='x',xlabel='Misses out of 96')
+    rows=[('Original','original',c.blue),('E11 prior','frozen_E11',c.blue),('E14 prior','frozen_E14',c.blue),
+          ('All satellites','frozen_all',c.blue),('History off',None,c.green),('Off, capped','cap',c.green)]
+    for j,(title,k,col) in enumerate(rows):
+        if k=='cap':
+            data=w[w.variant=='raw'].limited_hit
+        elif k is None:
+            data=y[(y.variant=='raw')&(y.method=='H1')].attained
+        else:
+            data=x[(x.variant==k)&(x.center=='CODE')].attained
+        require(len(data) == 96, 'Expected 32 dates by 3 repeats')
+        misses=int(96-data.sum())
+        yy=5-j
+        p.text(326,g.y(yy),title,7.7,align='right')
+        p.line(g.x(0),g.y(yy),g.x(misses),g.y(yy),col,1.3)
+        g.plot(misses,yy,col,title,lw=0,marker='o' if j<4 else 's',ms=4.2,
+               hover=[f'{title}<br>{misses} of 96 missed the criterion'])
+        p.text(g.x(misses)+6,g.y(yy),str(misses),7.9,bold=True,color=col)
+    p.rule(169)
+    p.title(5,182,'c','Correction at the same prediction')
+    p.title(237,182,'d','Offsets on the screened roster')
+    p.key(30,198,'Attained',c.green,'o','',hollow=True)
+    p.key(107,198,'Missed',c.red,'s','')
+    a=frame('direction_evaluation')
+    a=a[a.variant=='raw']
+    g=p.graph((40,213,179,99),(.986,1.154),(0,1.075),xt={1:'1.00',1.05:'1.05',1.1:'1.10',1.15:'1.15'},
+              yt=[0,.25,.5,.75,1],xlabel='Total weight ratio',ylabel='Rayleigh quotient ratio',ylabelpad=31)
+    g.event_dots(1,color=c.mid,diameter=.65,pitch=2.1)
+    for state,title,col in [(1,'Attained',c.green),(0,'Missed',c.red)]:
+        q=a[a.attained==state]
+        g.plot(q.mass_ratio,q.rho_ratio,col,title,lw=0,marker='o' if state else 's',ms=3.4,hollow=bool(state),
+               hover=[f'{x.date}, repeat {x.rep+1} · {title}<br>Total weight ratio {x.mass_ratio:.4f}<br>Rayleigh quotient ratio {x.rho_ratio:.4f}' for x in q.itertuples()])
+    require(len(a) == 96 and a.attained.isin([0, 1]).all(), 'Invalid history sample')
+    hits = int(a.attained.sum())
+    p.text(211,232,f'{hits} attained',7.55,align='right',color=c.green)
+    p.text(211,257,f'{len(a)-hits} missed',7.55,align='right',color=c.red)
+    p.key(242,198,'T0',c.blue,'o')
+    p.key(292,198,'T1/4',c.green,'^',ls='dash',hollow=True)
+    p.key(350,198,'T2/4',c.orange,'s',ls='dashdot')
+    p.key(399,198,'T0, H = 1',c.violet,'D',ls='dot',hollow=True)
+    g=p.graph((272,213,180,99),(3,25),(-5,106),xt=[4,8,12,16,20,24],yt=[0,25,50,75,100],
+              xlabel='Absolute primary increment (ns per 30 s)',ylabel='Attainment (%)',ylabelpad=29)
+    df=frame('ramp_pooled')
+    for n,m,name,col,symbol,ls,ms,hollow in [
+         ('T0_geometry','H1','T0, history off',c.violet,'D','dot',6.5,True),
+         ('T1_cap4','ea_adts','T1/4',c.green,'^','dash',5.7,True),
+         ('T2_cap4','ea_adts','T2/4',c.orange,'s','dashdot',4.0,False),
+         ('T0_geometry','ea_adts','T0',c.blue,'o','solid',3.1,False)]:
+        u=df[(df.network==n)&(df.method==m)].sort_values('amplitude')
+        require(len(u) == 6 and (u.runs == 576).all(), 'Invalid offset grid')
+        g.plot(u.amplitude,100*u.attained/u.runs,col,name,lw=1.12,marker=symbol,ms=ms,hollow=hollow,ls=ls,
+               hover=[f'{name}<br>Injected increment ±{x.amplitude:g} ns per 30 s<br>{x.attained}/{x.runs} attained' for x in u.itertuples()])
+    p.rule(344)
+    p.title(5,357,'e','Single contacts with a fixed prior')
+    p.title(237,357,'f','Incomplete priors on T2/1')
+    p.key(23,373,'Original',c.blue,'o','')
+    p.key(111,373,'Restricted',c.green,'s','',hollow=True)
+    g=p.graph((69,388,150,99),(.05,1.40),(-.6,3.6),xlog=True,
+              xt={.06:'0.06',.1:'0.1',.2:'0.2',.5:'0.5',1:'1'},grid='x',frame='x',
+              xlabel='Mean tail RMSE (ns, log scale)')
+    inc=frame('increment_summary')
+    inc=inc[inc.scenario=='normal'].set_index(['network','variant'])
+    arms=[('hold1','T1/1'),('hold1_matched','Matched'),('hold3','Hold 3'),('hold3_setup_loss','T2/1')]
+    for yy,(net,label) in enumerate(reversed(arms)):
+        a,b=[inc.loc[net,j] for j in ('original','long_only')]
+        p.line(g.x(a['tail']),g.y(yy),g.x(b['tail']),g.y(yy),c.mid,.92)
+        p.text(62,g.y(yy),label,7.7,align='right')
+        for z,name,col,sym in [(a,'Original',c.blue,'o'),(b,'Restricted',c.green,'s')]:
+            g.plot(z['tail'],yy,col,name,lw=0,marker=sym,ms=4.1,hollow=z is b,
+               hover=[f'{label} · {name}<br>Tail RMSE {z["tail"]:.4f} ns<br>{int(z.attained)}/96 attained'])
+    p.key(243,373,'Original',c.blue,'o')
+    p.key(310,373,'Restricted',c.green,'s',ls='dash',hollow=True)
+    p.key(388,373,'Oracle',c.violet,'D',ls='dot',hollow=True)
+    g=p.graph((272,388,180,99),(-.04,1.04),(-5,106),xt=[0,.2,.4,.6,.8,1],yt=[0,25,50,75,100],
+              xlabel='Uncompensated fraction, λ',ylabel='Attainment (%)',ylabelpad=29)
+    vals=frame('spacing_prior_summary')
+    for kind,label,col,ms,ls,sym in [('oracle_short','Oracle',c.violet,6.5,'dot','D'),
+                                   ('long_only','Restricted',c.green,3.3,'dash','s'),
+                                   ('original','Original',c.blue,3.4,'solid','o')]:
+        z=vals[(vals.scenario=='normal')&(vals.variant==kind)].sort_values('retained')
+        require(len(z) == 11 and (z.n == 96).all(), 'Invalid prior grid')
+        g.plot(z.retained,100*z.attained/z.n,col,label,lw=1.1,marker=sym,ms=ms,ls=ls,hollow=kind!='original',
+           hover=[f'{label} · uncompensated {x.retained:.0%}<br>{x.attained}/96 attained<br>Tail RMSE {x.tail:.4f} ns' for x in z.itertuples()])
+
+
 def draw(data, plotly=False):
     pages = {}
-    for i, fn in enumerate((fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9), 1):
+    for i, fn in enumerate((fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9, fig10), 1):
         name = f"Fig{i}"
-        p = Sheet(i, plotly)
+        p = Sheet(i, plotly, height=522 if i == 10 else None)
         fn(p, data[name])
         pages[name] = p
     return pages

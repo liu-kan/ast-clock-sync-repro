@@ -1,6 +1,6 @@
 # Post Hoc Clock-Prior Sensitivity (Supplementary Section S20)
 
-**Status: post hoc.** This analysis was added after submission and after the 2026-12-03 freeze. It is not part of the frozen protocol and is not confirmatory evidence. It changes no frozen configuration or result elsewhere in this package. (The stable timestamp sort of `src/constructive_observers.py`, described below, is a separate correction that applies to all BDSR-Async/Async+ runs.) Its 77,154 algorithm runs are listed separately in the last row of Table S20.
+**Post hoc analysis.** These 77,154 algorithm outputs followed the 2026-12-03 freeze. Table S20 reports them separately. No frozen configuration or result is changed. Stable sorting in `src/constructive_observers.py` is a separate implementation correction.
 
 ## Question
 
@@ -103,7 +103,7 @@ A single batch or a custom subset can be run with `--batch nominal_broadcast` or
 | `tie_order_check/` | per-run outputs and comparisons of `check_frozen_tie_order.py` (`runs_*.csv`, `cells_*.csv`) and `check_frozen_tie_order_2025.py` (`runs_2025_*.csv`, `cells_2025_async_plus_*.csv`) with the stable and the default order |
 | `SHA256SUMS` | SHA-256 of every file in `results/` |
 
-2026-02-10 is reported separately in Section S20: on that date E14 changed frequency before the window and the broadcast clock was not updated, so every prior fitted before the change is invalid.
+Section S20 treats 10 February 2026 separately. A change in the sign of the CODE E14 increments preceded the replay window. The selected 11:20 I/NAV record still extrapolated the earlier direction. This identifies a prior mismatch in the product-driven experiment. The [cross-centre check](../analyses/event_day/README.md) reports what GFZ, ESA and GRG cover and the limits of physical attribution.
 
 ## Provenance of the shipped results
 

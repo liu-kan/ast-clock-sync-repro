@@ -1,0 +1,44 @@
+{
+  "service_matches": 1920,
+  "ramp_matches": 6912,
+  "targets": [
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E12",
+    "E13",
+    "E15",
+    "E19",
+    "E21",
+    "E23",
+    "E25",
+    "E26",
+    "E27",
+    "E29",
+    "E30",
+    "E31",
+    "E33",
+    "E34",
+    "E36"
+  ],
+  "excitation": {
+    "False_False": 675,
+    "False_True": 12,
+    "True_False": 107,
+    "True_True": 358
+  },
+  "miss_by_repeats": {
+    "3": 370,
+    "0": 782
+  },
+  "original_excitation_correct": {
+    "2025": 11,
+    "2026": 20
+  }
+}

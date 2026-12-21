@@ -1,0 +1,1654 @@
+{
+  "code_development/20250710_bds3.npz": {
+    "container": "1670f7f5a3bbd1045970c2b635b770ecfeea1c0fb2f599bd65fc786ff005179e",
+    "members": {
+      "clock_product_ns.npy": "6c9bc6f4e57ed2c4c17081a6474b588d96cdcac3761a0d57d17f2288f341ba8c",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "95dd2ca96986b4441b90da6bd962261efcf5b537ca4576c6e644c2d0c077b403",
+      "positions_km.npy": "3802143c71ba0fc77d05568c98abcd8e28944abe16736e20689c92ad53b33594",
+      "satellites.npy": "bd730e0c8e205cc86dd490450d1904dbfa0f381ea8356a131457a556333ef7c7",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "893d329e9fa0895f68dd99e490a0fae90ea8a5fe170cfd60e2752bf1c7379f1f"
+    }
+  },
+  "code_development/20250710_galileo.npz": {
+    "container": "6ca48d259aeda50044b391c6aa746b6c14b3c9f2bb140cf49e5b94d08881e1c4",
+    "members": {
+      "clock_product_ns.npy": "6083d94aa8588520b08c977e59c1e1b187454325de6962a98cf6ed8b76395182",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "a986c53b72b7d723c633e9ecec3c33f640b946a2ee0b0bf643fe4f3771da4fda",
+      "positions_km.npy": "6abf0c0d427248e59a81aec3eeaa9afa57b7934c9f22bdebafcc327b540ab0a5",
+      "satellites.npy": "92ec0d0b625e2307f89955d3f2b732e960035fcc81a86bd602238245378233d4",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "24207f338e08483d5c628d84d9336ed953e88e1c67f521ea22bf97a86b868114"
+    }
+  },
+  "code_development/20250710_gps.npz": {
+    "container": "dd7addfc766e6564e233a3b4c376262ccbe4b6c78c861ed6850f6becad3f7d8a",
+    "members": {
+      "clock_product_ns.npy": "b224dc2735425617547657505aa8b5012e9e71639b9cf8be625133e578007a15",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "53bdca2ccb71d77aa3b7a06c89ccddb178746daca929ce33c078131a5d55a966",
+      "positions_km.npy": "8930d5f5193b0352e1455eeb8d7272af1a298b041b2c63642328d78bf76c96c8",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "6d31fa486eedb177dd2b74310c8952dce30286762629131f9eac0fd91bd0f374"
+    }
+  },
+  "code_development/20250724_bds3.npz": {
+    "container": "aa370c701798b2fdcb3507209ad259187225f3175d81640b64612370689a55b5",
+    "members": {
+      "clock_product_ns.npy": "c86a551d6dd12badc0345e9377e3cdaedb44b5adb65a9b500506a036c0c18d4f",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "357c9fa87c0d7d5c95dfb956befb3c2ed8635ffb6d8d36b6a703e3deeb6c7577",
+      "positions_km.npy": "4737d4059c3d976c58843b4cb3c8d427afa7dca68111cd2000afdfcbea1a6bf4",
+      "satellites.npy": "bd730e0c8e205cc86dd490450d1904dbfa0f381ea8356a131457a556333ef7c7",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "eab69c90d29b55bb832ed2e133d2288d53f22094ffe97a92b965a2b10170ab4c"
+    }
+  },
+  "code_development/20250724_galileo.npz": {
+    "container": "820896861d73d72f1f2b7f0ff7eda7e95ea5633c1294fb601a0e06c35b4c24e4",
+    "members": {
+      "clock_product_ns.npy": "e88e5a416f692d6cd9b6b6e2a2c3a8f828aeef02f10fb84ff7022f1c1378ca6f",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "99a793aa16cb7ada9b5407b8de326ecf4f27c0b465f68895303df781d1e92095",
+      "positions_km.npy": "48626719ee5da5f6b371c07727c9db4ea63f86cdc06578a7ce714a71bba5c436",
+      "satellites.npy": "6ba91ed0869c6bf9b5f0a697065d2e43e2fc8e4662443457a148a46cb73c6588",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "e404770d7cb338bbbe82435a0286a1dbd40b7b353ac4d21706dfb8ce9806fb7e"
+    }
+  },
+  "code_development/20250724_gps.npz": {
+    "container": "ddc257c057acdbd43f9bc378041094fcde551573a0941e454c4b3db32eab042c",
+    "members": {
+      "clock_product_ns.npy": "cc70bc8d99d230e9986d13dcdec55ccebff3ee3daf5b0ff27a78857b65bc7d03",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "4d527016610702e9e12394d0d694264a3587be9efc1e816833c876e2229c5460",
+      "positions_km.npy": "0e81c1baa3ea8a663b2db4bb220a72c33823b259b3d3821515291c74d51ab9f8",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "86e77e5a77c8e3b11451f4a10c3e6d8e9b9667e1d847f94322a0967249b95ee9"
+    }
+  },
+  "code_development/20250810_bds3.npz": {
+    "container": "246c65af25eb4b8a933734ff1e9c67b1cd36e0683c02d89aab9473411eca04f4",
+    "members": {
+      "clock_product_ns.npy": "e99653aed27854e293f44fe8b2a3a58edfc4b5bd06af18bba54a9274b4014e73",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "ff8347371804b59f5cec85bf3f8c4efe19068f83ad0e1a7c34f6d52218d6e450",
+      "positions_km.npy": "554443d7fcfcc4a8306989d664626584e81c36dd616c9a22aceedba28a98ac0e",
+      "satellites.npy": "bd730e0c8e205cc86dd490450d1904dbfa0f381ea8356a131457a556333ef7c7",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "c37f138c5c4c301fc77161b8fc9c0f06f03aeef3d47fd269739373926ce6aa83"
+    }
+  },
+  "code_development/20250810_galileo.npz": {
+    "container": "2909139963ab02a69f16319b9997498fac19177527861f1c79a120a4120ad82c",
+    "members": {
+      "clock_product_ns.npy": "3b1ec17d773ff029154ca9925b81bafb3f39d2a85bbc6c8cff1872b9b967b25f",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "95e3d2912f3f99c70080ee965949115ac3e61458be91b333c59e9ec38de0216e",
+      "positions_km.npy": "dc7e89fea68fd76b3791ec5807d04ecba1ce936729da2c6e13c66983c43918fc",
+      "satellites.npy": "6ba91ed0869c6bf9b5f0a697065d2e43e2fc8e4662443457a148a46cb73c6588",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "7468ed14e3e12859f04077e1eed88ad43f5201a1615aec9787152906f525349f"
+    }
+  },
+  "code_development/20250810_gps.npz": {
+    "container": "acda7f0c3d78f2f18c24e6fb1416578459afa9b74122701ef5270dddde5626ff",
+    "members": {
+      "clock_product_ns.npy": "6e7019f1fbe6b87b7e2651fd35970ce99fa35e83fd4e909912c5fe1649b1c70c",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "5fd5b9faa8febc705dd5af60ac8cbabcc2679bd06e99032a14fb4042a2b55cce",
+      "positions_km.npy": "d35a0dfb964cab443074a407562c5325969c33bfd8a67b4633259b26d8acb89d",
+      "satellites.npy": "385511803223a7f4ad04d0f383aec0c3be3fb24b693c1ba6d99e02f41e32d5bd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "cec0b193bf17933a5f3fa2307b97bd62de09e41eabac52736a4604d063af65da"
+    }
+  },
+  "code_development/20250824_bds3.npz": {
+    "container": "da8c4059b63b97e63f5e0ed2e098e0e07bae8a9fa9800512c601f2333507ab4b",
+    "members": {
+      "clock_product_ns.npy": "b6b5c38b31522b3dde6db32d3a7e2d322b38c35529c0105cff00d1f57008f070",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "b066fb6af21b69f8cd723ca1634d6a740bce67dfd06b94386b62c3cbe0459b4f",
+      "positions_km.npy": "dc2e56f7bf665b9d3ee52141dcc0802964881d137cdaac24d4b1e66ede246ea3",
+      "satellites.npy": "bd730e0c8e205cc86dd490450d1904dbfa0f381ea8356a131457a556333ef7c7",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "2985583a5a9df52b364ac33631dc0bc9f52cf39a7a651f04f56cc739859b4106"
+    }
+  },
+  "code_development/20250824_galileo.npz": {
+    "container": "4f7f163a25b6a79732a8b93322010e5220e04186c5320ffbd85ccbe9d3172096",
+    "members": {
+      "clock_product_ns.npy": "85df0b6b4c0d339273578b8a05ca324017d30747c7c42158402a8a0bac543177",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "4724b8a2421f0d09eccaa5f4ecafd744bdb87eef768af45c608ade1976a0326b",
+      "positions_km.npy": "b1cb3f2aae9c2d059c8a113ca136cf2014817d01cfce0d83f950efe60fc69e97",
+      "satellites.npy": "6ba91ed0869c6bf9b5f0a697065d2e43e2fc8e4662443457a148a46cb73c6588",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "45e65f4b9cfcd340b6ec910f5772853f798fab953bcbd8bdf88eadb6a0eb4a3c"
+    }
+  },
+  "code_development/20250824_gps.npz": {
+    "container": "d98131cc4b9d233683550c74b6eb85e62815cc78204fe1e1d524f05f9b60b016",
+    "members": {
+      "clock_product_ns.npy": "f2f040dd15f778a8c54152fb01d9d1a707e4188b8ffad8526f690b38165f65d6",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "da7c630fa527fe4b0018a3177c5431e0d77fd106eea88b2d9d1ff18e49d916d3",
+      "positions_km.npy": "b848264499c7945887e2f9760f2949ca1641343c95502520420b37c2cba0c583",
+      "satellites.npy": "385511803223a7f4ad04d0f383aec0c3be3fb24b693c1ba6d99e02f41e32d5bd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "059c75901826f19fdcd96d7f6f35dfd27eb92e2361f9110ce24f1cc2ab499b88"
+    }
+  },
+  "code_reserved/20251110_bds3.npz": {
+    "container": "46cc8b2c774dbca7425ddf59bf829c0c511d72ac32b3e8a76eb72f1b90a06357",
+    "members": {
+      "clock_product_ns.npy": "c3364f9ec0ac511c135541e76e81258c5cafe89a60ba9e580ecdd10577e3c1d3",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "b3c0b513ba575b8cdb5f28ed8445ff88a45d375802cdbd0c587449181ea98c38",
+      "positions_km.npy": "6514c909eb8a524f03b14d04863b79cb7de005485bd5b9b7860fd444fd471374",
+      "satellites.npy": "9db49cb493c874538e12c3e2950becbd73462222c7b3cc74a5eae86c180ae770",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "42853573cd37a3ea64becb631b07641ea868d843e6bf395f8cd8042e0d2a9494"
+    }
+  },
+  "code_reserved/20251110_galileo.npz": {
+    "container": "fdd561dce6d475bc7b3547acb0c0df8008db7f7a99f6e23af91263a3ce8c78cf",
+    "members": {
+      "clock_product_ns.npy": "001be72ee58f33c1997a58869964e2f8d6da9a6ef4bdc16afedbff6562e33658",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "97e9f3788bb3afb49860dd3dae03b3f33e19852bf29317c725b364e8d81f6773",
+      "positions_km.npy": "d47105d01492f43195e495a9aabe55a7dc921c3b72a56f92e9ad08924b47720a",
+      "satellites.npy": "b08fc9e2bc4c96f6c6e5fc6bbd3ef9ba738c90f509e73fbb49e0195be8f01106",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "d02fa0a0741e39f852e23a80b65ab311b23deabf7016fa8c118f73165a8e1a5f"
+    }
+  },
+  "code_reserved/20251110_gps.npz": {
+    "container": "40240daa3196eaba1993d37a20a2cd8a3f980dda34c20d5ead7f8087ba30578b",
+    "members": {
+      "clock_product_ns.npy": "431da0bdb54cb6f257bbb531cbbbf97118e9fef185c569fb0530e7c762375b3e",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "9ea6eabe1df9f630711cae8ad952baf2bceb1cffd40885b671374c4e1e340c66",
+      "positions_km.npy": "0d673784458e2f6fa7de47d0c41112cff23a66bfd20192961e0ca8e27941313b",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "53b488dc2ddd86c6a471f37ca0dac6ec4ee180bbef0ecbf319a93e8e11fc9c12"
+    }
+  },
+  "code_reserved/20251124_bds3.npz": {
+    "container": "3cc2a46abf8aaac78bce359d78fde5eeb4daf9cf9ed3fcbfc8b19918522377ef",
+    "members": {
+      "clock_product_ns.npy": "615670f84069feb340ff0bfb7b8db9bcfc31f380001f6780ffc6898fadf6faab",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "fd81cd42b60c7956e1aa86f7ee326890946af22170c66681d0ca7cd40038cabe",
+      "positions_km.npy": "5d89cd5e19879849bf3692d3c8a00dc2f16fef69881020994ea831f80036517f",
+      "satellites.npy": "9db49cb493c874538e12c3e2950becbd73462222c7b3cc74a5eae86c180ae770",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "ac3d5a3b99c05f618b455876d309bdcdd133a01ee39d73f035f163454fea3944"
+    }
+  },
+  "code_reserved/20251124_galileo.npz": {
+    "container": "8d9b81f8a7ecc31cf220b2da3430b4bbbe34ddb754c9bb171e1f168327498d6d",
+    "members": {
+      "clock_product_ns.npy": "4549e82a938091802a524ddc9eb5785f79aedc881cc359a44342ef5217282904",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "6103acd82f29d6b7f8c255ff51989a4934aae80f2f8cdd386716690c98d68584",
+      "positions_km.npy": "8dc7557bebd5f9d901946f5d46bc4c5a0a437a5cda22797b53bd014a7e193710",
+      "satellites.npy": "bae254605f33cab4eb39cb9d421d517bb135100a509ba056a544604bd4d746bf",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "bd7fde1191b7d19d5e02629dfac487bdaeca3953dfb2b45a35139119be103956"
+    }
+  },
+  "code_reserved/20251124_gps.npz": {
+    "container": "b5f4eebff1e661130d6aefd32ecca63c2dcadb2a874cb94e44983c24db508b1d",
+    "members": {
+      "clock_product_ns.npy": "fcd2bd2100d86b2bfa039249ac804b76c52f27b03921ac7cadd69d92aaf3b32f",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "3ca4e4d4a8c2359584826772f9d047954b5c4cfd3fc017566dddaa91eb2b44f0",
+      "positions_km.npy": "26804378b609eb09d08ce8a26fc96394194473ccb7b33213d1015d94eaabded5",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "3fbdd18251731c2a80d52a7d4adfc169814748dea6d43059da21cd5787f364bc"
+    }
+  },
+  "code_reserved/20251210_bds3.npz": {
+    "container": "f4369a0c8edf1237ed3ee39cacd8248746e401e9d9a6983dfa187f073df13a91",
+    "members": {
+      "clock_product_ns.npy": "a02adf9286282d228e28f10e4782d593bb1dd770bfa53430b1f11d65c8312b74",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "5ab62fe7215478cb0e0b4ea03b16cf7eb6ac0b31ced8cf035afec5959d53999f",
+      "positions_km.npy": "7aa52270ad25ec6d17cc840d6c56547219ba21bcac510ff7807204fa137a0324",
+      "satellites.npy": "9db49cb493c874538e12c3e2950becbd73462222c7b3cc74a5eae86c180ae770",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "b38d751f21f67fe408ee6304bec6cc567af2a0890ebfd0c5ab389f344aad9d1f"
+    }
+  },
+  "code_reserved/20251210_galileo.npz": {
+    "container": "17d18bc3c1d9136acc6b66e30cab5d0555d1f0e715d9598e4aee81b418a71b47",
+    "members": {
+      "clock_product_ns.npy": "b63a24c5cf17c08f99b2b740583cc382b6091c5dfd69651b19099d0b7855edca",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "3fe788a2668842c429f30c872b14e6b367544e749adf8fd874c1a1efaa4a7071",
+      "positions_km.npy": "db72b7dddf3b092ebd8ec33b822b49f1ae4eaf03926e416af6fb13d754e72088",
+      "satellites.npy": "64405ba2e4adaacaa837a617df7e905546626ab1055667d9186cf73bb478275a",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "f3a186bbb5e80bb2a912683b0d050386e54b087dc84815f1dbf747b2456c2189"
+    }
+  },
+  "code_reserved/20251210_gps.npz": {
+    "container": "0a2cfdea83c4325586d1711ec1a2316ef550133d8b964013c2b6af2d19169144",
+    "members": {
+      "clock_product_ns.npy": "70e0edf33ba11849bc0325cefd1aebdbec403c0655f7f97759567a669c9e35e5",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "b75673ad17db9911dba58664f16fb41be13f9ea166ca78f28a7761adb9f768df",
+      "positions_km.npy": "715beb3b20eac44039bd0456f80f72f907930ad48960c0ab2e20da200c0d19e0",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "83be6495fb6e0a4ec6eb2b322e738e03f6b67d440259def82653159fadfee746"
+    }
+  },
+  "code_reserved/20251224_bds3.npz": {
+    "container": "98b2389edcdc736784cca0d7134b6215cca630897b39cf1579faf2af674455cd",
+    "members": {
+      "clock_product_ns.npy": "5b891af9fc7445ea7c3e6954a6ebe12466255d6f6143dfd11b3fc2347bff0161",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "0b186fff2066a5ad20a88a8f4375eb8bcdb8f8d047fd548ca45705bf39d15c44",
+      "positions_km.npy": "3c52ad1e0996975543848505fef34498da3590f3e25987380e1b94595f559219",
+      "satellites.npy": "9db49cb493c874538e12c3e2950becbd73462222c7b3cc74a5eae86c180ae770",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "3553b81a389866b4dc383a1343c6ec5f38383b64e814ec663cc3c4801922f288"
+    }
+  },
+  "code_reserved/20251224_galileo.npz": {
+    "container": "fc1fed24169ccf74642ee274e82436fefa26a135f51a0ef8ca55584eb2294a9d",
+    "members": {
+      "clock_product_ns.npy": "99fc1d4e637c80fe66579734b3505159a400a49be1a8622b146352e3fc9458ed",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "9a3b8744c267b07d0fb9ec5dc8e39abf2800b5d0fa71566ad7038f3b49d96b7f",
+      "positions_km.npy": "d1a47b06a77e8b4e5eaec748f960f9416ea732dbd86716aa6262f0b8102c6f29",
+      "satellites.npy": "b08fc9e2bc4c96f6c6e5fc6bbd3ef9ba738c90f509e73fbb49e0195be8f01106",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "3420fdb7cd0a61d7ad6ca7b6d96310abeb7b50e1ef1811ac4597e862f57e837e"
+    }
+  },
+  "code_reserved/20251224_gps.npz": {
+    "container": "661180563da03496bf151ee710223bdb7b55c40452504f8033cc9445d4273a25",
+    "members": {
+      "clock_product_ns.npy": "633d84c9d6d13118e4a9592fe5b16b59b61a0b9174d5defc29a6f27b19b4ea6f",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "f204984388425aeadd3159ad97b333bae3c2ab1fd67ddde1827fdcb32acce60b",
+      "positions_km.npy": "d6aebdc41b2230587e4648ff14f66d6a25527c15200a29f6ed2fd8be20d0e8d7",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "1a10c3c8e1ab515b4eba33725d7af79d1dee07aadbbf3687453da3fd6374a5cb"
+    }
+  },
+  "code_validation/20250910_bds3.npz": {
+    "container": "0b5771d5ff66e779d386690638447453dc928801b017dc723f1354ce2d143b9d",
+    "members": {
+      "clock_product_ns.npy": "dc1a66fc7249ec4c81e1ee7645226f309407cccd314f556e4c3946371a5eedc1",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "d083b2d2c2a7c0d5d09230d6a994cc227284b0075d03e6516ef71d5b19c8bbea",
+      "positions_km.npy": "b3df402d3fc88c633dcd80ce30cf7541cbf959448449a2e5b89c1d28e8a1e589",
+      "satellites.npy": "bd730e0c8e205cc86dd490450d1904dbfa0f381ea8356a131457a556333ef7c7",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "b742e483446bcb6aa79ddb03723feca2b268ae9661f369f0042c0c3a470d7c64"
+    }
+  },
+  "code_validation/20250910_galileo.npz": {
+    "container": "cc6f001fc72e8921a71c1b88b7133a5ba9825b4c2fd10096025e4a158302e7c3",
+    "members": {
+      "clock_product_ns.npy": "cf102cf8ced078ea2e9047bab95a34162945de1fdb732f8edf873fb41f6b531f",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "5b5f27f48c44583b7a30451660c021d5f56556481295dd70a01a15e25e6f4ab2",
+      "positions_km.npy": "4422545e4cb8528dffb87a7c8f98e9d58b315d0b6c370c5c968264682364df8b",
+      "satellites.npy": "6ba91ed0869c6bf9b5f0a697065d2e43e2fc8e4662443457a148a46cb73c6588",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "b45fadac58c0d9cc18c516ecac0a51f647e67bd3056724592a3b5d385e436b43"
+    }
+  },
+  "code_validation/20250910_gps.npz": {
+    "container": "015ace0b96329618a9a1f8bf909f337b695184e0f4fe062ff87ce44b99550b42",
+    "members": {
+      "clock_product_ns.npy": "1358ca18dcc8be806d8380c4e4857cd06cdea59a6b912f3d6902a11fccfdab87",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "3059213a5156f76cfbe2beabeeb8ff137b92cc3dfa76dd191c1650dfea269435",
+      "positions_km.npy": "264329e3b7ee38a676eb3e774d2b971b48dc0873237487c07840618168134ae5",
+      "satellites.npy": "385511803223a7f4ad04d0f383aec0c3be3fb24b693c1ba6d99e02f41e32d5bd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "450e62ec225693e8c4bdc93d1526f6a7c932c8f088023fef640e448aca5846c5"
+    }
+  },
+  "code_validation/20250924_bds3.npz": {
+    "container": "e86172a9a019aee95ce7703a0a9090b432ec715576633fd9bbb066504f9ae489",
+    "members": {
+      "clock_product_ns.npy": "153b644be0dfde3e0e655d8317a02dd0da4ba3012bca61fc561015ffae93c976",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "c69682c4c4448b4b7950876598bef6c02f75a3392c958c55ae02b237cf36eca1",
+      "positions_km.npy": "926f6fee2c7e571bc265207a3e873c1931c8e9845380203f4d0529b53261ff30",
+      "satellites.npy": "bd730e0c8e205cc86dd490450d1904dbfa0f381ea8356a131457a556333ef7c7",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "fc8bed4b8f5ea608d931a6ac4b24e51cf006ac0c894b81758d01721938d853e1"
+    }
+  },
+  "code_validation/20250924_galileo.npz": {
+    "container": "6ce3fac8c2c3b5d7a292de9d3a82c11d9b14503d22c973de8eba569a49ba8a90",
+    "members": {
+      "clock_product_ns.npy": "c3ab903406a9c2b5eb4abb97efa15a069b7f8da981eb042f14444c56233d4e15",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "d435be6b8b851853553ecb8bfabec5443c86ce611d948f694f9ef0db9cce7649",
+      "positions_km.npy": "35222ca4c530bba38587fc122baa8015d3376dd88e7184159e373c9855318b33",
+      "satellites.npy": "796382b7d6de098561b58a47379d05cf0fac08f773ecb16365c74bbba7ada642",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "4389a63dfc728311783297075f7e2660357a134eb7f9fe8ba7211b80fd011ac0"
+    }
+  },
+  "code_validation/20250924_gps.npz": {
+    "container": "d9193e072bc7783ccfa29286063843de7461cf330008e8fe76889367e8664979",
+    "members": {
+      "clock_product_ns.npy": "5a54ce151f5a567b28cc514803dcee884492450802d4dfbb48deb1050a258e80",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "415e24ed0cf91e9bc99a1cc7fa82857594cd00224fbdeeb3ce5b365a39f19f99",
+      "positions_km.npy": "d3ee72fb9cc91cfd733bfc433bcabc75edbf293eb53b9fa03fc87308c6c13b22",
+      "satellites.npy": "385511803223a7f4ad04d0f383aec0c3be3fb24b693c1ba6d99e02f41e32d5bd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "4fbacfe66fa2c7a88ae2bcc4aa1c6c16ef08787dee15f61242cc39e7fcb90062"
+    }
+  },
+  "code_validation/20251010_bds3.npz": {
+    "container": "e9b6e727ed4b5c64964d0d9363ec8b598f35482936f8dd09891e5a55d7dfd983",
+    "members": {
+      "clock_product_ns.npy": "f38d245e8670c407ca75d40a2740c61fd42f459dea214cba52be70dde8b1fd72",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "8a647a977c310eb76bab660814b50ebf1ea246438d163a493ff809dc54d5058d",
+      "positions_km.npy": "073f569a5eb1f3c90f49800eb699b87b3d93389f0f7b6cf29cdb18d6f4bce887",
+      "satellites.npy": "9db49cb493c874538e12c3e2950becbd73462222c7b3cc74a5eae86c180ae770",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "6a6b7a57685ef1e0ba72d8a593fcfc6dd3332a72f6864aadf4755e3928321884"
+    }
+  },
+  "code_validation/20251010_galileo.npz": {
+    "container": "4fda4e7d562ca13fe33ae4574682914be02743ef5dc0285e56c85eceacc76914",
+    "members": {
+      "clock_product_ns.npy": "77f2c5154b77958e7ec0f7b5945234025ef14ff9eb9025d8ca2b38fa018ac8bb",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "163a57e40ebfaa4fc72b441918621dbc0418ce02e91d28531abe1730990443e0",
+      "positions_km.npy": "9ad1ea59daf857b11bf35f629c69e1bae2e2ab6cef926d67bfe646d197d316b8",
+      "satellites.npy": "6ba91ed0869c6bf9b5f0a697065d2e43e2fc8e4662443457a148a46cb73c6588",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "1b2dcf10c60b001f63262729ac499a132664cbca1a48124201089ba46a4ee7aa"
+    }
+  },
+  "code_validation/20251010_gps.npz": {
+    "container": "bafa5526b52ac4962a53887d0fe50f200d8f75295a3c22cdd28cf3b2951307a7",
+    "members": {
+      "clock_product_ns.npy": "544c4277b6702072a98ae3b0ba75391783507a49e00d22fcaaeb98f17968e9a8",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "95842c5ef14a81037ad1d8bcab3ab67ec072320311789ee9fd76b6f617ba349c",
+      "positions_km.npy": "e7936c70f2ead34d4ccb2c5ec14b2b76cfaff587094590c4bf713895b0024249",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "2f0904b56f72304cdd8d4f75a1b708ba4ddd6a11e0a956436281eddda1b8ddf8"
+    }
+  },
+  "code_validation/20251024_bds3.npz": {
+    "container": "990dcbcacd9fd564e77fa9d39f17cc9eb3fc1974281eb166cce86f67737d84d9",
+    "members": {
+      "clock_product_ns.npy": "2e249447adfd919442f4b1587d7130df368b1574b89c3b4e750e82042f85f7f6",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "68a6614c5236e19da719d080c794ca9f96f2b0c2e73f11f273aa1806f0df3003",
+      "positions_km.npy": "0cdc5941e123b8342c62284606cb4055f0ecc982911cefe4b6a2e12ea50899ec",
+      "satellites.npy": "9db49cb493c874538e12c3e2950becbd73462222c7b3cc74a5eae86c180ae770",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "8de4f5353fe88c98743f0d519df60d54f646f688f98ce2869a325d56886ed30e"
+    }
+  },
+  "code_validation/20251024_galileo.npz": {
+    "container": "df22b77625c16a52377686091e665603f1f1ac251eafe1e7b53ef34ef64ddd28",
+    "members": {
+      "clock_product_ns.npy": "17298d9208cd19e91657fea4c30f506486e8152df816ab887d85265b1d8ae448",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "80cc4aa6e56eda0c54eab70ddf34baa3a5c01c11b524684738c747bce4644254",
+      "positions_km.npy": "376ee1a7aed3b9c3179eba4053c6bc06b24a1d31b43e83be98b94649e0527e00",
+      "satellites.npy": "6ba91ed0869c6bf9b5f0a697065d2e43e2fc8e4662443457a148a46cb73c6588",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "2d79e8fd34cb8e9d935b8441b888416bd86426e878c494d3adee73e23fb86069"
+    }
+  },
+  "code_validation/20251024_gps.npz": {
+    "container": "d7488812fbde86245b4c68a392670c6f3c8a1f1d3d543f4ba748a5bb2f421101",
+    "members": {
+      "clock_product_ns.npy": "2928ec2fb57af4a23430654c973608955420578ba46bb49b1e708d95cb9f3101",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "3a847d92a0ec1e67c20465a2d52812fd7068a46c7a4d56a0e52aab44db7f1bf8",
+      "positions_km.npy": "8b635a3e78b1d5a1fa3d32c6c4f0e2a9a2c7d7ee72b8fa3f60718b9b2d1e8533",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "34bdd87b08d7456345b69a6d830f58b7e5c787fbcdfaf17f9fc05fd0acb56b6a"
+    }
+  },
+  "external_2026_24h/20260110_bds3.npz": {
+    "container": "4bc4ba88e8172b825252e0fcdfb5b8a5e245572d5ec5124c3a1eb4cdc83d2906",
+    "members": {
+      "clock_product_ns.npy": "ed2cfa9ae8ae1626e6a6d6874992ff5f03bf47522926bf7689e8e145dcdba9d8",
+      "gps_seconds_of_day.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "metadata_json.npy": "b558880aca2df1fdffcdb3fea1df7e5ca2606d9f6b5485d27d0315a37775b251",
+      "positions_km.npy": "a10cd85f4938a25b0b8a8317e8c0f238c8cbcf9af3aa581bf4dfeedb810dd528",
+      "satellites.npy": "9db49cb493c874538e12c3e2950becbd73462222c7b3cc74a5eae86c180ae770",
+      "time_s.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "x.npy": "6e13265dea7cfae103c0316d32858e42c8d6b159203376c9aab6c8880f86f92e"
+    }
+  },
+  "external_2026_24h/20260110_galileo.npz": {
+    "container": "fb3ce8e87b95ff3214e0bb57f64e0cd0f2a5fd1cc219d44fc1606fbe6087be1e",
+    "members": {
+      "clock_product_ns.npy": "74df37f0083df23b35bd7a924dccffb83afeb118aa01c9898786af874f057ae2",
+      "gps_seconds_of_day.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "metadata_json.npy": "0a3d968c3366de6d19466b488de25e99cf45debb8afe124b3ec554f612bf0e57",
+      "positions_km.npy": "ec8219688e24e3fbc9c6a6a4e1a7a12ab9d8f18be9c272f0a7fd6a924c47cec6",
+      "satellites.npy": "b3d6d809ed41164d2e13df37d2899d29ef08ed8fe80af1353c54ea5583bde6f5",
+      "time_s.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "x.npy": "d89b3f1a9ba1bf6b7bf25f2d0e9507fb236c53af6435db779cf9f122ee716d0a"
+    }
+  },
+  "external_2026_24h/20260110_gps.npz": {
+    "container": "fdac9cdb7b3f1341c507c05146bdf4041ab86b677fd519c60a29f780d5a16d2e",
+    "members": {
+      "clock_product_ns.npy": "abca3691283e0364a085956e2f7813d019c25a5f06e7553ded6662a1d4f37690",
+      "gps_seconds_of_day.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "metadata_json.npy": "a47b2237892a05a786e9fe928c5515a4e710c6184e0d643b90aae32f082974be",
+      "positions_km.npy": "fa6b74b2f18fd9680cbfafc400e297520642066ca363e0416174292d594cb50c",
+      "satellites.npy": "385511803223a7f4ad04d0f383aec0c3be3fb24b693c1ba6d99e02f41e32d5bd",
+      "time_s.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "x.npy": "f13c530536a7d3836310c4f273ffd586f2931d82e7021de4882d261953de9a7d"
+    }
+  },
+  "external_2026_24h/20260310_bds3.npz": {
+    "container": "e2e2cd77f1a387a237e30fd407f97dcdc302542b60ad6aeae5be0977787bebf1",
+    "members": {
+      "clock_product_ns.npy": "12f7731c0e1865346d221c1e9b112af7f95977f878daf9fddf19b61c446a6943",
+      "gps_seconds_of_day.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "metadata_json.npy": "8a2a02600d35e23eeedfb85b3ab0b29e34fa6cb2839cf75b2d12d1f76c7172a5",
+      "positions_km.npy": "f9860a7267965c4e7accf29e524b1127e1c547b09de68a50ad21c36edd01f5bc",
+      "satellites.npy": "9db49cb493c874538e12c3e2950becbd73462222c7b3cc74a5eae86c180ae770",
+      "time_s.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "x.npy": "093f132e8afb1b77de445523acb5ee58391266f36079c357cb22e98db7057819"
+    }
+  },
+  "external_2026_24h/20260310_galileo.npz": {
+    "container": "a5e858517188d0200cfe5d8c0b4d94672981a48ae9668e371149e1faab2a52ab",
+    "members": {
+      "clock_product_ns.npy": "cba28e701d3ca2f009815a7b0b21f7fba8b716723f7d6cefdfab01f931198718",
+      "gps_seconds_of_day.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "metadata_json.npy": "8df665a93e7547804a3ebb83de2715d072dee1bf9ea874f7ce44dca748a7f399",
+      "positions_km.npy": "3d673c1fb19b4373df8057deb0f28d864b1226e2fb1a63159684c9d71ce6b4a1",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "x.npy": "54a8590952d46e4a4231b0badac2e9cd785055118178d05aab5eb0e49093661c"
+    }
+  },
+  "external_2026_24h/20260310_gps.npz": {
+    "container": "95df309dbab5353ff2dcea42d296be5f09de768a0f33e181a41fd49038b00a35",
+    "members": {
+      "clock_product_ns.npy": "601e31e4dccb906a990ca9dc90a5ffd9eba0b85be04e4ef2523d2abea3a363ea",
+      "gps_seconds_of_day.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "metadata_json.npy": "f70bd2d203468b6a1105cf66a1611ddb50ecb5d63b163cd0463a7bb2df7908e3",
+      "positions_km.npy": "0e42a89a616913059fbc70ad79b382fb2dedcbe229e992623c19cdfb3351806d",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "x.npy": "954a20500b26acda1dd889998469caba53ca2e7a6945d9df1ac66e05b6b5aa4f"
+    }
+  },
+  "external_2026_24h/20260510_bds3.npz": {
+    "container": "3244eaba2e3456056ee721b4b61d590e4715e0ff5e0128895fe0a4f2f0f2092b",
+    "members": {
+      "clock_product_ns.npy": "0baa72c26842ab5955e50952b2bd62f91caa274f97cc7062d804b033c9d12b84",
+      "gps_seconds_of_day.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "metadata_json.npy": "565adc53451818884be7bfc5b15ef7771c6161f1c189f0526d8c64703cda78df",
+      "positions_km.npy": "e856e16135ff730a1df011268eb214b1776e56f53a6c8d2d86f3e907b8fe0e43",
+      "satellites.npy": "53ec73c889e863d1dfff1e2cd84d305c8c1975d3a47f878704276927802f617e",
+      "time_s.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "x.npy": "764b4cbc1e4c94fe3146ca84097fc9458229e3da2a85d57f0b5c219a1055996f"
+    }
+  },
+  "external_2026_24h/20260510_galileo.npz": {
+    "container": "5c2e63eb0df091ff10db78c115a7628bfab8c9e745e0dd37b1a60139649a82ae",
+    "members": {
+      "clock_product_ns.npy": "a22ece402ef14aa6e113462b1cb0918f482123f1baddb841e517b1c57a15f335",
+      "gps_seconds_of_day.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "metadata_json.npy": "36231977400fb7d6ca8c198a7035c02d85ca7ab9f21fd3a60b64985556e595f6",
+      "positions_km.npy": "e15a631d1f4d2d38a0329173cde88ce3597612b44fece12acccdd0dcf1fbb889",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "x.npy": "89839885e281e6e3c5626713a0732ff9a2803d8ee67e5fb7c482a3fd631cb271"
+    }
+  },
+  "external_2026_24h/20260510_gps.npz": {
+    "container": "478c29b66da8d71e130512ebed2c30357c5be53d6194e3b6d54137c2da053524",
+    "members": {
+      "clock_product_ns.npy": "ee20907e839bd723c3dff5fcd0dae8f2c6942e706c6786a81b3e4c5b69f33aff",
+      "gps_seconds_of_day.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "metadata_json.npy": "d6e1c8308c0a335a512b1d9cbfdfefab05e8981547bc9bc3a45e16dbba45be6a",
+      "positions_km.npy": "1085fbc267438ef039fd146efb3e537c5dde13e0e7d7f65a02bb4b862d79edb3",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "x.npy": "0f519c719509684c50ba190761c3994f404d7d20f035e6a470c0e2e9affaa5dc"
+    }
+  },
+  "external_2026_24h/20260710_bds3.npz": {
+    "container": "38d6e76ec3bfb68de67f527a042fcea2815cfe4ed1684d3cb9aafb06f4307743",
+    "members": {
+      "clock_product_ns.npy": "882f2cabc71d53bb002d4721ff36eab828f0c6cb1c0aecc95c0c764df84bb71e",
+      "gps_seconds_of_day.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "metadata_json.npy": "ca2cbde1928b09d0c243af3d31814902dc9e3179a7b020f78da79abab53668a1",
+      "positions_km.npy": "49d40b3b1efa65ddb33a42efa5da5f65c25a5c6fcfaf439e20d5531f5001630b",
+      "satellites.npy": "53ec73c889e863d1dfff1e2cd84d305c8c1975d3a47f878704276927802f617e",
+      "time_s.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "x.npy": "fb6b21960cac41629dbe32421567551aa8786bf6404158b8449f3c4b56ecb932"
+    }
+  },
+  "external_2026_24h/20260710_galileo.npz": {
+    "container": "3ae9206452b11272932240d98b7b3ccc5f12418aed9e013c48c72d4d30df8755",
+    "members": {
+      "clock_product_ns.npy": "31abe1c5b66d444aca8c2c52de37b6c61ff1bf4b837575bf6fef6758c766f3ab",
+      "gps_seconds_of_day.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "metadata_json.npy": "422418c33aebcbe625e187940d60f281de7d65004b5de9f8666cdca3742b07a4",
+      "positions_km.npy": "71541890f8da8f2a5181625bbb2714283f73dee45916a6ccfeaa53492f09382d",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "x.npy": "f0e5471d905dcf12c430747307f65ae6aa9ffdcc09e19a57dbaabb201156c31a"
+    }
+  },
+  "external_2026_24h/20260710_gps.npz": {
+    "container": "81445d3de0cadff2bf145acf92bf408f412fdc4a0c1affbe1078e3af2c623ef8",
+    "members": {
+      "clock_product_ns.npy": "745e81500a70b77a5be913aadd7709938e3c7c2c5815258bbc9b87ab50834be1",
+      "gps_seconds_of_day.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "metadata_json.npy": "b6cef994872565f5d84260def1dc7b90e63db6bcc90b84f713cd2eee8c1e77d0",
+      "positions_km.npy": "081475c94eb4c8a880d8f2318ea435c0a77df4a4a1eca08b9512874000448c0c",
+      "satellites.npy": "d474376e33b8e04873f4d4fdb88da43ad822ccc6bd81cb515309affa380a0652",
+      "time_s.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "x.npy": "965c56e98bab65aea448161df3cd54c45551444c7bf26cd0bd5f8c8890c9fc68"
+    }
+  },
+  "external_2026_24h/20260910_bds3.npz": {
+    "container": "da737d83d00244775d4f3244dc62462e50c206a31af22fb417fd32c6f346ddc0",
+    "members": {
+      "clock_product_ns.npy": "e937f6aeef1368b78343b59592ede490c2573759d5fe5433b9dcf64e7864ab68",
+      "gps_seconds_of_day.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "metadata_json.npy": "e1f49046ef9dc308bbe0790b73ffa8ed26fa595f395bba5b97b773d6697873fa",
+      "positions_km.npy": "62e830aeea577487bd5e00babcc286ea4365159a66c756644b058043182e077b",
+      "satellites.npy": "53ec73c889e863d1dfff1e2cd84d305c8c1975d3a47f878704276927802f617e",
+      "time_s.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "x.npy": "7bf2c60253de9dbd3be6ff6c7fb1c0bf9cab9fd3d7e88be243f753a7fa0059fb"
+    }
+  },
+  "external_2026_24h/20260910_galileo.npz": {
+    "container": "0df61f5f5879a9871230e59714d660bcdc0767b44f1f60d8a775dbae4dfe1664",
+    "members": {
+      "clock_product_ns.npy": "415d208eaabc0a800108e624c8b82dcfa2fb32b117146b6b2426f4cee792e8ac",
+      "gps_seconds_of_day.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "metadata_json.npy": "27a578e1ca545b3b1c6b95c2241d05855d07aa00865172669071859a787b7467",
+      "positions_km.npy": "463c3ec1f92873f9107d32ce868a9372d7e51edf9a1ed77bac9f22b00ecb7e1d",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "x.npy": "886be2404b0aa965669efba08ab9da0576e3eed371335c925db901fc450a1b28"
+    }
+  },
+  "external_2026_24h/20260910_gps.npz": {
+    "container": "6ca8531c43d8567d358e095de5e0a0f2c3ab7403af2ee5418d392440d974a880",
+    "members": {
+      "clock_product_ns.npy": "d48cbc8d1a1e6fb789050c76745eff02d0d356047b605a890da742e5c75d9397",
+      "gps_seconds_of_day.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "metadata_json.npy": "98bf9414847dc639d4b97e0d5ab4168a84dd954c8e0172ae3bf47d8eabeb205d",
+      "positions_km.npy": "c96f37b243ed87f603fa24fb3aee2a1e89a4205231f0853f2905487dbccf8da3",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "x.npy": "677277d38d4abc39c3d054d5d1dc8f7103e9096d279f46ba072febebc3e5479a"
+    }
+  },
+  "external_2026_24h/20261010_bds3.npz": {
+    "container": "d0cd4e23f4892e8ff4ea70d14948080e79a6915908bb5d254d8dad2320511fca",
+    "members": {
+      "clock_product_ns.npy": "8c498b54932850f22395b92ce77d2ed22c8d3733602e3e51ab510fc34a8ced91",
+      "gps_seconds_of_day.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "metadata_json.npy": "6d08565c793cd68cf06acbd6ea0100455bea321df438f94b657515ac5f474000",
+      "positions_km.npy": "1442af4b3fb790984721c69ec67fdbbad3871dae0b64feaead00da6a95031033",
+      "satellites.npy": "9e2b97d865d088430f51d0185e4f5f5d80bf0e5723ce54d6ad244c525d4bb443",
+      "time_s.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "x.npy": "c7cc94cb3aafbfc5d8c3c93d09323348cb5d0450b89bcf29793cde7723421f1c"
+    }
+  },
+  "external_2026_24h/20261010_galileo.npz": {
+    "container": "355d761e125af00266dbf134f9a81e0e72e43d9dd57d1131e7a98405be10cba8",
+    "members": {
+      "clock_product_ns.npy": "f3f49e34fe434125365ebabedffd5cb022df557bdf5c3adc9ac7aaa7bb40cd99",
+      "gps_seconds_of_day.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "metadata_json.npy": "b6c4fa30727ec8951062cc54b82f5c9e9011b311d9d91eda5b3f5b8138257dfd",
+      "positions_km.npy": "44b3d9d076923c47bd693360503f8848169f16b73c1acc098c32d5f15a30a800",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "x.npy": "bb12962d01ebf7527786f3385075d56ba8960a757fea4055ff1b64c4ddc537a5"
+    }
+  },
+  "external_2026_24h/20261010_gps.npz": {
+    "container": "a68ace59ff1c065bb72f25af178db72da2b556e7f28e5907ff50f326c3160141",
+    "members": {
+      "clock_product_ns.npy": "03b5b58e73a7641fe5f1231f63a5abbd7b6a047135310d53f24783cc707a151c",
+      "gps_seconds_of_day.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "metadata_json.npy": "c3398b13b76a3af051371e7763427ce11397309f7af688110c5836610798d1c1",
+      "positions_km.npy": "c4a0897ec9dd704b87ad1e91e2c216aa23a2b45d6498cbbd70f5fb06c3265d1b",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "c8d2e8946b5c34fb22a513b195e90c04d90e59aeb21c6f656dfc9471f2b838a1",
+      "x.npy": "00a43d46f146562a454c2face1be5203bb83a374abf5bcb4acf25c23e9151d01"
+    }
+  },
+  "external_2026_4h/20260110_bds3.npz": {
+    "container": "9622bcb97de5a227c830bb4823a78029f143b246eac9d0adf64a622124c87858",
+    "members": {
+      "clock_product_ns.npy": "3a1a1b810245bca96bbe49c54a9514f9c7550cdd91f3fe5ad4bfebe6e6330704",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "622d7b8bde9d2525a28c300afcd75b24cfbfeca5252f24327e1620e34c73c711",
+      "positions_km.npy": "873039c5062fe0920eb84eac6b049cb48dd6611e017536702c862d8ed4d16ff7",
+      "satellites.npy": "9db49cb493c874538e12c3e2950becbd73462222c7b3cc74a5eae86c180ae770",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "9486ba1fb367a1e7ce597250ca3ddf4494f8ab5ed54bb75195ea8b070a3d14e9"
+    }
+  },
+  "external_2026_4h/20260110_galileo.npz": {
+    "container": "27d4270386b0e94ea38dcfaebc8c7166b9ded0aeb624bafa216cc5642772189b",
+    "members": {
+      "clock_product_ns.npy": "6562e9298c8483c4ae781eecf84d705909f47bf2c124d8c793c5127b33061fdc",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "3fe8a10d3ee3de0c690ae5a92bce9221feddf41aa280c73ec4d35eefcd5ecfa4",
+      "positions_km.npy": "97a2d262e486944fa462cd9fced7e2b464bf65f021a635e22f02e0cfcc6e6463",
+      "satellites.npy": "b3d6d809ed41164d2e13df37d2899d29ef08ed8fe80af1353c54ea5583bde6f5",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "51efd9a57d72126aec7f62a696820ac7b5e4635c4d17e6cc675451322384bbbb"
+    }
+  },
+  "external_2026_4h/20260110_gps.npz": {
+    "container": "171489ea007fdf31cfc838d87c3d836efe2c426db45cb2f39835d97b1557084c",
+    "members": {
+      "clock_product_ns.npy": "9e6adbbd308410efc0fe910fbd77959ae7cc681e948aa6d1ea82184dc37b90bf",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "6a0812a97584c4755e5ac9d8f4da6cf01a048349e42a4faad49d0a8a4b04f35b",
+      "positions_km.npy": "e4aa66352bba7486faf58458199ccc51ec9ea1135403fc5ba466513754892723",
+      "satellites.npy": "385511803223a7f4ad04d0f383aec0c3be3fb24b693c1ba6d99e02f41e32d5bd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "b1b1685cec0f60b35198af852b5ccb50c1b33e3cb736933d28d03bd9a5210c6a"
+    }
+  },
+  "external_2026_4h/20260124_bds3.npz": {
+    "container": "ecac4cacea2404ae49998bd3daca33adaf681f9786e350b81231f3831175ab24",
+    "members": {
+      "clock_product_ns.npy": "ff01d210c3893ea5b1060c144e7802c58ad7adffba904cb580d5b09f80d32e19",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "07ee6e669daa400504debc5c6381bf84e3afc49514a0564eac655037e16ffbd0",
+      "positions_km.npy": "38e9152a19da89e78358e66dc0298dbab5277f4cf7f4f7a72824c8a110ae47c3",
+      "satellites.npy": "9db49cb493c874538e12c3e2950becbd73462222c7b3cc74a5eae86c180ae770",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "a74bb5aae79c2ffcbaa866c82314cf4294712f8662798cb8cf06d852ac5f0dd6"
+    }
+  },
+  "external_2026_4h/20260124_galileo.npz": {
+    "container": "5106c25f09c995aeef54c4c9013e89577214024e418fb9bb4a1c1c0b732f0cc6",
+    "members": {
+      "clock_product_ns.npy": "3fac1e5744a9415cc7f18b52061a362f0da5cd96e3f197cfbf12e85e6ffb37d5",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "f26fe570cd1dfae9ae1490484798428703d6d09d7c47296e832d9af0b8beddac",
+      "positions_km.npy": "094d12966781a367e5ced8e72133d65beef0966c24f072e833c2e1fe2b3b15e0",
+      "satellites.npy": "b3d6d809ed41164d2e13df37d2899d29ef08ed8fe80af1353c54ea5583bde6f5",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "a9f9f8b9956954081b8f710900f4448e5013819f889414405f8d9e8f9cbc36d9"
+    }
+  },
+  "external_2026_4h/20260124_gps.npz": {
+    "container": "8ae12ef6ce9f626bd2ca29bbf37d10c027f00cce2595c03b13b54f5d0198d3c0",
+    "members": {
+      "clock_product_ns.npy": "40813a754dbf28e37aa63010e52efe3bde7e64c968b6923f6e2006d83ff49a87",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "ded10e2131c502cdedd7aacc46b87e53772f1b3aa732323a9ba79022d0d23999",
+      "positions_km.npy": "e2ae29fe0d303cd5573d71ad27bb0ef1462ce1995c84e231491790a7afa26d92",
+      "satellites.npy": "385511803223a7f4ad04d0f383aec0c3be3fb24b693c1ba6d99e02f41e32d5bd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "61f382a34cff02cf43267ca9366527494edd192ed7bc68e0aba1162be2b17468"
+    }
+  },
+  "external_2026_4h/20260210_bds3.npz": {
+    "container": "d07b4198f64451ba8524d1f8d33a4530a4d5eb0b184e3dee6f1d2a2f11a29493",
+    "members": {
+      "clock_product_ns.npy": "ab03ad4cb578c5dcce337e1d0bde2d488ce3ac6febcef6e511d711019e30ed35",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "6e1fe8dbdfcadc3697583adeb8e47adf74fde5d55cf8e3160f5231430abdcd2b",
+      "positions_km.npy": "24bc797c2b0c17132c66719108bc843f54c500aa44214bc1cd326de038d45e88",
+      "satellites.npy": "9db49cb493c874538e12c3e2950becbd73462222c7b3cc74a5eae86c180ae770",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "c4b16362a46da4def1141c2f99b55b6cdb636fbd96d0ea34a1d6627237dcf01d"
+    }
+  },
+  "external_2026_4h/20260210_galileo.npz": {
+    "container": "83e4089c77f0ce9cfa1420b24be3352fa2594671e262a1cfc4ece9ff545ddf60",
+    "members": {
+      "clock_product_ns.npy": "ba9eb845481454a590da05f64bc2258c355e8b3a0773cff7287b44bcf1f6b283",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "ca9d67483261065c2db855a900deb4392964a78e7ab2f6471ec3200babfebb50",
+      "positions_km.npy": "3ef2d33499109ccd307e25fbb2e621079d2488d59e370f19b77d39b0b33b2b8f",
+      "satellites.npy": "b08fc9e2bc4c96f6c6e5fc6bbd3ef9ba738c90f509e73fbb49e0195be8f01106",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "1d0be10874ec7e248c7e6b8a2096f4750973b656b70ffa6df67431bd15ad0d98"
+    }
+  },
+  "external_2026_4h/20260210_gps.npz": {
+    "container": "1fb7e5b5b708e845e88961dfb0f6bd76965d91ef5b4ff2aa59ec4d503888dbfe",
+    "members": {
+      "clock_product_ns.npy": "a7fc14d1faa88298fd7c9e997ec1677851761fbe4e6a8b2868e65766ffa75ef9",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "96274101c2e18b73e1181740460d561119a83c990e081b6792c61e8ab4a65011",
+      "positions_km.npy": "0912f9b2dc530f1cc55e8750e229724890f091eedafa506fc9602086e9046054",
+      "satellites.npy": "385511803223a7f4ad04d0f383aec0c3be3fb24b693c1ba6d99e02f41e32d5bd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "405715a46831a8e0a68b50d70bd150e46c4818eb18241aaeda3775dbd88981d9"
+    }
+  },
+  "external_2026_4h/20260224_bds3.npz": {
+    "container": "c1a5c18ad67f1c62dc476537659a076dbe73d48fe3e3e2b913608fb335f7c714",
+    "members": {
+      "clock_product_ns.npy": "b8a582cda44a04a0153a653bc04141ec0fb332e71c2eb079d41fb3dd4b04f8aa",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "068de3a4a8693f854749f5cec2b27b2a74d36ebfaf2ec2424d15418133adc05f",
+      "positions_km.npy": "5c27fa92edcecc11aa20affd69eec4255747cd89f28a986b6a8cd262d10f1239",
+      "satellites.npy": "9db49cb493c874538e12c3e2950becbd73462222c7b3cc74a5eae86c180ae770",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "6a017765b275b5df3642153c234ecd720569fade76730f36def79997b33d8182"
+    }
+  },
+  "external_2026_4h/20260224_galileo.npz": {
+    "container": "6c680ce5952f126b900ce8c8d3d460706f36d019774e3678c0099b349f5c3c2a",
+    "members": {
+      "clock_product_ns.npy": "f71d263ee2decac5bcaaecbfc36c38e1ec37aa6818ddde222fbc9889b85b0390",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "ad9ec359a4cce493156ce02ec0552349a9d5f9cc384e9ed987a14c0f0ed6818d",
+      "positions_km.npy": "5bb216decaf2445dc31fc7090f31dd102905a5fe451403c1180ad6d929519237",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "cfac61fb314e6af1d1d7a09f1e10e6ccfd79d789e8a2f4d6b7478e743e281d05"
+    }
+  },
+  "external_2026_4h/20260224_gps.npz": {
+    "container": "6851cf38452a3665cd4fec8a16637091df1f08f1390ee397623212f2035fd850",
+    "members": {
+      "clock_product_ns.npy": "8b8968ac16e6e51b524a0fd96fa6367b2e23bbed0d7ca3874e6bf937c66bc6b1",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "df5c1de6c7ff418fafa379d93dae82a6777555ca368c3145d9805774f247d6b5",
+      "positions_km.npy": "a1d3114e3d0213e154f24b03e85e564e744b973b569f67be3c86854ff2d7ea62",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "af093139eacd05cf3b8a0bac8df0bf86bd93f09371285f03adc27d14cfd26e5e"
+    }
+  },
+  "external_2026_4h/20260310_bds3.npz": {
+    "container": "40c9a44b29ac8e6f3b7fb19ec5a436cc04204abd6ce3bb641cf3716d68bbd5ad",
+    "members": {
+      "clock_product_ns.npy": "8d5d2160f4368a1490721bfc031db30d9ee5d4162411d5a4f07ebf6ee41b4de8",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "539b02cee789e743ea0f3be90987819c5ebd35d83a130d5c8ab24a870617657e",
+      "positions_km.npy": "3fd4a15d0691728662a5fd43408943dd54bd40f274dab6c0b8eb95359a4c43ff",
+      "satellites.npy": "9db49cb493c874538e12c3e2950becbd73462222c7b3cc74a5eae86c180ae770",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "6f6c61081e4595e02860e70b8015907de10da9e0d2e87bb0523f0b4209137f3e"
+    }
+  },
+  "external_2026_4h/20260310_galileo.npz": {
+    "container": "86bf41a759cc87b08865c83ceb51167311a8df9424b82ea5c55949e7ad17f2a7",
+    "members": {
+      "clock_product_ns.npy": "6e2defc442a1a3834ef77739cd08fb81bd697cf7727de6913dfba37247ecf91b",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "edd757bcb8ea02220c33b02502ae50b59142c808ea741d53a2723c1d61708316",
+      "positions_km.npy": "a9be95b3fa04fb916485cad1ca0cf330d058b3a0ca6bb50de1df69dfc9c8c405",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "e3aeacea42fc391331229240770186fb29d2ac208077a1a3da7fd15529b5c127"
+    }
+  },
+  "external_2026_4h/20260310_gps.npz": {
+    "container": "6322e522a411b848bb0008c92a644f6b8b7706ac603036dcfbaaea21ba99ba38",
+    "members": {
+      "clock_product_ns.npy": "378f7f611356ea9660e63477c77335987f642d1143d550ff91f49e5ae8269137",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "36d3abaff0f3a14b9c3e87a7967364336f515f6de5929aa2243eae7e4145dd3f",
+      "positions_km.npy": "d0673bc68728fc20020cc643d87e3eae4d7274dd5d3dd8409a1d414b669bcde0",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "01051a28299aeb2a6c703aa8803a4b5f5b001aa4ca92e5a4c64b64c7c893ce14"
+    }
+  },
+  "external_2026_4h/20260324_bds3.npz": {
+    "container": "cc756a48e538bb75aac31e38221a01805e5158c18e6eb824c30a97350ae82358",
+    "members": {
+      "clock_product_ns.npy": "65ea3a0944741b75e7ffc2097261376aabd9013d435bb2e3e220a64e6ed61c91",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "f795f537a8f985043cd306bbd4daa25ac548d79f014759451cda29f02173308b",
+      "positions_km.npy": "a65be422ac1bc526f105891f694f3468b356fb7446e94fe73c6419cdcc4803a1",
+      "satellites.npy": "9db49cb493c874538e12c3e2950becbd73462222c7b3cc74a5eae86c180ae770",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "13933b3a3ef800ce89feeb1561f4c16fd11b4c50e12d6ad611dfe32e2023adae"
+    }
+  },
+  "external_2026_4h/20260324_galileo.npz": {
+    "container": "f7f354a6daa43e84060c132eae1f77b975c267d19625fe8be3efbf8bfa8e6340",
+    "members": {
+      "clock_product_ns.npy": "a38813c85fdcf152496e14aaef9af32fb31beddc96f9f32d3c72a4119e4b6e63",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "8cdd10c062a27eaefdd22d0b9969704dd2079df65d0b6ae3d3551a21430fe06d",
+      "positions_km.npy": "0f20f590cd5da57fbd6a1edf4252e3c1f64768178fd2d276416638a67df6cdee",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "a10dce838b23e8f076cda236d02fa4ed1da4ad9cf7747868a5fc22537cba29a7"
+    }
+  },
+  "external_2026_4h/20260324_gps.npz": {
+    "container": "9f18430b7d295d88b1faea0533b6da0f286510c3fb970815a04aa69a055cc28f",
+    "members": {
+      "clock_product_ns.npy": "0077f4b7d70a067e46690a4d75dfd73fe67a72250d2d524eb06c4734a9beb4de",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "63ae974ccc4094d48aeb7eb01e051ec0d0cf7465d60987a86bf9a6e701b17938",
+      "positions_km.npy": "c5864097fe19ede3561b54bbb2f35b36394c17fdd56c5c4362b3afefc5971a20",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "f61ce4b53ab76105cc917ca8b67ea4c3afa8036d0d6d74dfedc3fe5f637919f6"
+    }
+  },
+  "external_2026_4h/20260410_bds3.npz": {
+    "container": "f6bab5d2559392a78f2ef7a87817c99ae3393736a5eccb800b5d5dbf4d5e8da2",
+    "members": {
+      "clock_product_ns.npy": "e47e6ec9d9d548065ff27c8bf8442203f837cec6c04ca41bdeb55ad9605f5a65",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "dad5914d7d3a7dd9d9690f9196f90c44980253e956773fc9509f8b74b1c6ff6e",
+      "positions_km.npy": "233191df8940a0885947ba6f593b487b86cce086be0fa6766dec6a616197b050",
+      "satellites.npy": "5a522d9ed496a2297297619fe1a53b9540a74db735014eb13dc2c750a02a750b",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "8512d5751c36e2db7360ec668e2ca218a707c6a9a853e148bd24556aa581aa91"
+    }
+  },
+  "external_2026_4h/20260410_galileo.npz": {
+    "container": "f820432213bbbd25d6899be2213eaad3aad81d151d45e8bf9ce5648b83994033",
+    "members": {
+      "clock_product_ns.npy": "e592f205f7c0277d647fe329e462bab0c99f94b106138519019cd28d6616e8aa",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "2e5e40a826c4748ab04da3a75d330a9e6f4d50a0d2253ab5a851f982852d9a00",
+      "positions_km.npy": "5a76b33a5bbf5cb117102e200da2cd84ad225f886ffe8550e7dec7de18881e24",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "134cfa2612224f5e2817aaa7e04f747f181a6a923c5b41247a3b259d79232ed6"
+    }
+  },
+  "external_2026_4h/20260410_gps.npz": {
+    "container": "36deb9e96dafd0fbcf82c3aad886c6850fc4a854480b342a6893aa96b65dce66",
+    "members": {
+      "clock_product_ns.npy": "20fa167fb0bd48a40ff4f6b42a1ddc5831fbbb466b1252dea3398c6a752fae65",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "df48c39fd39e53d5b5aecebfa10d915ef529b103c16f23e88ee52e9971b08918",
+      "positions_km.npy": "c680943a5233e06f2b76a9efb77d8b535242e0e555bbf9d4c008fc37d4c5838e",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "18f99bc661eb8d7ca21526cc8ffbe0ba6ee3fe1eb557dd1f4082ffa57e3d16fc"
+    }
+  },
+  "external_2026_4h/20260424_bds3.npz": {
+    "container": "cf7917eb7dbdbf0b5d7f70d96cc7269eae6b3a8bf89ab67b1b5e6ac885db4a1e",
+    "members": {
+      "clock_product_ns.npy": "0246d0db9156fa230fb145d0b4edf14d8fdb5f852e5fe53700773d88162a0769",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "d7ee2cf1bf689c0299a8585bf885f5810fcd355d82a6f18e23322e10d3dcee06",
+      "positions_km.npy": "3db18116179663a1a924fcb95e2f5aeaa425b9101dd373f694cbeac57aa01330",
+      "satellites.npy": "53ec73c889e863d1dfff1e2cd84d305c8c1975d3a47f878704276927802f617e",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "e98fa05e2d6c827e00b72a79772b52083ba226395481c66f5b370ed67290e2c1"
+    }
+  },
+  "external_2026_4h/20260424_galileo.npz": {
+    "container": "64d004dbf4b3af6fec2055cff9c640cd1c64b2b9efab72eb9c042f835a0eaea0",
+    "members": {
+      "clock_product_ns.npy": "f21a256268c8a863ff93c757bc651ac834c8d0d4c12616e7720472d2372bd466",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "bb795ec7e8701edf7f9158beb627469b86920d33258b58ced087a9f6cc9f5d22",
+      "positions_km.npy": "c980ac0ac62b9635739e7ce6d71bf2e49c7b2ed0acb08fdd9df1ce5ca66e967b",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "e5af6a7df7a1776481629590255246b925fef59e0acc5831bde2bc76c8d43a39"
+    }
+  },
+  "external_2026_4h/20260424_gps.npz": {
+    "container": "8f3b4bfe2a0e1d91d039231221ec984b2a31ea2972ee70a600792ca4c560e8ea",
+    "members": {
+      "clock_product_ns.npy": "af6895b200d03790e9fdbade1f18cff87a36d5cc0d4e59aa7846f2fcf3bd551e",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "6b98fec1225da93cf5ce36efd74bdb9a83dfcdfe537d3eecf95393b116c50e6d",
+      "positions_km.npy": "9a2766597dba92ed65f43e1cc2b195e2747a1462f78266470ff49f4eb86f7336",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "0b99b2d9ad8c6bcf2f744c74effceb73a85234f0a2cb315e3e2a3572299b85b7"
+    }
+  },
+  "external_2026_4h/20260510_bds3.npz": {
+    "container": "43168b8c2ea578c2ac5930709df71b53f821a162d5b0b87c96bd38d2e03b8970",
+    "members": {
+      "clock_product_ns.npy": "152dfb152fdab81f8ed64c1bb398a4199560f73bd334ddb90e408bcdef477d0b",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "39c9a54fa68a5b95cfa98997856354260a7e7e3998f71b4460b3822e96a380d5",
+      "positions_km.npy": "61a3d207ab17d6351341fa5e1fb25691cb398b5e791eab86ce47d3d228c33421",
+      "satellites.npy": "53ec73c889e863d1dfff1e2cd84d305c8c1975d3a47f878704276927802f617e",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "225cb3bbb2c77713fb7d42bdeff8faf6ae9f08dd11f1facf99036715dbc71190"
+    }
+  },
+  "external_2026_4h/20260510_galileo.npz": {
+    "container": "0be816f1a9a8c083b94fd44bf72e06f02d8bc2a2df30e5e9a2a20c078f6993ad",
+    "members": {
+      "clock_product_ns.npy": "cd86265111578173338fc7e9183634d0f766868123a06a1df665f3262230acc7",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "2c0c249813866c93ab77f69cd1c9f93e7cfac1be5510adfe99fee0586f55da19",
+      "positions_km.npy": "81b82812eb40558f478bc2fdc315aec75e41fe1cbc28ea725fd6672fcaeeb959",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "81c906cf6ae36497920f6bdf7cd4f7804814fe098eba8511420520f990f1f70a"
+    }
+  },
+  "external_2026_4h/20260510_gps.npz": {
+    "container": "adc60b66300a5cc530bec5055dd363f81a1bdbc73faaa31169aa75f73f5d16f5",
+    "members": {
+      "clock_product_ns.npy": "e90871290d3dfa575ebcedbb83164b9310850a0247bb3371a36a48f8987cc186",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "b8f3b01cb3383e0b2d28289b932cb2688485ec94eb4b23e6f7bad35b19c22057",
+      "positions_km.npy": "e770655c0be3bdaf3dccf43ce4d5e8ec23d13ff775f8eaba7ce67521441e4461",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "7a2bfddc689ce6b336f72da0f58c49b4880e8e8886d42a42a40de5c0cad8ee20"
+    }
+  },
+  "external_2026_4h/20260524_bds3.npz": {
+    "container": "031bf9bdcdb6747dada5c1101708abd20a4075c0fc95c2cf4428e63fae91bcf5",
+    "members": {
+      "clock_product_ns.npy": "2a4f0d57d1e628fcd4ed07c58475f3e5a8952d809c4fa9871e6cf3f13e6120a4",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "21be0a11e154ff8b9585dae187d0e8ee4b7a1834990300f9414f741af96ee2b9",
+      "positions_km.npy": "e0ce29122ce365407a732e81aca17a2decc0820401e9b62de27d42500ec68c1e",
+      "satellites.npy": "53ec73c889e863d1dfff1e2cd84d305c8c1975d3a47f878704276927802f617e",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "abdc71a8da348560cdfdb2400fcdb0a2bc524a5ec6b707c5de4216fd1ae87546"
+    }
+  },
+  "external_2026_4h/20260524_galileo.npz": {
+    "container": "370adc247812243bcd1045bf246d02590a03afd9362a40fe4f4a22550772cb66",
+    "members": {
+      "clock_product_ns.npy": "93d968769ea42c3814cdb768c2dffec8c99a117ca0868a612bf7e590a3ff8497",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "d66d8ffc51c3297fefc307e7249fde0f399f6162b99a9a0727f22f689932b603",
+      "positions_km.npy": "8fb41b7d3bdd7924a09b3f35bb8e1601e00af743be7ec8a30b1f5e1fc327be6d",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "e27267be8b315b9f49e3f7189be3831be199b77ca8644074e47159d70e8f4c98"
+    }
+  },
+  "external_2026_4h/20260524_gps.npz": {
+    "container": "25514d6f7df5ef3909a6302c58ca365371763b84545e45cb3b86eedfbeab09e7",
+    "members": {
+      "clock_product_ns.npy": "a261bb652f0af2fe56940839a69fd15541c03023718d4121a23b0b1bae1e37ed",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "1a84835c32bbc8df04f1ad5f0f26d18f3fa0ad68cf0e05dce7483676f8b1e6e6",
+      "positions_km.npy": "93984a1ff7783a0f0824c1d7f3622de4f87995812b684885425dbf42d0db5bd4",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "bd7f67432d15123afadcb32e979d7af008267a9e702cf343e3da8907168b3cfb"
+    }
+  },
+  "external_2026_4h/20260610_bds3.npz": {
+    "container": "e566e8180116eea25f511350854d3ad6aa97862cfcbcd310587e3c41ca040f5a",
+    "members": {
+      "clock_product_ns.npy": "c610384ab97fb3aa30e52d65add2eb227ed75ad1315c8a8f536f53f18843d2b9",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "942b3006f5f3904ca7026a6caa28c333fbe791b8007ac7e2da7aeb50f7692d0b",
+      "positions_km.npy": "9b037827bbc63d36ee2dcb333b7e65ebb84667fa50eb179169b020c35c079a46",
+      "satellites.npy": "53ec73c889e863d1dfff1e2cd84d305c8c1975d3a47f878704276927802f617e",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "f6e7c519e6b0fcf564fe6ee1066101970b415f9028324f5db2a8345f7646776e"
+    }
+  },
+  "external_2026_4h/20260610_galileo.npz": {
+    "container": "d8ed080f124ce90601f77660a23b0f2cf12db76a6b86614ed841fa6b65f9dc99",
+    "members": {
+      "clock_product_ns.npy": "33203c61c6ab99002c060fe06a5b3a7877c32bf3698800a00380a258cb161090",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "6c22960a4b48939271534807818c5e94661d35ebf53c869e8deb6090f2096609",
+      "positions_km.npy": "a4b3a10344b1926c446ffbb5d702301383fc8cee538ad901dc13519e5bae2153",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "f8626bf6253dedcf63db389930082ba2b507b05022cf92e8c49fe1ff2a11c792"
+    }
+  },
+  "external_2026_4h/20260610_gps.npz": {
+    "container": "9d3c753aa519d164d9a866e775c0d76de978868d9c2be499efee3a2d7d62a591",
+    "members": {
+      "clock_product_ns.npy": "20af9b9f956c5c18d4006069d94a6b4c3f72e63b4f78bc2e572717244e95980a",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "ae14e90cb9a183075ef7f39f532e4b1798f7ed6fdbc5154838147996937c952c",
+      "positions_km.npy": "41bc58298723adade80f9607ee5d56ae54046d0fb9f13b3ae079600116bcff00",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "91155aff5e47deff49323b6aa52fe6380fb92027a400fbe4434d96e4db57c02e"
+    }
+  },
+  "external_2026_4h/20260624_bds3.npz": {
+    "container": "3a68c21601b55afa4935e503717cc6a46c542de7b134601469959ecf710617e9",
+    "members": {
+      "clock_product_ns.npy": "cd9cc39c736051cd22320b18355820e5668ee4a3ca5d8d82911d88e73d7681b2",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "9fbeb7efabd41c33bcf5ca903108d0864c6b8e75039527d2dd3db00a9e952a25",
+      "positions_km.npy": "c3c60bcd6e1f017b19927ab8da8e02eb1e5a9921f11a20a3a5090c06f79fa73a",
+      "satellites.npy": "53ec73c889e863d1dfff1e2cd84d305c8c1975d3a47f878704276927802f617e",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "7f9d90e9ecf0dd836cdec9b5135bb1677bcf3c2dafb4488b833e1fc47fe59c57"
+    }
+  },
+  "external_2026_4h/20260624_galileo.npz": {
+    "container": "6803c06b1a37337b47060a6488802ad042372ddb0b4883e81eda34f753f61149",
+    "members": {
+      "clock_product_ns.npy": "42f21af0a0e3aaf6a36cf5d64e5dd9f902d08b2790c9fbc23275e8fe57681693",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "4d0ccc9cccbad299e6aa2faccb6bb8b4666aebd5feed9ebc3044bb7bf23f13f1",
+      "positions_km.npy": "1adb043c61e93ac5d51e629c6f33cd72ff453ef083b0bf32a16b10109b9be9f9",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "0eba0cdb0d5b5414b8d47360e791479de0073dca6c6af4a2cb4ebe45a7a701e7"
+    }
+  },
+  "external_2026_4h/20260624_gps.npz": {
+    "container": "2b34bacec59b0d59020f5c58a7c1a7e92be1c6bdf786d6640cd68a69a2276de7",
+    "members": {
+      "clock_product_ns.npy": "ec3a90928ade2230b873f0ab3d36da44eb5a79a9d3d907fc3abc32732d455a05",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "b207201a070d755b8b119ff31be05f380cbaa5a9fffe29807fdcd85917a69c7f",
+      "positions_km.npy": "66694df960322bcb93732b6100ce8187cca0a7c2bc12532b5ea8d8ea06098a71",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "1828cf4f5fd48b9149bc23f4c7c70c7979f407b4805e6e9b95481995ea6f75de"
+    }
+  },
+  "external_2026_4h/20260710_bds3.npz": {
+    "container": "1438cd1af89337affb6dee13f1ef702d7c623bee66d90894983d837b3be891c1",
+    "members": {
+      "clock_product_ns.npy": "8d64f69a0bedc7a30eb91c35bdcedbc201b37167c491eb9918392f73133b6cb1",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "fdda450ab7755f5440f8717cd607741b20a9d6e82814ba5c5537d82a95af71eb",
+      "positions_km.npy": "bf3c98d2f3f4d122836e8440bc2878f6bd03e4d96d8b10f7ef82ec1168fada7c",
+      "satellites.npy": "53ec73c889e863d1dfff1e2cd84d305c8c1975d3a47f878704276927802f617e",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "a3c186b300ecff953bf6b530f030f954c3c037eade2e2d7820bae0c7a14a552d"
+    }
+  },
+  "external_2026_4h/20260710_galileo.npz": {
+    "container": "4ae40075a124f8cfeac4cd1c6822c64778214294d46bcc0024a2b93aef1c47dd",
+    "members": {
+      "clock_product_ns.npy": "b037319022f5208c1e04ec49f2881839243d285834d1c60c525b05dc29e248fa",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "b2bef69cc639e5cef53787d6ff76b7c8c8736502e25761c35955fd8e9ab79019",
+      "positions_km.npy": "8b3f11bb06f108bdbc189e8cf1e591ec6da12e394aa205ff5cf3eab2a898cf2b",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "52d71861069f8e70b228fdb97904fe3a4a8b91b31dd866ea606662e52e14f7b5"
+    }
+  },
+  "external_2026_4h/20260710_gps.npz": {
+    "container": "5ce001f5b082f0ec6e34754f8201c0497a770abbf6920c5be7bca06df9a56038",
+    "members": {
+      "clock_product_ns.npy": "4983358f244f3cb7ec58541e7a0d768edfc2e4f4f5130b362c4245c54afffe80",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "303523ce57967d62a1b9ae4fc604b5327a20efdf1714ce71d7df443a64c93d6f",
+      "positions_km.npy": "882cfe117a970cf73c8a988abf8b96bc3b02bf50f7332c61663244d48afbe9b1",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "2902fc5b414564aac51a61a229e15304e5585a1d6dfa7a4f90623d1d47c65fe6"
+    }
+  },
+  "external_2026_4h/20260724_bds3.npz": {
+    "container": "66a266c999682046a151bc1125f7696d915cbb1693fc3cffc554f120bfb1a23f",
+    "members": {
+      "clock_product_ns.npy": "4d2b07480b5edf0adfce10b30f0d0a613add4d7c5935a1bffbf09df71ff06ea9",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "f66057c2892a8675127fde1adcf7ff6cd36bb8f3239e51122063676db7d44328",
+      "positions_km.npy": "c801a7af5ea1eb144193532058bf2cf7aca501ff750bc8b36a81df0586cc4683",
+      "satellites.npy": "53ec73c889e863d1dfff1e2cd84d305c8c1975d3a47f878704276927802f617e",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "327bcc39477055085005b97c19051781ccd49d4c5854911f8dd937d90f30da14"
+    }
+  },
+  "external_2026_4h/20260724_galileo.npz": {
+    "container": "217a91de42a02bee466afda8ad229048fd822cf4f5cf74d5aa1e7d6d9ff61325",
+    "members": {
+      "clock_product_ns.npy": "1dd8925030420d4119d404771077745bea78a0e059ae4677efdf90998be77147",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "429c235031f11b8a1a99ba4867d7c471d49585dc75261c46601f9302480c5514",
+      "positions_km.npy": "015d5518873257f845101aa30728bc62f2ebb043ded0f3cba6a39d781739119e",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "280681468b621733b5d661e080a48ffbedc6256c40152f2392c4b4d646f30da7"
+    }
+  },
+  "external_2026_4h/20260724_gps.npz": {
+    "container": "c004d4c7251c48740540d1fdf0a4ec56009748ed6d11ffa2fdf48bc5d59c63ea",
+    "members": {
+      "clock_product_ns.npy": "bfcf3f24475119811337ee61f97681d76d4e6b5a65db82af5aca20418462ce1c",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "096b61347c0ea44c6c1bb80948908533b5a585a53bea291e9184e355bdce0604",
+      "positions_km.npy": "c5781c4e1c1589ec9c18fab52b75a28e61e25002913eb9993f14ee4f3c15a2ef",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "4443f7cc9ddeefc000d32d75ca99bd4ace5d2625ce61aaabb9d5600fb39950f2"
+    }
+  },
+  "external_2026_4h/20260810_bds3.npz": {
+    "container": "7f77571226d8d15f43f42d5ea901486c5371ca9dcb91b6f56e8facdf0da41257",
+    "members": {
+      "clock_product_ns.npy": "532c94a41fea33ff9797a7a94518f2913578277cbfe7647076477f5a5ebb0d84",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "84927064e3dff3f6d95d118f56cfecb1e391d3c0117dd802010ed6170ba1b187",
+      "positions_km.npy": "8c685c6f5117ed25d9a543e0cb23c6ab64fb4f0ddedf0c827ebb6949f7ba8ec5",
+      "satellites.npy": "53ec73c889e863d1dfff1e2cd84d305c8c1975d3a47f878704276927802f617e",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "58db40b108c9587f99d78b8b910d0bd7ceaef98b83535b59515d2c4b18bb0b05"
+    }
+  },
+  "external_2026_4h/20260810_galileo.npz": {
+    "container": "1c1e2437b639e5937045fa52cff0fced2e8417cf147ccea4971fc75f8de40643",
+    "members": {
+      "clock_product_ns.npy": "e38c99b58fe86265b6277f05b620f9b4473520f667157c00b39e44997b6da8b7",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "b258e9f3809b9dbec1f2c24a33979a4de54cf01f670d9d3610dd803d04b5c728",
+      "positions_km.npy": "b00f8982da3bdcd14136e771f69fd578bb02d573f0119571f22c05f94c081520",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "05b330d95391a9763a11590c041dc0e5ea1e8e71cb34610f814ccf6af1a2e715"
+    }
+  },
+  "external_2026_4h/20260810_gps.npz": {
+    "container": "f064985984e86801b41d59b454488c692c4f8389214bc68d42f78d7871141df8",
+    "members": {
+      "clock_product_ns.npy": "5554e66f8f3b681bf46df8d5cbd1d43a966a3631111bb6fca16564db97c31680",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "3110e95614544fc5c6510e5dc98ca2d0c7661ef5a6e280bc66aadbfd0d95f6e2",
+      "positions_km.npy": "e49f9a48eb6992773a3e05b2b77f05f55e569ebc6b3fcf66c42d37a5f53d482a",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "e15ab06a653c8a50b90d852923ef9390c40328302abab8cadc082a5ba2b1195a"
+    }
+  },
+  "external_2026_4h/20260824_bds3.npz": {
+    "container": "9634cef1f539deff1b5e958515dcdd242ffd1c190b58a1d85c6159c7c37ffcaa",
+    "members": {
+      "clock_product_ns.npy": "1a51cde56aae2abbc8cbbd4977529f366f4d91eae6e38856d693d1925b027406",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "e3dddee13c02bc5a996e37d525ac8ed44ddb09bbea528a31d4f15f86607e8812",
+      "positions_km.npy": "dd9e9b8d37619f7ba27d236474f198ea634a7b3a686584ac5f83166ce00de83f",
+      "satellites.npy": "53ec73c889e863d1dfff1e2cd84d305c8c1975d3a47f878704276927802f617e",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "444725ee2ebac340353d9dd76be2686f210aa15607cef6e2d8ca523c8aff9951"
+    }
+  },
+  "external_2026_4h/20260824_galileo.npz": {
+    "container": "017bdc148e3b7b1b3cc7e6c230276bffd53854fe886794eca2a4e024a1ecd831",
+    "members": {
+      "clock_product_ns.npy": "a7464f51fef1e085e5b071fde49d412e9ae2486d66c56290d6ec54b3cb57c89d",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "d4abfd8e3cdcfc7b7484d1ddcfb7b8916078622c55bdadaa110533510dd95b6e",
+      "positions_km.npy": "9b5fb6f10c9ae19102cda58f22bf69b0650c933213b23d6f34a575c72fd5dea7",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "cc093f3eadc5ede32ff4a95c7ccb0200443a9525563bae9001341f0bc3c5b6bc"
+    }
+  },
+  "external_2026_4h/20260824_gps.npz": {
+    "container": "45f14d8d1021a9223c4fbcbf37a94faf26dc7225813d1c279b120be4a7326962",
+    "members": {
+      "clock_product_ns.npy": "4c5c49043af9844e57e3ee43f68c3f929a5ea05bc35b0e17439c5491b2a2c17c",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "db1344bf6514721e7e5cd5e07f714ba2ebeb7ed4654aa3e43e9e1b362b72309e",
+      "positions_km.npy": "f3609f2020998cc783370ea9b78eb77c3bf34e95f14dca3875758193c74d7116",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "290778aa43089858f5b22906a0224e934648317477e915c81165a039044de06d"
+    }
+  },
+  "external_2026_4h/20260910_bds3.npz": {
+    "container": "543bade1fd28e3a53f67823f8621f0d060589112f19240ebcc6d0141b837045a",
+    "members": {
+      "clock_product_ns.npy": "5c2d9885682908807865ee7c31e6a04f48e684df840b2dd5c8463b5571619cb3",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "f6b6732f0deeb4b519d15c25bfa6fb957c0e702bf41bd4c85df62a2434455087",
+      "positions_km.npy": "d5420388824117b4d4515ae9eab9fe608bc55a8c039cb90765a0b776b9e93288",
+      "satellites.npy": "53ec73c889e863d1dfff1e2cd84d305c8c1975d3a47f878704276927802f617e",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "ec304094650ba3ca1be8def0d7712645dc1202db9e00336d169ec2f7746862bc"
+    }
+  },
+  "external_2026_4h/20260910_galileo.npz": {
+    "container": "373414e7a37920f732e031e82693ee624b284f664638762e5facb5cd90c2b298",
+    "members": {
+      "clock_product_ns.npy": "78b8d6235f9cb6a522d8d3ee3b3bd8515486f5a17f08c62a7fe2e914cb439cc6",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "e94ad2288d44a60b9d474e0df9d029a18cabd81cbbe1a87308d3b9fa810a09fd",
+      "positions_km.npy": "c463337acfbf4bd46bc5a9fa9363a962ae094efd4ad7094d5e3f49ae5a071e14",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "965aa39bc607a08b17c6e96ae78a788c602e5e50de44ff7610d86abea33f2d09"
+    }
+  },
+  "external_2026_4h/20260910_gps.npz": {
+    "container": "d62b912d04727f37c2c1af7d417839e6ca43706ec73c7bf689a1bacbec30b7ae",
+    "members": {
+      "clock_product_ns.npy": "82b4ac113476ffcedda1802c9a712b25f6ecb91938ff7c08f6d2d0f4bc85f0a1",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "179bef82af17baaa005697880bc438612e1916ce858a74fd180a80cb0aea4a5e",
+      "positions_km.npy": "06b9a0ea8c9095b45aa6c02b6bf790bfd5e1c0dd359264d27cc7be20c2a220f1",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "7da160deb1bffb70c03e71d6fc04b173add333df2b0299155bae48c001586073"
+    }
+  },
+  "external_2026_4h/20260924_bds3.npz": {
+    "container": "7838f20316df37fb9e76cf80b52eb03451c4840a4c43a5732e4f6c816f0e0055",
+    "members": {
+      "clock_product_ns.npy": "92d0ae07bfc87b66e78ab7f8005dcc692973182fed03c8cce7b26ef473817ce0",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "aa10d4be530fa5eff898de67a8fe200e0546d14ef4aa6064f661443fea8a9d17",
+      "positions_km.npy": "dfe0cdd6363d2cea7de1e1b349a42c2c524bdce30fcc0291416fde8589974508",
+      "satellites.npy": "53ec73c889e863d1dfff1e2cd84d305c8c1975d3a47f878704276927802f617e",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "4630d39f881dd39afd48147520371d0bb5ef8e528d66cafe9ae5867920212c43"
+    }
+  },
+  "external_2026_4h/20260924_galileo.npz": {
+    "container": "7caf5271b6925c1a7c81ef900adbaae5c8b93734bb5fbeca2d4d009302efd8c6",
+    "members": {
+      "clock_product_ns.npy": "6c322b81436f808bd5145202421dc909870daa8924c4690454a9999e2c20a8c4",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "5961f2c85994f0a707f7c698f62ff3943b2906e183a534fb39cbf782d02bc292",
+      "positions_km.npy": "7fe7f0b39f8b3105d4b1b3a92cb41ad2f05950ef4817db2df5216d4d9fe013ea",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "7f35b0e123c003c0add1710055b46e5ccf68b03c5e658a14c6851a929d7e24c3"
+    }
+  },
+  "external_2026_4h/20260924_gps.npz": {
+    "container": "07baf1d1636229e14db83eee1c6455b630e0b881d69ffde49ede2359ce79a919",
+    "members": {
+      "clock_product_ns.npy": "4735b80de40222fd5f4536632bbe528216171275b95473439d518dd6469e4321",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "6243c907c3b77d32a18ab2d6bc820a6317a3486246cb964ea671957e6d1d4733",
+      "positions_km.npy": "08dc011189b727dbfd663dbe2d115129b6cfd8a400d7083d4110410bcdac21fd",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "f03be3df707b9ae76f828bd6f30b306d519d678d96ebe29012530870846d3388"
+    }
+  },
+  "external_2026_4h/20261010_bds3.npz": {
+    "container": "9084aaf9c53d31f76de0cf04983cc901c8b1ab441f1d7a4fe1e78dfaa27972f0",
+    "members": {
+      "clock_product_ns.npy": "49d13f3ce49aeb126eda3d58e3a8271b611fe8b912bf800fae5fd98cad683c52",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "9ff959d33837ea9d935ee4984f8e4eadf4f76d919227de980b698cca0ad3fd80",
+      "positions_km.npy": "37bece5290e56edd78dc001f665382d59b6f5e08a00c7fdb1d39e14d590b44d3",
+      "satellites.npy": "53ec73c889e863d1dfff1e2cd84d305c8c1975d3a47f878704276927802f617e",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "a6ce6e713dbeede93606763d82c3d9c9691d23d9a1e5ca8a5e38de9e1f774620"
+    }
+  },
+  "external_2026_4h/20261010_galileo.npz": {
+    "container": "67963ac103b5d143ce4264b087946e6ac12a38154254350e11788f93ab70c917",
+    "members": {
+      "clock_product_ns.npy": "28a11018821cb3d50271ebff9a059ac534213d93b79c0aa7691ad99cba330b01",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "a6863e836767412b432e7471e5f6c9fcda52baeaaf8e7c734e39bf9568a6f6ef",
+      "positions_km.npy": "46ec41eebf85729256cecda55a98911223ab826c647acbe89bb1b7b7c755de1a",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "428b9bf8fec1eb80ea4f15de0c2a9e8c681d3f3fe25c05e4834d88d8826cdfe6"
+    }
+  },
+  "external_2026_4h/20261010_gps.npz": {
+    "container": "f456448794667e66cb402d239a275063aafb7d9986a59c68026418a0afec2550",
+    "members": {
+      "clock_product_ns.npy": "6d6be93488427174070815ea8ffe71a86bc06eb652b77f43e5837d8627739b73",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "be0a46612a29baad35b1317dd44f9bd932813967ea3b9e4ec102d9b5959b08a2",
+      "positions_km.npy": "cdd70e6f0d19887d4d96111e7aed71d66d8d39b46299ab97afd727998d73dafa",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "ed8feface5caea6f23e5307cbbaa03ed31c53ab5f1a25937efa46341c79bfb7e"
+    }
+  },
+  "external_2026_4h/20261024_bds3.npz": {
+    "container": "76deb6e66e37148662e7cb878f4972076aa5c089ebee43a0bb293f79fa32cc87",
+    "members": {
+      "clock_product_ns.npy": "255ea1476da8255e6f06f3ea8a531380f25eb1d75a3505539bac7e944c65dacb",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "d926af3aa44f8b13523cb66b9631bff8f761b6fdaeea48c4a7906ebb2f789975",
+      "positions_km.npy": "784ca0de0ae159f90c89459406face67aa3f993633959312ee83ff71edc0fd33",
+      "satellites.npy": "53ec73c889e863d1dfff1e2cd84d305c8c1975d3a47f878704276927802f617e",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "80786874b6583eeb145eb96a61eaaf806acc70352279673b599b002d060cbcf7"
+    }
+  },
+  "external_2026_4h/20261024_galileo.npz": {
+    "container": "a842ec14cfa063b6de0e6ffdb96c4a87db9c544e8a53b6a9497b2a38024e95e1",
+    "members": {
+      "clock_product_ns.npy": "492caadabc2dfdda84b8783e7e544696f1c1044a8a948b4c23dbdbebd6a7298b",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "80e2cff93e40758e74075170378d4963eef94c911eb33630a8df37c1cef7e777",
+      "positions_km.npy": "d7a0587613abb78cbf9312267d6b07cc248e59fef00dacd38b85275ec2e6600a",
+      "satellites.npy": "f8e697f6b73b2f0a1645d4481eef48118cf66535154f990bb59a741870bfa96b",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "a73768918ad42a069c3527efbce7cc8ed9542b853d5c1da89ccae4b49ffcb748"
+    }
+  },
+  "external_2026_4h/20261024_gps.npz": {
+    "container": "dc3ea485e18be54c2f23cc0c20181a75e1df1456aabf8953e8f15eefe6f27859",
+    "members": {
+      "clock_product_ns.npy": "1e18f19784e69e91906c7fd71a3071406d3b9ddd78a3378f9e089d37a7531820",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "861d1b0c7d6d3679832f4a582919c7a2f4a42e24e5b322bf6e71536e6c7fb9d4",
+      "positions_km.npy": "15d8f6326057a5b9f30e286629aa73cbe03d67398307ae47b365bd1d16e389df",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45",
+      "x.npy": "8b00664abf5354068b9c60c1507047abfebb01098b9327cbeaccda83e7a3e3d7"
+    }
+  },
+  "external_2026_matched/20260110_galileo.npz": {
+    "container": "0d3c8f727ed7fe09a63425121ce2e3f91ed2e51bb74a71c55228e9a6fdd7d2b6",
+    "members": {
+      "CODE_native_positions_km.npy": "97a2d262e486944fa462cd9fced7e2b464bf65f021a635e22f02e0cfcc6e6463",
+      "CODE_x.npy": "51efd9a57d72126aec7f62a696820ac7b5e4635c4d17e6cc675451322384bbbb",
+      "GFZ_native_positions_km.npy": "07e9a809ac25e4454876f008197bb9bbd4484f3a2d0ae91a28d2b3a17f490f44",
+      "GFZ_x.npy": "a855c59788ad414180c98917d12a302d15bafc2c2039ccef9d05230e05396a08",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "positions_km.npy": "97a2d262e486944fa462cd9fced7e2b464bf65f021a635e22f02e0cfcc6e6463",
+      "satellites.npy": "b3d6d809ed41164d2e13df37d2899d29ef08ed8fe80af1353c54ea5583bde6f5",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "external_2026_matched/20260110_gps.npz": {
+    "container": "68a197f1e7ec5a8b75c0ab3780f288a3c0d55e9f82d806da149ede214603db37",
+    "members": {
+      "CODE_native_positions_km.npy": "765254d72bb82fe0ab61a7d72c54284edad4cc4876fa8c5864651cd0fd25be89",
+      "CODE_x.npy": "8ac8261473dea01a7b3bddf3da828023ac1cdbebe2c55d037cbb9cac45fa0c41",
+      "GFZ_native_positions_km.npy": "041cf0274721c880d4c43539510db7fe7fba6580dd02f86a80a54f79b5c836d1",
+      "GFZ_x.npy": "9fca4bdd37536ae1c4cb1aba6571496db658ac0d065fb88db810f1caee83db90",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "positions_km.npy": "765254d72bb82fe0ab61a7d72c54284edad4cc4876fa8c5864651cd0fd25be89",
+      "satellites.npy": "8c2986f41cf081632ed7fd33f8e03b244524500b9aef76385525830adb4ae4c7",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "external_2026_matched/20260310_galileo.npz": {
+    "container": "e581d8e86127ef69ad6e32117488b10e7d6bc6c8ffaa6c8fc2e4a05d0d56eda8",
+    "members": {
+      "CODE_native_positions_km.npy": "5695e7db8f00f4c00e644a1aeb57f735a0182c742f11f992a93898b4c63633ce",
+      "CODE_x.npy": "262ad85a5eb0efd8b2441e4d98824a7b537f1f80635f3e273309448d7a5bedb0",
+      "GFZ_native_positions_km.npy": "15f6a7b16239fa33b8ff9df56cae39af794c66345f0feb6687f9c9f3d39fd759",
+      "GFZ_x.npy": "18e89b4ace9435a8b238056489e960ecc541bd5c0e8d7c48076bdd263ba7cc5a",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "positions_km.npy": "5695e7db8f00f4c00e644a1aeb57f735a0182c742f11f992a93898b4c63633ce",
+      "satellites.npy": "b08fc9e2bc4c96f6c6e5fc6bbd3ef9ba738c90f509e73fbb49e0195be8f01106",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "external_2026_matched/20260310_gps.npz": {
+    "container": "16e6ae848bc593f7bb6bd5e4de7b34fd720e6a6677bf07ba1572b7e2b54eed55",
+    "members": {
+      "CODE_native_positions_km.npy": "8368598efd128cce511943be6ee9d25b35430f1e70b188ca883790efdb65be3a",
+      "CODE_x.npy": "1bd78869661a620acbe65f46672f7b472816f82ba75d95234216b1e5cee03f3a",
+      "GFZ_native_positions_km.npy": "716bcc8953f3e999f88154d2c684e036053329161b104521989ab6ff8f7ab428",
+      "GFZ_x.npy": "0002981b70ca997dbe9f9771bd6c23364e1a4f36869e54d9ce6db0d334465783",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "positions_km.npy": "8368598efd128cce511943be6ee9d25b35430f1e70b188ca883790efdb65be3a",
+      "satellites.npy": "63824304b99cb57551503a9c454caea2d9eaa28d79bfd0907db1e37e88c5f6f0",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "external_2026_matched/20260510_galileo.npz": {
+    "container": "308316a3f671f7f1d22d50e5b3552f752b037a98b1d1b63464bac9ae4ab3f30e",
+    "members": {
+      "CODE_native_positions_km.npy": "51588252c5a9800b17bb03e543cb512374e92db94204c0c22c333835eb8bd8f1",
+      "CODE_x.npy": "977374264193bf6298725a2b458be92a14d8484fe02fe97d9116ceef0071b09b",
+      "GFZ_native_positions_km.npy": "3919aaa4cf3c97f2b34a786d844cca48ad0dcd29e5b9c496cd2cab5d43a36769",
+      "GFZ_x.npy": "f52ca7a1b0f8b751c0ba351e2014cc1a7bdfe4548316baea584e1864bbcfb998",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "positions_km.npy": "51588252c5a9800b17bb03e543cb512374e92db94204c0c22c333835eb8bd8f1",
+      "satellites.npy": "b08fc9e2bc4c96f6c6e5fc6bbd3ef9ba738c90f509e73fbb49e0195be8f01106",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "external_2026_matched/20260510_gps.npz": {
+    "container": "783d686880596357995547b11195d6025f627f5de41fa219ad6f15bb547de7a4",
+    "members": {
+      "CODE_native_positions_km.npy": "1fcda70f9f9c878926ab0087b67c433d2a96f839574365e41eee9145a6253e2a",
+      "CODE_x.npy": "47a2378aba2ecc0a7d77aa187df9e498d20ae7c0b3185a58704dc3361d216a87",
+      "GFZ_native_positions_km.npy": "a15a5c6400a3e1bfe77d79062560b655a91a89dd2eac6da660a2d0e8b6990eec",
+      "GFZ_x.npy": "e70d94272e8f8609de694ce89de7659969985b42686e2d239b487349b1ac5df7",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "positions_km.npy": "1fcda70f9f9c878926ab0087b67c433d2a96f839574365e41eee9145a6253e2a",
+      "satellites.npy": "2166c10899cd83919a1ca9b6b36a755c82600bb71b31b99a1db4a055107979b6",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "external_2026_matched/20260710_galileo.npz": {
+    "container": "65174c41b0148bb4d0c3d8f784a5a04912be70f2bec58a9f8196567194f97425",
+    "members": {
+      "CODE_native_positions_km.npy": "a2833130312cf0d74948ddc974fbf806c1830502c1adc0cadef8cf7712ae2f67",
+      "CODE_x.npy": "ddba6d7a258de3fc1aee3c2725afe80ad68d1a58c64932736f49ba2cac233f17",
+      "GFZ_native_positions_km.npy": "294d6dcbf6de911750410e758e4ecbd13db35a4a08a6a6d042aeb28f387af352",
+      "GFZ_x.npy": "6c14cf5f0024e05250853c70cba4cc0bd685a056c52cf5bdba44d4672c5ef7c6",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "positions_km.npy": "a2833130312cf0d74948ddc974fbf806c1830502c1adc0cadef8cf7712ae2f67",
+      "satellites.npy": "b08fc9e2bc4c96f6c6e5fc6bbd3ef9ba738c90f509e73fbb49e0195be8f01106",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "external_2026_matched/20260710_gps.npz": {
+    "container": "c57e4048e9e1f550ef2bbdc16666f1edea33fd0e1f6fbd2ae7f672ed4d22459b",
+    "members": {
+      "CODE_native_positions_km.npy": "e029e0bd441f4b64869a8e32211654b7f7a828796239627bac5fe752051a8df5",
+      "CODE_x.npy": "65e3ce0906a76171c28f5a87397245a8f7f93858a9bdebef5b4425ead9bba9ab",
+      "GFZ_native_positions_km.npy": "33e876e0319d886951a9be608d5dfebdfc47bcb8f0167dce9ec4d009513fb243",
+      "GFZ_x.npy": "aa0ad33baaaf745160cddb41dd4cbddc598549450098901a6ea923dcd4f484f9",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "positions_km.npy": "e029e0bd441f4b64869a8e32211654b7f7a828796239627bac5fe752051a8df5",
+      "satellites.npy": "fdb0051d4bcea894775d75f2c22db1c13df6da8f856c27994969a45eac9d11c3",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "external_2026_matched/20260910_galileo.npz": {
+    "container": "1a61b7811d1bfb13ac882f11b04257153fa910bb7470e93267b5514e6abae1e9",
+    "members": {
+      "CODE_native_positions_km.npy": "6910c30bcd47e950d703dd55f90b96983bb7f568e48a1d37d5500b3063086d4b",
+      "CODE_x.npy": "88e818a904261d7cd088ebf4a648ffe34e99fd5c6c2610724b04991b3d86027d",
+      "GFZ_native_positions_km.npy": "3629e1e44d516b51e5fef40e6bb8c7ce6efb7db97cfa730dc1b3c1b3b57b8953",
+      "GFZ_x.npy": "69250499369494673f7c53c16877e06493648024e113e62fbca9494972d51e45",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "positions_km.npy": "6910c30bcd47e950d703dd55f90b96983bb7f568e48a1d37d5500b3063086d4b",
+      "satellites.npy": "b08fc9e2bc4c96f6c6e5fc6bbd3ef9ba738c90f509e73fbb49e0195be8f01106",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "external_2026_matched/20260910_gps.npz": {
+    "container": "eee2dbe35b086840b80e2dbd406fdd97310358b863255df9b5af25c48f781112",
+    "members": {
+      "CODE_native_positions_km.npy": "f1382c70d32946ef09da70e438be2601a997f7b587e4ab221604e03bd568d0e5",
+      "CODE_x.npy": "98292e6a6de2bf24711151a3299c412d6247d9445b342144a553f4d524f3af97",
+      "GFZ_native_positions_km.npy": "a7c8538ba5f08eace3661a603ec0598336a6b84e77a5439be1f124c230d0ba5a",
+      "GFZ_x.npy": "9762313c07a495e860b54f54224781b0345c9bee0e92fdd71b9c8389a04fe111",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "positions_km.npy": "f1382c70d32946ef09da70e438be2601a997f7b587e4ab221604e03bd568d0e5",
+      "satellites.npy": "2166c10899cd83919a1ca9b6b36a755c82600bb71b31b99a1db4a055107979b6",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "external_2026_matched/20261010_galileo.npz": {
+    "container": "40163e8c3e2093ebd3f8ddb09c87818149842b503f9f089d972af403260a2662",
+    "members": {
+      "CODE_native_positions_km.npy": "1fbfc5d9cef20fff6a0402da62168b7b89f152c796c95fabb13c6a93c3126c24",
+      "CODE_x.npy": "79721bebd4a174f03ea93eb655574a64178a51b588c713673426f92e88c326b2",
+      "GFZ_native_positions_km.npy": "4089fd0f2d22b62a9e49514d6e9555de616a9859f80737b3089621e2cc7c2199",
+      "GFZ_x.npy": "d14fc67d7087d431dd2d01e3f8736bb82ed7bbc64cab9a2258933be025e07e82",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "positions_km.npy": "1fbfc5d9cef20fff6a0402da62168b7b89f152c796c95fabb13c6a93c3126c24",
+      "satellites.npy": "b08fc9e2bc4c96f6c6e5fc6bbd3ef9ba738c90f509e73fbb49e0195be8f01106",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "external_2026_matched/20261010_gps.npz": {
+    "container": "de2ec111b2936acf8502edc988531af49bad957cbd7304227d92dab8e4ed8d52",
+    "members": {
+      "CODE_native_positions_km.npy": "f488c01c49842ee528971df959484c6267b7f55f50bed426bbaaa06762df3466",
+      "CODE_x.npy": "57e05e50a77b1671407770b2322814abbd635ffb91ba42d020177b5acd4fd86d",
+      "GFZ_native_positions_km.npy": "658eae76fc29d57474864fa40b359bf85a16154962a19ae8479b330a0fb854bb",
+      "GFZ_x.npy": "6e1d6de021568062e0d703daa2a4daefc742a18eb8cd8f7e0b571fb45c707161",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "positions_km.npy": "f488c01c49842ee528971df959484c6267b7f55f50bed426bbaaa06762df3466",
+      "satellites.npy": "2166c10899cd83919a1ca9b6b36a755c82600bb71b31b99a1db4a055107979b6",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "matched_centers/20250101_galileo.npz": {
+    "container": "9f8de47768e29d799cce4046d87df15a569597d29c1001f89ab38593b9fec778",
+    "members": {
+      "CODE_clock_product_ns.npy": "7d1477ca00c4fae3d4d4cf8833a68237df91a0e0353a3df391ce1955601f3c6f",
+      "CODE_native_positions_km.npy": "f78e36be0ac30865b5da3efe22d95ab8dda2c92d738dded97d289983ed8690e9",
+      "CODE_x.npy": "bc2d581e3927c3afaa06fca9bd0932ab0e477f0e2eee8e1da25e70a84efe9674",
+      "GFZ_clock_product_ns.npy": "c5ac1ab4942401387a0e71315f4f61db5dfa42e9dabf6422d27dc2624d8df2e1",
+      "GFZ_native_positions_km.npy": "5d3d02b1cdb0f2ac62298c0085904d401c0f62b70e99d7cfafe02eb57f646859",
+      "GFZ_x.npy": "5d50a4ed96826bcf3a5f88184c7b0ed28ed2d77fdd8003855d775ad9d5663460",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "fe0d422ad1ebb4b2b191bae7bb100e064d08b974eac2c4272530379fc128410b",
+      "positions_km.npy": "f78e36be0ac30865b5da3efe22d95ab8dda2c92d738dded97d289983ed8690e9",
+      "satellites.npy": "6628853d2fe0d58bb738d98f044e2ceca18e3a718d65a5596450e5bca9c32ec7",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "matched_centers/20250101_gps.npz": {
+    "container": "c3ecfd58141090369424e4741fa6e158465a112eed1c6b6c589c23e0d45ce6e5",
+    "members": {
+      "CODE_clock_product_ns.npy": "12a1c7ec5e17f7a0f78c34db3cbfd9dbd14f76a175dfae0fda8595bbb984c09c",
+      "CODE_native_positions_km.npy": "6395dee385a7fa70e57e4c571a2b8db41c9378325dd3530f4efcf4aae01589e2",
+      "CODE_x.npy": "3015d534085544e6667e4f708e79bee53f711b47cc69a7c864c1593cd3fd33e1",
+      "GFZ_clock_product_ns.npy": "9e1a505f132986312db34bab6ff836de610120792a402804d6c983af3dc203a7",
+      "GFZ_native_positions_km.npy": "beeb50cf22cbb7d0d08edfd5c39a98defcf5bcb919eb2188503b7164f66749d7",
+      "GFZ_x.npy": "b2c35d961cb6d754e6f508fe92b2827341f0f421a3546e887670c6c9e23d6eb0",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "1060303f1ac44a2588cd2898742a377a969c37af6a54347baa6726feda7c2aa2",
+      "positions_km.npy": "6395dee385a7fa70e57e4c571a2b8db41c9378325dd3530f4efcf4aae01589e2",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "matched_centers/20250102_galileo.npz": {
+    "container": "1fec81f5befc2a535ebdb0a526f15b1f01a40cc54c69e68e00a09d27df554aa0",
+    "members": {
+      "CODE_clock_product_ns.npy": "2c53c4bbabb1e838b8b41977090f60a0cdd7577db881bee9576670817613ddd4",
+      "CODE_native_positions_km.npy": "51d69980e5578d570632a0cedf885d3e9cf9439a63e221f9a11ef2f70a010182",
+      "CODE_x.npy": "312d5158b888ab21d3c7684d9ab97e173df8d9db3b3a6606e2701e74beddb720",
+      "GFZ_clock_product_ns.npy": "47deec243c930b43173dcc2cb84f8c9b0b4bf74e8c244f9b45db3abd32b7c904",
+      "GFZ_native_positions_km.npy": "ad7ec6cca0818c94581fdf646bdfe0961b065ed12f845bcaa136c96aeb79cf00",
+      "GFZ_x.npy": "ebc0a8b1ffe4168bea36a15fd2aa799c1e711ac7e43417b1518c51765964ba66",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "a0f26207afc0489e0f09fe3b28048469a308752dbfa597affda01eb799afb271",
+      "positions_km.npy": "51d69980e5578d570632a0cedf885d3e9cf9439a63e221f9a11ef2f70a010182",
+      "satellites.npy": "ef04f9a66bd4d9b9d83a609440d201bc77e9630474a05f52e4cc833d8dfd1b79",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "matched_centers/20250102_gps.npz": {
+    "container": "6928c9fd0b8816e7a8478ada70718d64535902a1f02fc63358a8c1e60daa04eb",
+    "members": {
+      "CODE_clock_product_ns.npy": "70fa95dbe1eed05820aae7803ef11fdddbb0669e21ba697d6ecd69ec4fa61a49",
+      "CODE_native_positions_km.npy": "93784e631704c866c48faa350f70cc2251e1ccfb8f1a7b52d878ebf336da9195",
+      "CODE_x.npy": "01f5b9df02352e15d7505d75d0de75ba3fcd546682204e8dfc00ccf1ab7f861a",
+      "GFZ_clock_product_ns.npy": "ee13ce0c60ce8dd2d9da88bf6c0db79d22b117f3dce4cd20385373f79e1ed7ef",
+      "GFZ_native_positions_km.npy": "baab73de3440588c8ec44947c7d4272ea11e16de7a92a16637acb498e4adc7b5",
+      "GFZ_x.npy": "c26d7e0eafdc3c6553dc23e57fa2fcfa698f23aceac457ee4dca65a8e9f682af",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "ab30b2043654f2f6c660a0bc55193e060d84dbbb610bec6ff38168fb06e853ff",
+      "positions_km.npy": "93784e631704c866c48faa350f70cc2251e1ccfb8f1a7b52d878ebf336da9195",
+      "satellites.npy": "36f237d11200830e46112523d8a0e3f74a166c9f3d1f63676740080382f3f8f7",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "matched_centers/20250103_galileo.npz": {
+    "container": "19e0e5d37ad5f970c871f67f3d502c66e802d0833192e751dee4c165f51003b9",
+    "members": {
+      "CODE_clock_product_ns.npy": "0f924b3a19bd04e6e625093167fa38727f22a0fd24044b157b2415525c2e0409",
+      "CODE_native_positions_km.npy": "f88ab2007a04c4259bc9f20bf40087b980d4c302a6808eadf747e442ffba8cee",
+      "CODE_x.npy": "869f6bb242efda30588bca0e3d32057bc0c082ed83cc398173e786bc767f7bba",
+      "GFZ_clock_product_ns.npy": "81c3171df17cfe8307fe18a7bd13fbecc3b0b88deb44907e10366c93c99f26a8",
+      "GFZ_native_positions_km.npy": "8658bd532bf6aa2868eaff0164e8598fe3133163df60968e9fa9f97cfe1b3f57",
+      "GFZ_x.npy": "bb840e9e70789566c5a310c8b00b0551642de42a669efdac6fa62c196e81dfc4",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "3030d6a12c10d60e6c0949f911782a56ae127a8278a72b621fcc2dada0f55ac4",
+      "positions_km.npy": "f88ab2007a04c4259bc9f20bf40087b980d4c302a6808eadf747e442ffba8cee",
+      "satellites.npy": "c3b72d059afe4dcb585c7c41cb3d6446c7329c1a2c69ba129b2261b19494c92d",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "matched_centers/20250103_gps.npz": {
+    "container": "6d32fbcf018217e93809d1784684a782795905ee3695d3c0549b7dc492b5cbc1",
+    "members": {
+      "CODE_clock_product_ns.npy": "1e038172cf5c437a5a4d88deafe953d70c66e3ef35b66d7f920ec8f149f7a2f8",
+      "CODE_native_positions_km.npy": "a36988dcfb796b4fa4bc33eb0e03461f074292cf8cde7d709f1354881e8dd428",
+      "CODE_x.npy": "dffa6865f0fa59d873d9dd22e585f5cc7f2d07f15ffbd358e3bcb43b766d9a2a",
+      "GFZ_clock_product_ns.npy": "cd1db6bb9fa0dc26dac9a62792acd24987aa277e508fda7361b683c4843a50bf",
+      "GFZ_native_positions_km.npy": "bb1c86f8a49a0fb2cfe3f22be3be2ae09660f2d0eef1521fb6372946ddec65b9",
+      "GFZ_x.npy": "3d3a9094744768ee5f4cb781564e8bd85b4add2b985fc04147ea155857732433",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "dc6767c9e656e69ad31a22bf128b007709af7f7838eef6afb809c43792be131f",
+      "positions_km.npy": "a36988dcfb796b4fa4bc33eb0e03461f074292cf8cde7d709f1354881e8dd428",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "matched_centers/20250104_galileo.npz": {
+    "container": "0b73dd82238f95246e132fbf02e3629b26a6393e040a689129e2e1915e5583f7",
+    "members": {
+      "CODE_clock_product_ns.npy": "36887152dff177e1de9ca5c017a39839aef397e5f534d40c36eaaa5af39e43e5",
+      "CODE_native_positions_km.npy": "bb3e4b528d111f0fc20b5ac3d13d365cb97b15d262c1455414660874e99b3ca3",
+      "CODE_x.npy": "c22220bb6b4a5c628ddce6404791d9e447bb22b27c910bc50128a0d852f8c4c2",
+      "GFZ_clock_product_ns.npy": "53a0a92cca270d4bf7dc8c5c274cf0e1edcfc1ad877ea5d30f95ef154f3a953a",
+      "GFZ_native_positions_km.npy": "e416d43327c6357e1c23e78887bcbb819ef8ae54554b53cc6df3df12937d3579",
+      "GFZ_x.npy": "c036caeafd83e66b6e3dacdc1540b9f9281a4a0cf76ea5b2d6ebda3ff741c5d9",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "17959758666501925472de9711290e0b45e70cee0b9f8b14ae37bec68ecc7e53",
+      "positions_km.npy": "bb3e4b528d111f0fc20b5ac3d13d365cb97b15d262c1455414660874e99b3ca3",
+      "satellites.npy": "e18a43bdb80619350a7e6d80040860259554e6b54e421776155c4205d25ca2c9",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  },
+  "matched_centers/20250104_gps.npz": {
+    "container": "f37af00604c438f4c911f3c8a7ffd760c85cf2f10addcacffd69e324011ddff5",
+    "members": {
+      "CODE_clock_product_ns.npy": "9c110322b64052d681c8cbf7fa894628cd7925557a2cc41cfb9dcee5a546a92c",
+      "CODE_native_positions_km.npy": "c96a9c96d2bd2707285eb1ad8676b8dad8e3ca63b8ff5bbd9eeb9fb748205f48",
+      "CODE_x.npy": "4f838ea6eb39dcca090f1356c6d89fecf81d436c61e5db211a330e6b9d3f60be",
+      "GFZ_clock_product_ns.npy": "829afc9c34a3e6a25e60fa00cbd80dcf073136956c216fde48980c2ffb38dea3",
+      "GFZ_native_positions_km.npy": "f555f4d93488b6b616a433db0606f6f682b90328a7273f7d2ea20e95ce6fd2ad",
+      "GFZ_x.npy": "7a53b6599c99152572ccbe26a406a3988a828bcad22f9fa9e4ea7b8fe305b2cd",
+      "gps_seconds_of_day.npy": "addca87134eeee46b3b2b268e5ff5bae0809c71d405f90fd00388f56888a41b5",
+      "metadata_json.npy": "6f89aff63449fb2f27d865456985f1ec66848c2556545987af1c7292fc9f0e50",
+      "positions_km.npy": "c96a9c96d2bd2707285eb1ad8676b8dad8e3ca63b8ff5bbd9eeb9fb748205f48",
+      "satellites.npy": "3832c2955249073a76f9aac865df83d52be56141946ac383a6393495dc7151fd",
+      "time_s.npy": "e0a7e93270d48ce7990bd6b6e885d743e0a170560a53c3ef7763fde8d39d5e45"
+    }
+  }
+}

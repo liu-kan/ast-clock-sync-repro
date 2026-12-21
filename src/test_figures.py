@@ -6,7 +6,7 @@ import unittest
 
 import numpy as np
 
-from ast_data import Study
+from ast_data import Study, CORRECTED, ANALYSES
 from ast_engines import paper_text, plotly_text
 from render_figures import make_pages
 
@@ -22,7 +22,7 @@ class FigureTests(unittest.TestCase):
         cls.specs, _ = json.JSONDecoder().raw_decode(cls.html.split("\nconst data=", 1)[1])
 
     def test_public_edition(self):
-        expected = [f"Fig{i}" for i in range(1, 10)]
+        expected = [f"Fig{i}" for i in range(1, 11)]
         self.assertEqual(list(self.specs), expected)
         self.assertEqual(list(self.web), expected)
         self.assertNotRegex(self.html, r"(?i)<script\b[^>]*\ssrc=")
@@ -93,9 +93,38 @@ class FigureTests(unittest.TestCase):
             self.assertEqual(value, float(last[field + "_q95_ns"]))
             self.assertIn(f"{value:.3f} ns", labels)
 
+    def test_analysis_inputs(self):
+        expected = {ANALYSES+"overlay/"+Path(name).name for name in CORRECTED}
+        sources = set(self.study.sources)
+        self.assertEqual(len(sources), 28)
+        self.assertEqual(len(expected), 4)
+        self.assertTrue(expected <= sources)
+        self.assertTrue(CORRECTED.isdisjoint(sources))
+        self.assertIn(ANALYSES+"event_steps.csv", sources)
+        self.assertTrue(all((ROOT/k).is_file() for k in sources))
+        contrasts = " ".join(a["text"] for a in self.specs["Fig7"]["layout"]["annotations"])
+        self.assertIn("0.0615", contrasts)
+        self.assertIn("0.0395", contrasts)
+        self.assertNotIn("1.1188", contrasts)
+
+    def test_offset_interventions(self):
+        traces = self.specs["Fig10"]["data"]
+        def panel(n):
+            return [v for v in traces if v.get("xaxis")=="x"+str(n)]
+        self.assertEqual([len(panel(i)) for i in range(2, 8)], [3,6,2,4,8,3])
+        self.assertEqual([int(v["x"][0]) for v in panel(3)], [33,30,3,3,0,0])
+        self.assertEqual(sum(len(v["x"]) for v in panel(4)), 96)
+        self.assertAlmostEqual(float(panel(5)[0]["y"][-1]), 100.)
+        self.assertAlmostEqual(float(panel(5)[3]["y"][-1]), 100*48/576)
+        for page in ("index","recovery","hold"):
+            s=(ROOT/"docs"/(page+".html")).read_text(encoding="utf-8")
+            self.assertIn("© 2027 WUST", s)
+            self.assertNotIn("2026 The Authors", s)
+            self.assertNotRegex(s, r"(?i)<script\b[^>]*\ssrc=")
+
     def test_diagnostic_suites(self):
         pages, _ = make_pages(Study(ROOT), "all")
-        self.assertEqual(len(pages), 16)
+        self.assertEqual(len(pages), 17)
         for page in pages.values():
             for label in page.labels:
                 self.assertNotRegex(label[2], r"[\u00b2\u00b3\u00b9\u2070-\u209f]")

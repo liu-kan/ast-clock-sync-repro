@@ -1,0 +1,16 @@
+{
+  "brackets": 12,
+  "within_search": 11,
+  "observer_paths": 47,
+  "epochs": 480,
+  "detections": 0,
+  "maximum_error": {
+    "phase_error_ns": 1.38164e-11,
+    "increment_error_ns": 4.22127e-13
+  },
+  "inputs": {
+    "config/study_protocol.json": "65d6c7f0967b176bf93b1f31965b7ecaca48b8198a74432a67f35ddfdf3f1800",
+    "src/network_model.py": "fb3d592cdc8901479d6794c80acc6c7c4711fe349bdf0be45a213d796101f8e4",
+    "src/error_aware_observer.py": "895b9677e66db1b1e6a4b4b2f26516631587a3a84980e9912bc5ad475146da77"
+  }
+}

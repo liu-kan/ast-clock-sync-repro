@@ -5,7 +5,7 @@
 *.py text eol=lf
 *.html text eol=lf
 # Generated and self-contained, including a minified Plotly.js distribution.
-docs/index.html -diff
+docs/*.html -diff
 *.csv text eol=lf
 *.json text eol=lf
 *.yaml text eol=lf
@@ -20,6 +20,7 @@ docs/index.html -diff
 *.jpg binary
 *.jpeg binary
 *.gz binary
+*.xz binary
 *.npz binary
 *.npy binary
 
@@ -62,3 +63,4 @@ results_summary/extension_paired_intervals.csv -text !eol whitespace=cr-at-eol
 results_summary/extension_summary.csv -text !eol whitespace=cr-at-eol
 
 reports/Data_Manifest.csv text eol=lf
+

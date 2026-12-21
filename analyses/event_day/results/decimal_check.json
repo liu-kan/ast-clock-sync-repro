@@ -1,0 +1,53 @@
+{
+  "satellite_records": {
+    "CODE": 80640,
+    "GFZ": 77760,
+    "ESA": 77760,
+    "GRG": 80638
+  },
+  "GRG_next_midnight_records_discarded": 28,
+  "GRG_E14_missing_epochs_GPST": [
+    "09:12:00",
+    "09:12:30"
+  ],
+  "GFZ": {
+    "rapid_galileo": 27,
+    "rapid_epochs": 288,
+    "rapid_sampling_s": 300,
+    "orbit_galileo": 27,
+    "orbit_epochs_including_next_midnight": 289,
+    "orbit_sampling_s": 300,
+    "E14_in_GfzFinalOrbit": false,
+    "E14_in_GfzRapidClock": false,
+    "gfz_report_remark_line": 578,
+    "remark_scope": "SP3 deletion for modelling problems"
+  },
+  "E14_endpoints_091130_to_091300_GPST": {
+    "CODE": {
+      "endpoint_difference_ns": 29.7494082,
+      "before_ns": 14.4398737,
+      "after_ns": -12.991726
+    },
+    "GRG": {
+      "endpoint_difference_ns": 29.9214686,
+      "before_ns": 14.4162347,
+      "after_ns": -13.023755
+    }
+  },
+  "checks": 147,
+  "max_abs_difference_ns": 1.5468200002116683e-09,
+  "unordered_pair_steps": {
+    "GFZ_day": 1010529,
+    "GFZ_pre": 83889,
+    "GFZ_post": 83889,
+    "GFZ_trial": 168129,
+    "ESA_day": 1010529,
+    "ESA_pre": 83889,
+    "ESA_post": 83889,
+    "ESA_trial": 168129,
+    "GRG_day": 1010529,
+    "GRG_pre": 90342,
+    "GRG_post": 90342,
+    "GRG_trial": 181062
+  }
+}

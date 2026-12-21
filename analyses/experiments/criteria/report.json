@@ -1,0 +1,36 @@
+{
+  "groups": 26,
+  "trajectories": 8256,
+  "post_samples": 1981440,
+  "score_checks": 74304,
+  "matched_old_decisions": 8256,
+  "matched_old_reloss": 7680,
+  "max_abs_tail_error_ns": 5.684341886080802e-14,
+  "min_abs_distance_to_tolerance_ns": 0.00012421403510405604,
+  "hold_envelope": {
+    "T0": {
+      "n": 7584,
+      "hits": 6405,
+      "misses": 1179,
+      "max_peak30_among_hits_ns": 0.31506303533807867,
+      "min_peak5_among_misses_ns": 0.7736777997684999,
+      "status_changes_somewhere": 3
+    },
+    "T1": {
+      "n": 96,
+      "hits": 96,
+      "misses": 0,
+      "max_peak30_among_hits_ns": 0.08273685227746286,
+      "min_peak5_among_misses_ns": null,
+      "status_changes_somewhere": 0
+    },
+    "T2": {
+      "n": 576,
+      "hits": 191,
+      "misses": 385,
+      "max_peak30_among_hits_ns": 0.17674198418544887,
+      "min_peak5_among_misses_ns": 0.14856590404447015,
+      "status_changes_somewhere": 137
+    }
+  }
+}

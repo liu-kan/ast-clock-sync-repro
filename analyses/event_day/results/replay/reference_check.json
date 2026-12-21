@@ -1,0 +1,20 @@
+{
+  "prior": {
+    "runs": 1650,
+    "max_abs_differences": {
+      "offline_attained": 0.0,
+      "restricted_confirmation_s": 0.0,
+      "tail_mean_rmse_ns": 1.4210854715202004e-14,
+      "post_fault_mean_rmse_ns": 2.842170943040401e-14
+    }
+  },
+  "service": {
+    "runs": 1800,
+    "max_abs_differences": {
+      "offline_attained": 0.0,
+      "restricted_confirmation_s": 0.0,
+      "tail_mean_rmse_ns": 7.105427357601002e-15,
+      "post_fault_mean_rmse_ns": 3.552713678800501e-15
+    }
+  }
+}

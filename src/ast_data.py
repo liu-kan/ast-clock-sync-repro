@@ -87,12 +87,25 @@ def curve(rows, x, *ys):
     return arr.T
 
 
+# Bind the repaired burst-chain tables explicitly. Missing files must fail,
+# even when a historical table of the same name exists.
+ANALYSES = "analyses/experiments/results/"
+CORRECTED = {
+    "results_summary/external_2026_24h_summary.csv",
+    "results_summary/external_2026_by_date.csv",
+    "results_summary/external_2026_hierarchical_bootstrap_holm.csv",
+    "results_summary/external_2026_random_fault_summary.csv",
+}
+
+
 class Study:
     def __init__(self, root):
         self.root = Path(root)
         self.sources = {}
 
     def file(self, path):
+        if path in CORRECTED:
+            path = ANALYSES + "overlay/" + Path(path).name
         f = self.root / path
         with f.open("rb") as stream:
             self.sources[path] = hashlib.file_digest(stream, "sha256").hexdigest()
@@ -178,6 +191,12 @@ class Study:
         sweep = {}
         for key, nominal in NOMINAL.items():
             x, y = curve((r for r in sens if r["parameter"] == key), "value", "tail_mean_ns")
+            if key == "slope_tol_floor":
+                # The implementation saturates below the floor. Confirm the
+                # plateau before hiding repeated points on this axis.
+                require(np.any(x == nominal) and np.all(y[x <= nominal] == y[x == nominal][0]),
+                        "Unexpected response below the slope floor")
+                x, y = x[x >= nominal], y[x >= nominal]
             sweep[key] = (x/nominal, y)
         d["Fig5"] = dict(ablation=np.array(means), kappa=kappa, sweep=sweep)
 
@@ -223,7 +242,23 @@ class Study:
                          relapse=vector(core, T14, MIX, AERO, "re_loss_pct"),
                          drift=1000*vector(core, T0, MIX, AERO, "drift_tail_ns_s"),
                          cost=matrix((cost[m,] for m in AERO), ("ms_per_epoch", "peak_memory_kb")))
+        d["Fig10"] = self.interventions()
         return d
+
+    def interventions(self):
+        import pandas as pd
+
+        names = ("event_steps", "diagnostic", "history_trajectory", "mass_cap",
+                 "direction_evaluation", "ramp_pooled", "increment_summary",
+                 "spacing_prior_summary")
+        tables = {k: pd.read_csv(self.file(ANALYSES + k + ".csv")) for k in names}
+        clock = tables["event_steps"]
+        epochs = pd.date_range("2026-02-10", periods=2880, freq="30s")
+        require(np.array_equal(pd.to_datetime(clock.end_GPST), epochs),
+                "Expected a complete day in GPST")
+        require(np.isfinite(clock[["E14", "E11", "prior"]].iloc[1:]).all().all(),
+                "Missing Galileo increment")
+        return tables
 
     def dynamic(self):
         rows = self.table("results/dynamic_development/galileo_component_attribution", "method", "day")

@@ -1,0 +1,44 @@
+{
+  "CODE": {
+    "file": "COD0MGXFIN_20260410000_01D_30S_CLK.CLK.gz",
+    "sha256": "4efae1d74513db72e1a582b69cf14160242441a389b1d3f0a3b32343411d9f2c",
+    "url": "https://download.aiub.unibe.ch/CODE_MGEX/CODE/2026/COD0MGXFIN_20260410000_01D_30S_CLK.CLK.gz",
+    "bytes": 4858537
+  },
+  "GFZ": {
+    "file": "GFZ0OPSFIN_20260410000_01D_30S_CLK.CLK.gz",
+    "sha256": "c6fc459297bb496be364fb56880f6ce5b48664811191471e9bb354c99b00cb88",
+    "url": "https://isdc-data.gfz.de/gnss/products/final/w2405/GFZ0OPSFIN_20260410000_01D_30S_CLK.CLK.gz",
+    "bytes": 3148342
+  },
+  "ESA": {
+    "file": "ESA0MGNFIN_20260410000_01D_30S_CLK.CLK.gz",
+    "sha256": "fd75d5dac642068be1c2f521b1ee38325e368b6e16ae843a94fc2b09f46b398a",
+    "url": "https://navigation-office.esa.int/products/gnss-products/2405/ESA0MGNFIN_20260410000_01D_30S_CLK.CLK.gz",
+    "bytes": 8267493
+  },
+  "GFZrapid": {
+    "file": "GFZ0OPSRAP_20260410000_01D_30S_CLK.CLK.gz",
+    "sha256": "4e568f5346c6a618db7231e15b5f2b946adceaf7be733285cba3ac2d570e64e5",
+    "url": "https://isdc-data.gfz.de/gnss/products/rapid/w2405/GFZ0OPSRAP_20260410000_01D_30S_CLK.CLK.gz",
+    "bytes": 596498
+  },
+  "GFZreport": {
+    "file": "GFZ0OPSFIN_20260410000_07D_07D_DSC.SUM.gz",
+    "sha256": "5cac6da7cc9860a2e909ca51a79d1fe2e2ea5791888497acfb76f061cfcc5b00",
+    "url": "https://isdc-data.gfz.de/gnss/products/final/w2405/GFZ0OPSFIN_20260410000_07D_07D_DSC.SUM.gz",
+    "bytes": 15643
+  },
+  "GFZorbit": {
+    "file": "GFZ0OPSFIN_20260410000_01D_15M_ORB.SP3.gz",
+    "sha256": "4789b7799f19ca765654f3d74c6060ec3f98fb3855c44d73da8e26493409b6e3",
+    "url": "https://isdc-data.gfz.de/gnss/products/final/w2405/GFZ0OPSFIN_20260410000_01D_15M_ORB.SP3.gz",
+    "bytes": 630542
+  },
+  "GRG": {
+    "file": "GRG0OPSFIN_20260410000_01D_30S_CLK.CLK.gz",
+    "sha256": "f96ebfda7a60e34b180a6a0c46df5243c44354f578c8bcb255b5ddb70b05f390",
+    "url": "ftp://igs.gnsswhu.cn/pub/gps/products/2405/GRG0OPSFIN_20260410000_01D_30S_CLK.CLK.gz",
+    "bytes": 11016699
+  }
+}

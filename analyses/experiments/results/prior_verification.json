@@ -1,0 +1,72 @@
+{
+  "nominal_broadcast": {
+    "rows": 21120,
+    "base_sha256": "d1b7713d589d6884e346376465e39475dd8fde95ba5e68ed2a5d1876fe0ea3d2",
+    "replay_sha256": "d1b7713d589d6884e346376465e39475dd8fde95ba5e68ed2a5d1876fe0ea3d2",
+    "max_abs_delta": {
+      "offline_attained": 0.0,
+      "tail_mean_rmse_ns": 0.0,
+      "post_fault_mean_rmse_ns": 0.0,
+      "restricted_confirmation_s": 0.0,
+      "detection_events": 0.0,
+      "release_events": 0.0
+    },
+    "exact_numeric_rows": 21120
+  },
+  "nominal_precise_fit": {
+    "rows": 10560,
+    "base_sha256": "e738cbf39eaa6b88ecb12748915c139dbd51775cfd84267422bfa321e39dbc97",
+    "replay_sha256": "e738cbf39eaa6b88ecb12748915c139dbd51775cfd84267422bfa321e39dbc97",
+    "max_abs_delta": {
+      "offline_attained": 0.0,
+      "tail_mean_rmse_ns": 0.0,
+      "post_fault_mean_rmse_ns": 0.0,
+      "restricted_confirmation_s": 0.0,
+      "detection_events": 0.0,
+      "release_events": 0.0
+    },
+    "exact_numeric_rows": 10560
+  },
+  "dose_broadcast": {
+    "rows": 1386,
+    "base_sha256": "e07875abfdd687274d004312ed9e5a024707cf85ee33c05754b9301a223f74b6",
+    "replay_sha256": "e07875abfdd687274d004312ed9e5a024707cf85ee33c05754b9301a223f74b6",
+    "max_abs_delta": {
+      "offline_attained": 0.0,
+      "tail_mean_rmse_ns": 0.0,
+      "post_fault_mean_rmse_ns": 0.0,
+      "restricted_confirmation_s": 0.0,
+      "detection_events": 0.0,
+      "release_events": 0.0
+    },
+    "exact_numeric_rows": 1386
+  },
+  "dose_precise_fit": {
+    "rows": 1848,
+    "base_sha256": "123d91a742133b4c03f0a3160541a97b31e58f13e3541bdb663844a02a124e3d",
+    "replay_sha256": "123d91a742133b4c03f0a3160541a97b31e58f13e3541bdb663844a02a124e3d",
+    "max_abs_delta": {
+      "offline_attained": 0.0,
+      "tail_mean_rmse_ns": 0.0,
+      "post_fault_mean_rmse_ns": 0.0,
+      "restricted_confirmation_s": 0.0,
+      "detection_events": 0.0,
+      "release_events": 0.0
+    },
+    "exact_numeric_rows": 1848
+  },
+  "fault_scenarios": {
+    "rows": 42240,
+    "base_sha256": "4e960d1818ddd2d568dd41a4243d6dd9da848db8b6dff0bfe654e26b29c9c484",
+    "replay_sha256": "4e960d1818ddd2d568dd41a4243d6dd9da848db8b6dff0bfe654e26b29c9c484",
+    "max_abs_delta": {
+      "offline_attained": 0.0,
+      "tail_mean_rmse_ns": 0.0,
+      "post_fault_mean_rmse_ns": 0.0,
+      "restricted_confirmation_s": 0.0,
+      "detection_events": 0.0,
+      "release_events": 0.0
+    },
+    "exact_numeric_rows": 42240
+  }
+}

@@ -1,0 +1,21 @@
+# Sources, adaptations and third-party notices
+
+## Historical material
+
+The reference project is [ast-clock-sync-repro](https://github.com/nulqdt/ast-clock-sync-repro), identified here by local commit `e32e0702d3c5926e90a1e0379a78cccd9746da13`. The [project notice](../NOTICES.md), original source and frozen protocols are included in this checkout. The original copyright statement reads “Copyright (c) 2026 The Authors”. The interactive page carries the separate display credit “© 2027 WUST”.
+
+The [original software license](../LICENSE) is MIT. The original summary tables and graphics are attributed to The Authors, ast-clock-sync-repro, 2026, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). These terms are recorded in the reference project. Figures 1–9 adapt its diagrams, data, labels and presentation. Figures 7 and 8 use corrected compound disturbance results. Figure 10 uses the additional experiments. The offline viewers retain the plotting infrastructure and are packaged for local use. The supplementary scripts include adapted diagnostics from the research archive, additional controls and replay wrappers. This notice records provenance and makes no separate licensing decision for the authors’ new contributions.
+
+## GNSS inputs
+
+* R. Dach and colleagues, *CODE product series for the IGS MGEX project*, Astronomical Institute, University of Bern. The file headers refer to [the 2024 series](https://doi.org/10.48350/197028) and [the 2026 series](https://doi.org/10.48620/97775). See the [2024 CODE report](https://www.bernese.unibe.ch/publist/2024/post/IGSWS2024_activities.pdf) and [Bern product citations](https://www.bernese.unibe.ch/publist/publist_code.php). The [inventory](checks/product_headers.csv) identifies the applicable citation for each file.
+* B. Männel and colleagues, [GFZ final product series for the International GNSS Service](https://doi.org/10.5880/GFZ.1.1.2020.002), GFZ Data Services, 2020. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The study uses matched clocks, common satellite sets, centring, differences and performance summaries.
+* [International GNSS Service](https://igs.org/), satellite metadata, releases 2441 and 2446. The merged navigation records come from the [BKG archive](https://igs.bkg.bund.de/root_ftp/IGS/BRDC/). The dated file list and hashes are in [the navigation manifest](../prior_sensitivity/broadcast_navigation_files.csv). [2025](experiments/sources/status25.md) and [2026](experiments/sources/status26.md) source notes cite the European GNSS Service Centre reports and user notices used in the service screen.
+* The [ESA Navigation Office archive](https://navigation-office.esa.int/products/gnss-products/2405/) supplies the ESA0MGNFIN final clock. The GRG0OPSFIN series is produced by [CNES/CLS](https://igsac-cnes.cls.fr/html/products.html). We used the IGS product mirror at Wuhan University. The [week 2405 GRG report](https://lists.igs.org/pipermail/igsreport/2026-February/030820.html) is a separate provenance source.
+* The [event manifest](event_day/products.json) identifies each file by size and SHA-256, including the [GFZ weekly report](https://isdc-data.gfz.de/gnss/products/final/w2405/GFZ0OPSFIN_20260410000_07D_07D_DSC.SUM.gz). The data centre names and service status sources describe distinct roles.
+
+The study pairs clocks and geometries, forms increments, projects relative errors, subtracts candidate clock models, simulates observations and reports model outputs. The event diagnostic includes derived increments for two satellites, and a subset of fields from selected navigation records is retained to audit prior selection. The supplied summaries are research analyses. Check the applicable provider terms before onward distribution. No original CLK, SP3, SINEX or RINEX product files, prepared trajectory archives or publisher PDFs are supplied. Provider terms remain applicable to externally sourced material.
+
+## Viewer and fonts
+
+The figure viewer, two-group demonstration and attainment explorer each contain Plotly.js with bundled notices. See the [Plotly.js license](../licenses/Plotly-js-MIT.txt) and the [DejaVu font notices](../licenses/DejaVu-Sans.txt). No endorsement by a data provider or software developer is implied.
