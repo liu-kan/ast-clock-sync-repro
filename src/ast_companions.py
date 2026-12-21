@@ -24,18 +24,18 @@ def model_html(dest,plotly):
     opts=[]
     rows=[]
     for row in records:
-        q,r=int(row['internal']),int(row['cross'])
-        key=f'{q}-{r}'
-        ranges.setdefault(key,dict(q=q,r=r))['on' if row['history']=='1' else 'off']=[row['last_pass'],row['first_fail']]
+        n_in,n_out=int(row['internal']),int(row['cross'])
+        key=f'{n_in}-{n_out}'
+        ranges.setdefault(key,dict(n_in=n_in,n_out=n_out))['on' if row['history']=='1' else 'off']=[row['last_pass'],row['first_fail']]
     for key,v in ranges.items():
-        q,r=v['q'],v['r']
+        n_in,n_out=v['n_in'],v['n_out']
         def limits(a,b):
             return a+'–'+b if b else 'Above 24'
         sel=' selected' if key=='3-1' else ''
-        opts.append(f'<option value="{key}"{sel}>{q} within + {r} across ({q+r} total)</option>')
-        rows.append(f'<tr id="row-{key}"><td>{q}</td><td>{r}</td><td>{q+r}</td>'
+        opts.append(f'<option value="{key}"{sel}>{n_in} within + {n_out} across ({n_in+n_out} total)</option>')
+        rows.append(f'<tr id="row-{key}"><td>{n_in}</td><td>{n_out}</td><td>{n_in+n_out}</td>'
             f'<td>{limits(*v["on"])}</td><td>{limits(*v["off"])}</td>'
-            f'<td><button id="load-{key}" type="button" aria-label="Select {q} within and {r} across">Select</button></td></tr>')
+            f'<td><button id="load-{key}" type="button" aria-label="Select {n_in} within and {n_out} across">Select</button></td></tr>')
     require(len(ranges) == 6, "Expected six two-group designs")
     for k,s in [('OPTIONS',''.join(opts)), ('TABLE',''.join(rows)),('RANGES',json.dumps(ranges,separators=(',',':'))),
                 ('PLOTLY_LICENSE',escape((ROOT/'licenses/Plotly-js-MIT.txt').read_text(encoding='utf8'))),('PLOTLY_JS',plotly)]:

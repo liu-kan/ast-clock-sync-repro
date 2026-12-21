@@ -87,7 +87,7 @@ class FigureTests(unittest.TestCase):
         last = list(self.study.rows("phase2_thm2_by_tau"))[-1]
         self.assertEqual((int(last["tau"]), int(last["count"])), (8, 1))
         labels = [item["text"] for item in fig["layout"]["annotations"]]
-        self.assertIn("Age 8  ·  n = 1", labels)
+        self.assertIn("Age 8  ·  1 case", labels)
         for field in ["emp", "bnd"]:
             value = float(last[field + "_mean_ns"])
             self.assertEqual(value, float(last[field + "_q95_ns"]))

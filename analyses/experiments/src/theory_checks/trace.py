@@ -461,7 +461,7 @@ def run_bdsr_with_theory_trace(obs, cfg, x_true_raw, beta_raw, method='bdsr'):
 
 
 def verify_thm1_and_prop3():
-    """Verify Theorem 1 with nonzero curvature forcing + finite reset, and empirical Proposition 3."""
+    """Verify Theorem 2 with nonzero curvature forcing + finite reset, and empirical Proposition 3."""
     rng = np.random.default_rng(20261203)
     n = 12
     K = 360
@@ -502,19 +502,19 @@ def verify_thm1_and_prop3():
         d_hist.append(float(np.linalg.norm(delta)))
 
     Pi = np.eye(n) - np.ones((n, n)) / n
-    q_p = float(np.linalg.norm(Pi @ Lp_list[1] @ Lp_list[0] @ Pi, ord=2)) ** 0.5
-    q_d = float(np.linalg.norm(Pi @ Ld_list[1] @ Ld_list[0] @ Pi, ord=2)) ** 0.5
-    max_cp, max_cd = 1.0, 1.0
+    omega_p = float(np.linalg.norm(Pi @ Lp_list[1] @ Lp_list[0] @ Pi, ord=2)) ** 0.5
+    omega_d = float(np.linalg.norm(Pi @ Ld_list[1] @ Ld_list[0] @ Pi, ord=2)) ** 0.5
+    Gamma_p, Gamma_d = 1.0, 1.0
     for s in range(0, 10):
         Pp = Pi.copy(); Pd = Pi.copy()
-        for t in range(s, 30):
-            max_cp = max(max_cp, float(np.linalg.norm(Pp, ord=2)) / (q_p ** (t - s)))
-            max_cd = max(max_cd, float(np.linalg.norm(Pd, ord=2)) / (q_d ** (t - s)))
-            Pp = Lp_list[t % 2] @ Pp
-            Pd = Ld_list[t % 2] @ Pd
-    bound_delta = max_cd * (M_d + M_c) / (1.0 - q_d)
-    bound_e = (max_cp / (1.0 - q_p)) * (M_p + M_c + bound_delta)
-    print(f'[Thm 1] Finite-reset + nonzero curvature M_c={M_c}: q_p={q_p:.4f}, C_p={max_cp:.4f}, q_d={q_d:.4f}, C_d={max_cd:.4f}')
+        for k_step in range(s, 30):
+            Gamma_p = max(Gamma_p, float(np.linalg.norm(Pp, ord=2)) / (omega_p ** (k_step - s)))
+            Gamma_d = max(Gamma_d, float(np.linalg.norm(Pd, ord=2)) / (omega_d ** (k_step - s)))
+            Pp = Lp_list[k_step % 2] @ Pp
+            Pd = Ld_list[k_step % 2] @ Pd
+    bound_delta = Gamma_d * (M_d + M_c) / (1.0 - omega_d)
+    bound_e = (Gamma_p / (1.0 - omega_p)) * (M_p + M_c + bound_delta)
+    print(f'[Thm 2] Finite-reset + nonzero curvature M_c={M_c}: omega_p={omega_p:.4f}, Gamma_p={Gamma_p:.4f}, omega_d={omega_d:.4f}, Gamma_d={Gamma_d:.4f}')
     print(f'        Tail norm delta={max(d_hist[-20:]):.4e} <= bound={bound_delta:.4e}')
     print(f'        Tail norm e    ={max(e_hist[-20:]):.4e} <= bound={bound_e:.4e}')
     assert max(d_hist[-20:]) <= bound_delta + 1e-12
@@ -535,7 +535,7 @@ def verify_thm1_and_prop3():
     assert np.mean(clean_errs) < 0.06 and np.mean(adv_errs) > 4.0 * np.mean(clean_errs)
 
     return dict(
-        M_c=M_c, M_p=M_p, M_d=M_d, q_p=q_p, C_p=max_cp, q_d=q_d, C_d=max_cd,
+        M_c=M_c, M_p=M_p, M_d=M_d, omega_p=omega_p, Gamma_p=Gamma_p, omega_d=omega_d, Gamma_d=Gamma_d,
         thm1_tail_delta=max(d_hist[-20:]), thm1_bound_delta=bound_delta,
         thm1_tail_e=max(e_hist[-20:]), thm1_bound_e=bound_e,
         prop3_clean_err=float(np.mean(clean_errs)), prop3_adv_err=float(np.mean(adv_errs)),
@@ -589,7 +589,7 @@ def main():
               f"Prop1=({tr['max_prop1_p_resid']:.2e},{tr['max_prop1_d_resid']:.2e}) | "
               f"Prop2={tr['prop2_violations']}/{tr['prop2_checks']} | "
               f"Prop3={tr['prop3_violations']}/{tr['prop3_checks']} | "
-              f"Thm2(actual_algo)={t2_viol}/{t2_cnt} (ratio={t2_max_rat:.4f})")
+              f"Thm3(actual_algo)={t2_viol}/{t2_cnt} (ratio={t2_max_rat:.4f})")
         assert tr['max_prop1_p_resid'] < 1e-10
         assert tr['max_prop1_d_resid'] < 1e-10
         assert tr['max_lp_eig'] < 2.0 and tr['max_ld_eig'] < 2.0
@@ -617,4 +617,4 @@ def main():
     thm1_prop3['thm2_actual_algo_violations'] = int(df_all_t2['violation'].sum()) if len(df_all_t2) else 0
     pd.DataFrame(rows).to_csv(OUT_DIR / 'phase2_theory_verification.csv', index=False)
     (OUT_DIR / 'phase2_synthetic_checks.json').write_text(json.dumps(thm1_prop3, indent=2), encoding='utf-8')
-    print(f"ARCHIVED_CASES_REPLAYED (actual_algo_thm2={thm1_prop3['thm2_actual_algo_violations']}/{thm1_prop3['thm2_actual_algo_checks']})")
+    print(f"ARCHIVED_CASES_REPLAYED (actual_algo_thm3={thm1_prop3['thm2_actual_algo_violations']}/{thm1_prop3['thm2_actual_algo_checks']})")

@@ -107,7 +107,7 @@ pre{max-width:100%;white-space:pre-wrap;font-size:12px}
 <p>³ Confirmation is reported in seconds from epoch 240. The first possible value is 420 s. Threshold decisions use the full computed values. The graph truncates very small errors only for display.</p>
 </details>
 <details><summary>Six graph designs and verified limits</summary>
-<div class="scroller"><table><thead><tr><th>Within</th><th>Across</th><th>Degree</th><th>Full OMCO</th><th>History fixed</th><th>Load</th></tr></thead><tbody>{{TABLE}}</tbody></table></div>
+<div class="scroller"><table><thead><tr><th>Within (<i>n</i><sub>in</sub>)</th><th>Across (<i>n</i><sub>out</sub>)</th><th>Degree</th><th>Full OMCO</th><th>History fixed</th><th>Load</th></tr></thead><tbody>{{TABLE}}</tbody></table></div>
 <p>Holding the degree fixed, moving one contact from inside to across the groups raises the critical difference within this family. Holding the number of cross-group contacts fixed, adding internal contacts lowers it. Local normalization is shared by the two types of edges.</p>
 </details>
 <details><summary>Assumptions and reproducibility</summary>
@@ -122,32 +122,32 @@ pre{max-width:100%;white-space:pre-wrap;font-size:12px}
 'use strict';
 const designs={{RANGES}};
 const unit=0.08339102379953801;
-function historyRun(q,r,milli,on) {
+function historyRun(nIn,nOut,milli,on) {
   let E=milli/1000/unit, C=360, H=1, best=Infinity, confirmation=null, blockStart=240;
   const phase=[0], step=[0], gain=[0], memory=[1];
   for (let k=1;k<480;k++) {
     const norm=Math.hypot(k,1)*E;
-    const g=norm>0 ? Math.min(1,2.5*Math.sqrt(1.5+2*C)/norm) : 1;
-    const mu=(q+r*H)/(q+r);
-    const a=1.6*r*g*H/(mu+q+r*g*H);
-    C=Math.max(2,.9*C+.025*(1+k*k)*(a*E)**2);
-    E*=(1-a);
-    if (on) H=.95*H+.05*Math.max(.15,g);
+    const G=norm>0 ? Math.min(1,2.5*Math.sqrt(1.5+2*C)/norm) : 1;
+    const mu=(nIn+nOut*H)/(nIn+nOut);
+    const gamma=1.6*nOut*G*H/(mu+nIn+nOut*G*H);
+    C=Math.max(2,.9*C+.025*(1+k*k)*(gamma*E)**2);
+    E*=(1-gamma);
+    if (on) H=.95*H+.05*Math.max(.15,G);
     phase.push(k*E*unit/2);
     step.push(E*unit);
-    gain.push(a);
+    gain.push(gamma);
     memory.push(H);
   }
-  for (let t=240;t<=465;t++) {
+  for (let k0=240;k0<=465;k0++) {
     let peak=0;
-    for (let j=t;j<t+15;j++) peak=Math.max(peak,phase[j]);
-    if (peak<best) {best=peak;blockStart=t;}
-    if (peak<=2*unit && confirmation===null) confirmation=(t+14-240)*30;
+    for (let j=k0;j<k0+15;j++) peak=Math.max(peak,phase[j]);
+    if (peak<best) {best=peak;blockStart=k0;}
+    if (peak<=2*unit && confirmation===null) confirmation=(k0+14-240)*30;
   }
   return {phase,step,gain,memory,best,blockStart,confirmation,met:confirmation!==null};
 }
-function descriptor(q,r,milli,view) {
-  return '#'+[q,r,milli,view].join('-');
+function descriptor(nIn,nOut,milli,view) {
+  return '#'+[nIn,nOut,milli,view].join('-');
 }
 </script>
 <script id="controls">
@@ -174,19 +174,19 @@ function descriptor(q,r,milli,view) {
     design=designs[key]||designs['3-1'];
     milli=Number.isFinite(amount)?Math.max(0,Math.min(24000,Math.round(amount))):6000;
     mode=Object.hasOwn(views,kind)?kind:'phase';
-    graph.value=design.q+'-'+design.r;
+    graph.value=design.n_in+'-'+design.n_out;
     select.value=mode;
     number.value=(milli/1000).toFixed(3);
     slider.value=String(milli);
-    get('link').href=descriptor(design.q,design.r,milli,mode);
+    get('link').href=descriptor(design.n_in,design.n_out,milli,mode);
     get('edgeLow').textContent='Try '+design.on[0];
     get('edgeHigh').textContent='Try '+design.on[1];
     keys.forEach(k=>get('row-'+k).setAttribute('data-selected',k===graph.value?'yes':'no'));
     schedule();
   }
   function paint(){
-    const {q,r}=design;
-    const runs=[historyRun(q,r,milli,true),historyRun(q,r,milli,false)];
+    const {n_in:nIn,n_out:nOut}=design;
+    const runs=[historyRun(nIn,nOut,milli,true),historyRun(nIn,nOut,milli,false)];
     const log=mode==='phase'||mode==='step';
     const floor=1e-4;
     runs.forEach((x,i)=>{
@@ -199,7 +199,7 @@ function descriptor(q,r,milli,view) {
     });
     const message=runs[0].met?'Both settings meet the criterion.':runs[1].met?
       'Only the observer with history fixed at one meets the criterion.':'Both settings miss the criterion.';
-    get('interpret').textContent=message+' Each node has '+q+' contacts within its group and '+r+' across groups.';
+    get('interpret').textContent=message+' Each node has '+nIn+' contacts within its group and '+nOut+' across groups.';
     get('note').textContent=views[mode][1]+' Shading marks the evaluation window.'+
       (log?' Log scale. Values below 0.0001 are shown at the lower edge.':'')+' Coincident curves may overlap.';
     let traces=runs.map((s,i)=>({

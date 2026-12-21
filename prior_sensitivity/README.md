@@ -8,7 +8,7 @@ In the main analysis the observers see the CODE reference clocks without any a p
 
 ## Design
 
-- **Pairing.** Each run reuses the frozen 2026 runner (`src/run_external_2026_study.py`) unchanged: observer dispatch, measurement generation, link transport and metrics. Only the product clock `c_i(k)` is replaced by `c_i(k) − p_i(k)`, in the gauge of the original preparation (subtract the initial value, then the epoch-wise constellation mean). Measurement noise, contact masks, packet delays and fault draws depend only on the seed, date, constellation and repetition index, so every run with a prior is paired with the run without one (variant `raw`).
+- **Pairing.** Each run reuses the frozen 2026 runner (`src/run_external_2026_study.py`) unchanged: observer dispatch, measurement generation, link transport and metrics. Only the raw product clock `b_i^{raw}(k)` is replaced by `b_i^{raw}(k) − p_i(k)`, in the gauge of the original preparation (subtract the initial value, then the epoch-wise constellation mean). Measurement noise, contact masks, packet delays and fault draws depend only on the seed, date, constellation and repetition index, so every run with a prior is paired with the run without one (variant `raw`).
 - **Scope.** Galileo; all 32 dates (twelve 2025 dates of Table S1 and the twenty 2026 dates); the 12:00–16:00 GPS window; three repetitions per date; networks T0, T1/4, T1/1, T2/4 and T2/1; the eleven 2026 methods (`configs/external_2026_freeze.json`).
 - **Prior variants** (`src/broadcast_clock_prior.py`):
 

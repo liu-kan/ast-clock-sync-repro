@@ -6,8 +6,8 @@
 
 Keep the 32 Galileo dates, three repetitions, rules for satellite inclusion, prior, assigned errors, graph, delivery and estimator fixed. Only the offline scoring rule changes. Use the same 240 samples from epochs 240 through 479 inclusive. Time tags are 30 s apart.
 
-- For a hold of *h* samples, compute the maximum of the centred network phase RMSE in each consecutive window of that length. Retain the minimum of those maxima, in ns. A trajectory passes exactly when this number is at most the tolerance. A later violation is possible.
-- Cross *h* = 5, 15, 30 samples with tolerances of 1, 2 and 4 times the fixed reference scale. These are 2.5, 5 and 10 cm of equivalent vacuum light travel. A hold from first to last sample spans 120, 420 or 870 s. The original score uses the middle level in both dimensions. No score uses errors from before epoch 240.
+- For a hold window of *L*<sub>hold</sub> samples, compute the maximum of the centred network phase RMSE in each consecutive window of that length. Retain the minimum of those maxima, in ns. A trajectory passes exactly when this number is at most the tolerance. A later violation is possible.
+- Cross *L*<sub>hold</sub> = 5, 15, 30 samples with tolerances of 1, 2 and 4 times the fixed reference scale. These are 2.5, 5 and 10 cm of equivalent vacuum light travel. A hold from first to last sample spans 120, 420 or 870 s. The original score uses the middle level in both dimensions. No score uses errors from before epoch 240.
 - Recheck every primary decision and each last-100-sample mean against the original result rows. Keep signs, spatial patterns, dates and repetitions separate. Use integer counts within each row. Do not treat repeated runs on one date as independent evidence.
 
 | Inputs and intervention | Groups | Outputs per group |
@@ -36,7 +36,7 @@ To audit the supplied tables without products, external packages or simulator ex
 
 - [errors.csv.xz](errors.csv.xz), a lossless XZ-compressed CSV readable with Python’s standard library, retains the centred network phase RMSE in ns at each epoch from 240 through 479. Join using `date, rep, arm, pattern, A`. The last two fields specify the spatial pattern and signed amplitude for the imposed offsets, and are empty and zero for the remaining groups.
 - [scores.csv](scores.csv) records the last-100-sample mean and minimum peak at each hold length. H1 sets all history multipliers to one while retaining instantaneous robust weights. The `long` groups use only gaps of 3–20 epochs to update the increment.
-- [summary.csv](summary.csv) counts attainments. The field `t2_h15` gives the primary criterion. The integer after `t` multiplies the reference scale and the integer after `h` counts samples. All counts include three repetitions on each of 32 dates.
+- [summary.csv](summary.csv) counts attainments. The field `t2_h15` gives the primary criterion. The integer after `t` multiplies the reference scale and the integer after `h` counts hold samples. All counts include three repetitions on each of 32 dates.
 - [report.json](report.json) compares each individual decision to its parent result. The standard-library audit computes the length of the longest consecutive run below or at the tolerance. It also checks the minimum peaks, mean tail errors and the available subsequent-exceedance flags.
 - The [paired display](../../../docs/hold.html) compares settings on matched rows. Selecting a date restricts the comparisons to one product window. The displayed tolerance range is 0.5 to 20 cm. Counts include observations outside the plotted range.
 

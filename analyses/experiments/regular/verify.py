@@ -15,20 +15,20 @@ HERE=Path(__file__).resolve().parent
 LO=Context(prec=72,rounding=ROUND_FLOOR)
 HI=Context(prec=72,rounding=ROUND_CEILING)
 
-def explicit(q,r,A,history):
+def explicit(n_in,n_out,A,history):
     """Ordinary arithmetic on unscaled (E,C,H). E is in reference units."""
     E=A/float(S0)
     C=360.
     H=1.
     states=[(E,C,H,0.,0.)]
-    for t in range(1,480):
-        mu=(q+r*H)/(q+r)
-        G=min(1.,2.5*math.sqrt((1.5+2*C)/(1+t*t))/max(E,1.e-150))
-        beta=1.6*r*G*H/(mu+q+r*G*H)
-        C=max(2.,.9*C+.025*(1+t*t)*(beta*E)**2)
-        E=E*(1-beta)
+    for k in range(1,480):
+        mu=(n_in+n_out*H)/(n_in+n_out)
+        G=min(1.,2.5*math.sqrt((1.5+2*C)/(1+k*k))/max(E,1.e-150))
+        gamma=1.6*n_out*G*H/(mu+n_in+n_out*G*H)
+        C=max(2.,.9*C+.025*(1+k*k)*(gamma*E)**2)
+        E=E*(1-gamma)
         if history:H=.95*H+.05*max(G,.15)
-        states.append((E,C,H,G,beta))
+        states.append((E,C,H,G,gamma))
     return states
 
 def best_hold(values):
@@ -38,83 +38,83 @@ def best_hold(values):
 def prediction(states):
     return best_hold([t*row[0]/2 for t,row in enumerate(states)])
 
-def bound(q,r,amp_milli,history,lower):
+def bound(n_in,n_out,amp_milli,history,lower):
     """Enclose Z=1/E^2, Y=C Z and H using monotonicity and directed rounding.
 
     lim is the selected rounding direction. inv rounds the opposite way
     for positive denominators. All subtractions have nonnegative results.
     """
-    assert q>=r>=1 and amp_milli>0
+    assert n_in>=n_out>=1 and amp_milli>0
     lim,inv=(LO,HI) if lower else (HI,LO)
     mul,add,div=lim.multiply,lim.add,lim.divide
     x=div(mul(S0,1000),amp_milli)
-    z=mul(x,x)
-    y=mul(360,z)
-    h=D(1)
+    Z=mul(x,x)
+    Y=mul(360,Z)
+    H=D(1)
     trace=[]
-    # beta = 1.6 / (1 + 1/[(q+r)g] + q(q+r+1)/[(q+r) r h g])
-    for t in range(1,480):
-        a=1+t*t
-        p=div(add(mul(D('1.5'),z),mul(2,y)),a)
+    # gamma_k = 1.6 / (1 + 1/[(n_in+n_out)G] + n_in(n_in+n_out+1)/[(n_in+n_out) n_out H G])
+    for k in range(1,480):
+        a=1+k*k
+        p=div(add(mul(D('1.5'),Z),mul(2,Y)),a)
         # Decimal square root is correctly rounded to nearest even.
         s=lim.sqrt(p)
         s=lim.next_minus(s) if lower else lim.next_plus(s)
-        g=min(D(1),mul(D('2.5'),s))
-        v=mul(q+r,g)
-        den=inv.add(1,inv.add(inv.divide(1,v),inv.divide(q*(q+r+1),mul(mul(v,r),h))))
-        beta=div(D('1.6'),den)
-        assert 0<beta<1
-        b=inv.subtract(1,beta)
+        G=min(D(1),mul(D('2.5'),s))
+        v=mul(n_in+n_out,G)
+        den=inv.add(1,inv.add(inv.divide(1,v),inv.divide(n_in*(n_in+n_out+1),mul(mul(v,n_out),H))))
+        gamma=div(D('1.6'),den)
+        assert 0<gamma<1
+        b=inv.subtract(1,gamma)
         factor=inv.multiply(b,b)
-        y=div(max(mul(2,z),add(mul(D('0.9'),y),mul(D('0.025'),mul(a,mul(beta,beta))))),factor)
-        z=div(z,factor)
-        if history:h=add(mul(D('0.95'),h),mul(D('0.05'),max(g,D('0.15'))))
-        if t>=240:trace.append(div(mul(16,z),t*t))
-    # An eligible 15-epoch block passes if the minimum of 16 Z/t^2 is at least one.
-    return max(min(trace[k:k+15]) for k in range(226))
+        Y=div(max(mul(2,Z),add(mul(D('0.9'),Y),mul(D('0.025'),mul(a,mul(gamma,gamma))))),factor)
+        Z=div(Z,factor)
+        if history:H=add(mul(D('0.95'),H),mul(D('0.05'),max(G,D('0.15'))))
+        if k>=240:trace.append(div(mul(16,Z),k*k))
+    # An eligible 15-epoch block passes if the minimum of 16 Z_k/k^2 is at least one.
+    return max(min(trace[j:j+15]) for j in range(226))
 
-def bracket(q,r,history):
+def bracket(n_in,n_out,history):
     """Find adjacent millipoints. Only the outward bounds certify the result."""
     a,b=0,LIMIT+1
     while b-a>1:
         k=(a+b)//2
-        if prediction(explicit(q,r,k/1000.,history))[0]<=2:a=k
+        if prediction(explicit(n_in,n_out,k/1000.,history))[0]<=2:a=k
         else:b=k
     assert a>0
-    band=dict(internal=q,cross=r,history=int(history),last_pass=f'{a/1000:.3f}',
+    band=dict(internal=n_in,cross=n_out,history=int(history),last_pass=f'{a/1000:.3f}',
               first_fail=f'{b/1000:.3f}' if b<=LIMIT else '',pass_score='',fail_score='')
     probes=[]
     for k,name in [(a,'pass'),(b,'fail')]:
         if k>LIMIT:continue
-        lo=bound(q,r,k,history,True)
-        hi=bound(q,r,k,history,False)
-        assert lo<=hi and (lo>1 if name=='pass' else hi<1),(q,r,history,k,lo,hi)
+        lo=bound(n_in,n_out,k,history,True)
+        hi=bound(n_in,n_out,k,history,False)
+        assert lo<=hi and (lo>1 if name=='pass' else hi<1),(n_in,n_out,history,k,lo,hi)
         band[name+'_score']=str(lo if name=='pass' else hi)
         probes.append(k)
     return band,probes
 
-def network(m,q,r):
-    """Two rings with q internal neighbours and r regular cross links per node."""
-    assert m%2==0 and 1<=r<=q<m and q>=2
+def network(m,n_in,n_out):
+    """Two rings with n_in internal neighbours and n_out regular cross links per node."""
+    assert m%2==0 and 1<=n_out<=n_in<m and n_in>=2
     pairs=set()
     def edge(i,j):
         assert i!=j
         pairs.add((min(i,j),max(i,j)))
     for i in range(m):
         for g in [0,m]:
-            for k in range(1,q//2+1):edge(g+i,g+(i+k)%m)
-            if q%2:edge(g+i,g+(i+m//2)%m)
-        for k in range(r):edge(i,m+(i+k)%m)
-    assert len(pairs)==m*(q+r)
+            for k in range(1,n_in//2+1):edge(g+i,g+(i+k)%m)
+            if n_in%2:edge(g+i,g+(i+m//2)%m)
+        for k in range(n_out):edge(i,m+(i+k)%m)
+    assert len(pairs)==m*(n_in+n_out)
     for i in range(2*m):
         near=[j if i==a else a for a,j in pairs if a==i or j==i]
-        assert len(near)==q+r and sum((j<m)==(i<m) for j in near)==q
+        assert len(near)==n_in+n_out and sum((j<m)==(i<m) for j in near)==n_in
     return np.array(sorted(pairs),dtype=int).T
 
-def replay(q,r,m,amp_milli,history,cfg,run):
+def replay(n_in,n_out,m,amp_milli,history,cfg,run):
     A=amp_milli/1000.
-    theory=explicit(q,r,A,history)
-    ij=network(m,q,r)
+    theory=explicit(n_in,n_out,A,history)
+    ij=network(m,n_in,n_out)
     i,j=ij
     T=480
     n=2*m
@@ -135,12 +135,12 @@ def replay(q,r,m,amp_milli,history,cfg,run):
     D_err-=D_err.mean(axis=1,keepdims=True)
     phase_max=float(abs(actual-np.arange(T)[:,None]*error).max()*float(S0))
     inc_max=float(abs(D_err-error).max()*float(S0))
-    assert max(phase_max,inc_max)<1e-7,(q,r,history,A,phase_max,inc_max)
+    assert max(phase_max,inc_max)<1e-7,(n_in,n_out,history,A,phase_max,inc_max)
     rmse=np.sqrt(np.mean(actual*actual,axis=1))
     test,t=best_hold(rmse)
     pred,_=prediction(theory)
     assert (test<=2)==(pred<=2) and abs(test-pred)*float(S0)<1e-7
-    return dict(internal=q,cross=r,nodes=n,history=int(history),offset_ns=f'{A:.3f}',
+    return dict(internal=n_in,cross=n_out,nodes=n,history=int(history),offset_ns=f'{A:.3f}',
         success=int(test<=2),best_peak_ns=f'{float(test)*float(S0):.17g}',phase_error_ns=f'{phase_max:.6g}',
         increment_error_ns=f'{inc_max:.6g}',events=int(np.count_nonzero(res['events'])))
 
@@ -166,13 +166,13 @@ def main():
     if any(out.iterdir()):raise ValueError(f'Expected an empty directory, got {out}')
     tests=[]
     bands=[]
-    for q,r in CASES:
+    for n_in,n_out in CASES:
         for on in [True,False]:
-            item,points=bracket(q,r,on)
-            print(q,r,'on' if on else 'off',item['last_pass'],item['first_fail'],flush=True)
+            item,points=bracket(n_in,n_out,on)
+            print(n_in,n_out,'on' if on else 'off',item['last_pass'],item['first_fail'],flush=True)
             bands.append(item)
             for a in sorted(set(points+[6000])):
-                tests.append((q,r,12,a,on))
+                tests.append((n_in,n_out,12,a,on))
     emit(out/'critical.csv',bands)
     if arg.scalar_only:return
     if not arg.public:ap.error('Set AST_PUBLIC or use --public')
@@ -189,8 +189,8 @@ def main():
         assert cfg['algorithm'][key]==val
     sys.path.insert(0,str(base))
     from src.error_aware_observer import run
-    rows=[replay(*q,cfg,run) for q in tests]
-    rows2=[replay(q,r,14,6000,on,cfg,run) for q,r in CASES for on in [True,False]]
+    rows=[replay(*case,cfg,run) for case in tests]
+    rows2=[replay(n_in,n_out,14,6000,on,cfg,run) for n_in,n_out in CASES for on in [True,False]]
     for row in rows2:
         other,=[z for z in rows if all(row[k]==z[k] for k in ('internal','cross','history','offset_ns'))]
         assert row['success']==other['success'] and abs(float(row['best_peak_ns'])-float(other['best_peak_ns']))<1.e-7

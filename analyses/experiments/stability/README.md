@@ -6,7 +6,7 @@ This check uses the nominal T0 cases from the 24-hour study. They cover six date
 
 At each sample take the estimated phase minus the reference and remove its mean across satellites. Use the last 1,440 samples at 30 s intervals. This is a relative synchronization residual. It excludes common clock motion by construction.
 
-Let *m* be the averaging time in 30 s steps. At each starting sample, form the means of three consecutive, adjacent, length-*m* intervals. Take the first mean minus twice the second plus the third. The RMS over starting samples and satellites, divided by √6, is the time deviation (TDEV) in ns. This implementation uses a cumulative sum of phase. The original helper instead sums the second differences. The overlapping Allan deviation (OADEV) uses the second differences of phase at separation *m*, with the appropriate time and unit conversion.
+Let *m*<sub>τ</sub> be the averaging time in 30 s steps (τ = 30*m*<sub>τ</sub> s). At each starting sample, form the means of three consecutive, adjacent, length-*m*<sub>τ</sub> intervals. Take the first mean minus twice the second plus the third. The RMS over starting samples and satellites, divided by √6, is the time deviation (TDEV) in ns. This implementation uses a cumulative sum of phase. The original helper instead sums the second differences. The overlapping Allan deviation (OADEV) uses the second differences of phase at separation *m*<sub>τ</sub>, with the appropriate time and unit conversion.
 
 The process repeats after adding a common phase of 50 sin(0.004 *k*) + 0.05 *k* ns to every node error, with *k* counting from zero in the last 12 hours. The change is introduced after estimation. This checks the metric only. It does not simulate a physical clock disturbance.
 

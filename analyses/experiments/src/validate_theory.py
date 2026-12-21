@@ -9,17 +9,16 @@ def test_lemma():
     count=0; err=0.
     for n in (3,4,6,10,25,36):
         ij=np.array(np.triu_indices(n,1));i,j=ij
-        m=n-1
-        for h in (.05,.15,.5,.96,1.):
-            mu=(m-1+h)/m; X=2*h/(h+mu);Y=1/mu
-            raw=np.where(i==0,h,1.)
+        for H in (.05,.15,.5,.96,1.):
+            mu=(n-2+H)/(n-1); phi_f=2*H/(H+mu); phi_b=1/mu
+            raw=np.where(i==0,H,1.)
             total=np.bincount(i,raw,minlength=n)+np.bincount(j,raw,minlength=n)
-            base=2*raw*m/(total[i]+total[j])
-            for g in (.02,.3,.8,1.):
-                w=weights(base*np.where(i==0,g,1.),ij,n)
-                pred=g*X/(1+g*X+(m-1)*Y)
-                v=np.r_[m,-np.ones(m)]
-                assert np.allclose(w[i==0],pred) and (h==1 or pred<g/(m+g))
+            base=2*raw*(n-1)/(total[i]+total[j])
+            for G in (.02,.3,.8,1.):
+                w=weights(base*np.where(i==0,G,1.),ij,n)
+                pred=G*phi_f/(1+G*phi_f+(n-2)*phi_b)
+                v=np.r_[n-1,-np.ones(n-1)]
+                assert np.allclose(w[i==0],pred) and (H==1 or pred<G/(n-1+G))
                 L=laplacian(w,ij,n)
                 err=max(err,np.max(abs(L@v-n*pred*v)))
                 count+=1
@@ -31,21 +30,21 @@ def test_window():
     low=0.; excess=-1.
     for n in (3,4,6,12):
         for T in (1,2,3,8,16):
-            I=np.eye(n); P=I-1./n
+            I=np.eye(n); Pi=I-1./n
             ij=np.array(np.triu_indices(n,1));i,j=ij
-            for q in range(40):
-                cs=rng.uniform(0.,1.,(T,len(i)))*(rng.random((T,len(i)))<.25)
-                for u in range(n-1):cs[u%T,np.where((i==u)&(j==u+1))[0]]=rng.uniform(.01,1.)
-                prod=P.copy();A=np.zeros((n,n))
-                for c in cs:
-                    L=laplacian(weights(c,ij,n),ij,n)
-                    A+=L;prod=(I-.8*L)@prod
+            for trial in range(40):
+                phis=rng.uniform(0.,1.,(T,len(i)))*(rng.random((T,len(i)))<.25)
+                for u in range(n-1):phis[u%T,np.where((i==u)&(j==u+1))[0]]=rng.uniform(.01,1.)
+                prod=Pi.copy();L_sum=np.zeros((n,n))
+                for phi in phis:
+                    L=laplacian(weights(phi,ij,n),ij,n)
+                    L_sum+=L;prod=(I-.8*L)@prod
                     low=min(low,np.linalg.eigvalsh(I-.8*L)[0])
-                lam=np.linalg.eigvalsh(A)[1]
-                J=(1+1.6*np.sqrt(T*(T-1)/2))**2
-                theta=np.sqrt(1.-min(.5,.8*(2-1.6)*lam/J))
-                excess=max(excess,np.linalg.norm(prod,2)-theta)
-                assert lam>0 and np.linalg.norm(prod,2)<=theta+1e-12
+                lam=np.linalg.eigvalsh(L_sum)[1]
+                Lambda_T=(1+1.6*np.sqrt(T*(T-1)/2))**2
+                omega_T=np.sqrt(1.-min(.5,.8*(2-1.6)*lam/Lambda_T))
+                excess=max(excess,np.linalg.norm(prod,2)-omega_T)
+                assert lam>0 and np.linalg.norm(prod,2)<=omega_T+1e-12
                 checked+=1
     return checked,float(low),float(excess)
 

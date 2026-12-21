@@ -4,9 +4,9 @@ This is the deterministic example in Theorem 1 and Table S10a. Open the [interac
 
 ## Question and scope
 
-Can two observers with the same initial state and the same exact inputs disagree about a 15-sample hold because only one uses link history? There are two equal groups. One gains and the other loses A/2 ns of phase per 30 s epoch. Each node has q neighbours inside its own group and r across groups. The graph is fixed, q ≥ r ≥ 1, all observations arrive on time and all declared uncertainties equal the reference unit. No noise is added. Only cross-group edges can vote, below the required 60% fraction. No reset is artificially disabled.
+Can two observers with the same initial state and the same exact inputs disagree about a 15-sample hold because only one uses link history? There are two equal groups. One gains and the other loses A/2 ns of phase per 30 s epoch. Each node has *n*<sub>in</sub> neighbours inside its own group and *n*<sub>out</sub> across groups. The graph is fixed, *n*<sub>in</sub> ≥ *n*<sub>out</sub> ≥ 1, all observations arrive on time and all declared uncertainties equal the reference unit. No noise is added. Only cross-group edges can vote, below the required 60% fraction. No reset is artificially disabled.
 
-With q = 3 and r = 1, the critical A lies between 5.409 and 5.410 ns per epoch with history and between 7.207 and 7.208 without it. At A = 6 only the latter meets the hold. Moving a single contact across the groups at every node, keeping the degree at four, raises the first boundary to between 23.908 and 23.909 ns per epoch. In this symmetric example all within-group residuals are zero, yet the internal contacts affect normalization.
+With *n*<sub>in</sub> = 3 and *n*<sub>out</sub> = 1, the critical A lies between 5.409 and 5.410 ns per epoch with history and between 7.207 and 7.208 without it. At A = 6 only the latter meets the hold. Moving a single contact across the groups at every node, keeping the degree at four, raises the first boundary to between 23.908 and 23.909 ns per epoch. In this symmetric example all within-group residuals are zero, yet the internal contacts affect normalization.
 
 ## Run without clock or orbit products
 
@@ -24,7 +24,7 @@ python -B experiments/regular/verify.py --scalar-only --out "$WORK/regular_scala
 python -B experiments/regular/check.py
 ~~~
 
-* [critical.csv](critical.csv) gives the greatest passing and first failing points on a grid with spacing 0.001 ns. A missing upper endpoint means that 24 passes. This is a search limit. At each passing endpoint, `pass_score` bounds the maximum block minimum of 16 Z(t) / t² from below. At each failing endpoint, `fail_score` bounds it from above. Both are strictly separated from one. These scores are dimensionless.
+* [critical.csv](critical.csv) gives the greatest passing and first failing points on a grid with spacing 0.001 ns. A missing upper endpoint means that 24 passes. This is a search limit. At each passing endpoint, `pass_score` bounds the maximum block minimum of 16 *Z*<sub>*k*</sub> / *k*² from below. At each failing endpoint, `fail_score` bounds it from above. Both are strictly separated from one. These scores are dimensionless.
 * [observer.csv](observer.csv) has 35 direct network trajectories at 24 nodes and 12 additional controls at 28 nodes. The contact counts and group contrast are held fixed when the group size changes. `history = 1` means the ordinary history rule is on. `history = 0` fixes the multiplier at one. `best_peak_ns` is the minimum of the 226 block maxima. Phase and increment errors in the last columns measure the discrepancy between the network and the scalar solution.
 * [report.json](report.json) gives the configuration hashes and comparison errors. [rational.json](rational.json) records the second check. The scripts are [verify.py](verify.py) and [check.py](check.py).
 

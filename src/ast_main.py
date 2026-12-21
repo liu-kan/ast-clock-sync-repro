@@ -129,7 +129,7 @@ def fig3(p, d):
     ax = p.graph((45, 144, 296, 53), (-.36, 7.36), (6, 61), ylog=True, yt=[8, 12, 20, 35, 55],
                  xt=range(8), grid="y", xpad=8)
     p.rect(352, 144, 107, 77, p.c.faint)
-    p.text(360, 155, "Age 8  ·  n = 1", 8.3, color=c.red, bold=True)
+    p.text(360, 155, "Age 8  ·  1 case", 8.3, color=c.red, bold=True)
     p.text(360, 170, "Mean = 95th pct.", 7.6, color=c.mid)
     keys = [(c.blue, "o", "Mean error", "solid"), (c.orange, "s", "Mean bound", "dash"),
             (c.green, "^", "95th pct. error", "solid"), (c.red, "D", "95th pct. bound", "dot")]
@@ -143,7 +143,7 @@ def fig3(p, d):
         p.text(360, 187+j*16, ("Error", "Bound")[j], 7.8)
         p.text(452, 187+j*16, f"{lines[j][-1]:.3f} ns", 7.8, align="right", bold=True)
     p.text(39, 205, "Age τ", 7.6, align="right", bold=True)
-    p.text(39, 216, "n", 7.6, align="right", bold=True)
+    p.text(39, 216, "Count", 7.6, align="right", bold=True)
     for i, count in enumerate(n[:-1]):
         p.text(ax.x(i), 216, f"{int(count):,}", 7.6, align="center")
     p.text(45, 229, "Age is measured in 30 s epochs. The vertical dotted lines in (a) and (b) mark the jump at 2 h.",

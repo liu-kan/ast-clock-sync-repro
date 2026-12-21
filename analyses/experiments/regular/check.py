@@ -10,30 +10,30 @@ from fractions import Fraction as Fr
 HERE=Path(__file__).resolve().parent
 UNIT=10**44
 S=Fr(8339102379953801,10**17)
-def certify(q,r,on,A,upper):
+def certify(n_in,n_out,on,A,upper):
     def cut(x):
-        u,v=x.as_integer_ratio()
-        return Fr((UNIT*u+(v-1 if upper else 0))//v,UNIT)
+        num,den=x.as_integer_ratio()
+        return Fr((UNIT*num+(den-1 if upper else 0))//den,UNIT)
     def root(x):
         a=x.numerator*UNIT**2
         b=x.denominator
         j=math.isqrt(a//b)
         if upper and j*j*b<a:j+=1
         return Fr(j,UNIT)
-    z=cut((S/A)**2)
-    y=360*z
-    h=Fr(1)
+    Z=cut((S/A)**2)
+    Y=360*Z
+    H=Fr(1)
     ok=[]
-    for t in range(1,480):
-        g=min(Fr(1),Fr(5,2)*root((2*y+Fr(3,2)*z)/(t*t+1)))
-        mu=(q+r*h)/(q+r)
-        w=h*g/(mu+q+r*h*g)
-        b=Fr(8,5)*r*w
-        assert 0<b<1
-        y=cut(max(2*z,9*y/10+(1+t*t)*b*b/40)/(1-b)**2)
-        z=cut(z/(1-b)**2)
-        if on:h=cut((19*h+max(Fr(3,20),g))/20)
-        if t>=240:ok.append(16*z-t*t)
+    for k in range(1,480):
+        G=min(Fr(1),Fr(5,2)*root((2*Y+Fr(3,2)*Z)/(k*k+1)))
+        mu=(n_in+n_out*H)/(n_in+n_out)
+        w=H*G/(mu+n_in+n_out*H*G)
+        gamma=Fr(8,5)*n_out*w
+        assert 0<gamma<1
+        Y=cut(max(2*Z,9*Y/10+(1+k*k)*gamma*gamma/40)/(1-gamma)**2)
+        Z=cut(Z/(1-gamma)**2)
+        if on:H=cut((19*H+max(Fr(3,20),G))/20)
+        if k>=240:ok.append(16*Z-k*k)
     # Either a block is strictly inside the tolerance even at lower Z,
     # or every block has a violation even at upper Z.
     value=max(min(ok[j:j+15]) for j in range(226))
@@ -54,27 +54,27 @@ def main():
     n=0
     high={}
     for row in a:
-        q,r,h=[int(row[k]) for k in ('internal','cross','history')]
-        assert q>=r>=1 and (q,r,h) not in found
-        found.add((q,r,h))
+        n_in,n_out,hist=[int(row[k]) for k in ('internal','cross','history')]
+        assert n_in>=n_out>=1 and (n_in,n_out,hist) not in found
+        found.add((n_in,n_out,hist))
         low=Fr(row['last_pass'])
         upper=Fr(row['first_fail']) if row['first_fail'] else None
         assert upper==low+Fr(1,1000) if upper else low==24
-        high[(q,r,h)]=low
+        high[(n_in,n_out,hist)]=low
         for point in [low,upper]:
             if point is None:continue
             predicted=int(point==low)
-            assert certify(q,r,h,point,not predicted),(q,r,h,point)
+            assert certify(n_in,n_out,hist,point,not predicted),(n_in,n_out,hist,point)
             n+=1
-            k,=[s for s in v if (int(s['internal']),int(s['cross']),int(s['history']))==(q,r,h) and Fr(s['offset_ns'])==point]
-            assert int(k['success'])==predicted and int(k['nodes'])==24
-        control=[s for s in v if (int(s['internal']),int(s['cross']),int(s['history']))==(q,r,h) and Fr(s['offset_ns'])==6]
+            rec,=[s for s in v if (int(s['internal']),int(s['cross']),int(s['history']))==(n_in,n_out,hist) and Fr(s['offset_ns'])==point]
+            assert int(rec['success'])==predicted and int(rec['nodes'])==24
+        control=[s for s in v if (int(s['internal']),int(s['cross']),int(s['history']))==(n_in,n_out,hist) and Fr(s['offset_ns'])==6]
         assert {int(s['nodes']) for s in control}=={24,28} and len(control)==2
         assert {int(s['success']) for s in control}=={int(low>=6)}
     assert all(Fr(s['phase_error_ns'])<Fr(2,10**11) and Fr(s['increment_error_ns'])<Fr(1,10**12)
                and int(s['events'])==0 for s in v)
-    for q,r,h in found:
-        if h:assert high[q,r,1]<high[q,r,0]
+    for n_in,n_out,hist in found:
+        if hist:assert high[n_in,n_out,1]<high[n_in,n_out,0]
     for h in [0,1]:
         assert high[2,1,h]>high[3,1,h]>high[4,1,h]>high[7,1,h]
         assert high[3,1,h]<high[2,2,h] and high[7,1,h]<high[6,2,h]

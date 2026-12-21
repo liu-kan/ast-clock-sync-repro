@@ -1,20 +1,20 @@
 Cut identity, window bound (120, 4.263256414560601e-14) (800, -0.029701913956294453, -0.005147300624908202)
-[Real 20250710 galileo normal     T0_geometry] Prop1=(9.82e-12,1.81e-14) | Prop2=0/478 | Prop3=0/0 | Thm2(actual_algo)=0/0 (ratio=0.0000)
-[Real 20250710 galileo clock_jump T0_geometry] Prop1=(8.03e-12,1.81e-14) | Prop2=0/477 | Prop3=0/3 | Thm2(actual_algo)=0/0 (ratio=0.0000)
-[Real 20250710 galileo storm_100  T0_geometry] Prop1=(1.13e-11,1.80e-14) | Prop2=0/470 | Prop3=0/10 | Thm2(actual_algo)=0/0 (ratio=0.0000)
-[Real 20250724 gps     storm_100  T1_cap4    ] Prop1=(7.17e-13,1.15e-14) | Prop2=0/475 | Prop3=0/1 | Thm2(actual_algo)=0/0 (ratio=0.0000)
-[Real 20250910 galileo normal     T0_geometry] Prop1=(8.61e-12,2.84e-14) | Prop2=0/478 | Prop3=0/0 | Thm2(actual_algo)=0/0 (ratio=0.0000)
-[Real 20250924 bds3    clock_jump T1_cap4    ] Prop1=(4.40e-13,1.42e-14) | Prop2=0/477 | Prop3=0/3 | Thm2(actual_algo)=0/0 (ratio=0.0000)
-[Real 20250710 galileo clock_jump T1_cap1    ] Prop1=(1.16e-11,2.84e-14) | Prop2=0/476 | Prop3=0/0 | Thm2(actual_algo)=0/21 (ratio=1.0000)
-[Real 20250724 galileo clock_jump T1_cap1    ] Prop1=(1.42e-11,2.84e-14) | Prop2=0/476 | Prop3=0/0 | Thm2(actual_algo)=0/22 (ratio=1.0000)
-[Real 20250910 gps     clock_jump T1_cap1    ] Prop1=(5.20e-13,2.33e-15) | Prop2=0/476 | Prop3=0/0 | Thm2(actual_algo)=0/21 (ratio=1.0000)
-[Real 20250710 gps     storm_100  T2_cap4    ] Prop1=(6.54e-13,1.42e-14) | Prop2=0/478 | Prop3=0/0 | Thm2(actual_algo)=0/435 (ratio=1.0000)
-[Real 20250924 bds3    clock_jump T2_cap4    ] Prop1=(5.56e-13,2.84e-14) | Prop2=0/478 | Prop3=0/0 | Thm2(actual_algo)=0/0 (ratio=0.0000)
-[Thm 1] Finite-reset + nonzero curvature M_c=0.005: q_p=0.8971, C_p=1.1147, q_d=0.9160, C_d=1.0917
+[Real 20250710 galileo normal     T0_geometry] Prop1=(9.82e-12,1.81e-14) | Prop2=0/478 | Prop3=0/0 | Thm3(actual_algo)=0/0 (ratio=0.0000)
+[Real 20250710 galileo clock_jump T0_geometry] Prop1=(8.03e-12,1.81e-14) | Prop2=0/477 | Prop3=0/3 | Thm3(actual_algo)=0/0 (ratio=0.0000)
+[Real 20250710 galileo storm_100  T0_geometry] Prop1=(1.13e-11,1.80e-14) | Prop2=0/470 | Prop3=0/10 | Thm3(actual_algo)=0/0 (ratio=0.0000)
+[Real 20250724 gps     storm_100  T1_cap4    ] Prop1=(7.17e-13,1.15e-14) | Prop2=0/475 | Prop3=0/1 | Thm3(actual_algo)=0/0 (ratio=0.0000)
+[Real 20250910 galileo normal     T0_geometry] Prop1=(8.61e-12,2.84e-14) | Prop2=0/478 | Prop3=0/0 | Thm3(actual_algo)=0/0 (ratio=0.0000)
+[Real 20250924 bds3    clock_jump T1_cap4    ] Prop1=(4.40e-13,1.42e-14) | Prop2=0/477 | Prop3=0/3 | Thm3(actual_algo)=0/0 (ratio=0.0000)
+[Real 20250710 galileo clock_jump T1_cap1    ] Prop1=(1.16e-11,2.84e-14) | Prop2=0/476 | Prop3=0/0 | Thm3(actual_algo)=0/21 (ratio=1.0000)
+[Real 20250724 galileo clock_jump T1_cap1    ] Prop1=(1.42e-11,2.84e-14) | Prop2=0/476 | Prop3=0/0 | Thm3(actual_algo)=0/22 (ratio=1.0000)
+[Real 20250910 gps     clock_jump T1_cap1    ] Prop1=(5.20e-13,2.33e-15) | Prop2=0/476 | Prop3=0/0 | Thm3(actual_algo)=0/21 (ratio=1.0000)
+[Real 20250710 gps     storm_100  T2_cap4    ] Prop1=(6.54e-13,1.42e-14) | Prop2=0/478 | Prop3=0/0 | Thm3(actual_algo)=0/435 (ratio=1.0000)
+[Real 20250924 bds3    clock_jump T2_cap4    ] Prop1=(5.56e-13,2.84e-14) | Prop2=0/478 | Prop3=0/0 | Thm3(actual_algo)=0/0 (ratio=0.0000)
+[Thm 2] Finite-reset + nonzero curvature M_c=0.005: omega_p=0.8971, Gamma_p=1.1147, omega_d=0.9160, Gamma_d=1.0917
         Tail norm delta=2.5788e-02 <= bound=1.9499e-01
         Tail norm e    =1.2123e-01 <= bound=2.7088e+00
 [Prop 3 Empirical MC] Unbiased mean=0.0195, 3/5 equal-weight correlated-drift MC mean=0.2579
-ARCHIVED_CASES_REPLAYED (actual_algo_thm2=0/499)
+ARCHIVED_CASES_REPLAYED (actual_algo_thm3=0/499)
        q  gain  ...  rmse_ns_epoch_50  last_rmse_ns
 0  0.050   0.5  ...        232.374912  4.658878e+23
 1  0.050   0.2  ...          0.094633  3.616257e-02
