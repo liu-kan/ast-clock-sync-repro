@@ -58,9 +58,6 @@ results/validation_selection/metrics.csv -text !eol whitespace=cr-at-eol
 results/validation_selection/records.csv -text !eol whitespace=cr-at-eol
 results/validation_selection/selection.json -text !eol whitespace=cr-at-eol
 results/validation_selection/verification.json -text !eol whitespace=cr-at-eol
-results_summary/computational_cost_summary.csv -text !eol whitespace=cr-at-eol
-results_summary/extension_paired_intervals.csv -text !eol whitespace=cr-at-eol
-results_summary/extension_summary.csv -text !eol whitespace=cr-at-eol
 
 reports/Data_Manifest.csv text eol=lf
 

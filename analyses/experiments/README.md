@@ -37,7 +37,7 @@ python -B audit/validate_contrasts.py
 
 ## Prepare input products
 
-Obtain official GNSS products under each provider's terms of use using either provider download scripts (**A**) or pre-downloaded local directories (**B**). The 2025 and 2026 campaigns require versioned IGS metadata releases `2441` and `2446`, respectively.
+Obtain official GNSS products under each provider's terms of use using either provider download scripts (**A**) or pre-downloaded local directories (**B**), or use the Zenodo input data record (**C**), which already contains the prepared arrays. The 2025 and 2026 campaigns require versioned IGS metadata releases `2441` and `2446`, respectively.
 
 **A. Fetch via official download utilities** (requires network access; add `--resume` after an interruption):
 
@@ -62,6 +62,20 @@ python -B experiments/src/verify_inputs.py --public "$AST_PUBLIC" \
 python -B experiments/src/product_headers.py --public "$AST_PUBLIC" \
   --study "$WORK/inputs/study" --csv "$WORK/product_headers.csv"
 ~~~
+
+**C. Use the Zenodo input data record** (https://doi.org/{{ZENODO_DATA_DOI}}; no network access). The record holds the raw files and the 134 prepared `.npz` containers in the layout above, so `prepare_inputs.py` is not needed. Set the variables to the extracted record instead of `$WORK/inputs` and run the same checks:
+
+~~~sh
+DATA=/path/to/record/01_Redistributable_Open_Inputs
+export AST_DATA="$DATA/study_data/data"
+export AST_NAV="$AST_DATA/raw/broadcast_navigation"
+python -B experiments/src/verify_inputs.py --public "$AST_PUBLIC" \
+  --root25 "$DATA/study_data" --data "$AST_DATA" --nav "$AST_NAV"
+python -B experiments/src/product_headers.py --public "$AST_PUBLIC" \
+  --study "$DATA/study_data" --csv "$WORK/product_headers.csv"
+~~~
+
+To rebuild the prepared arrays from the raw files of the record, use **B** with `--from25 "$DATA/study_data" --from26 "$AST_DATA/raw/external_2026" --nav "$AST_NAV"`.
 
 `prepare_inputs.py` uses separate working copies for the development/validation and reserved 2025 roles so frozen manifests in `$AST_PUBLIC/configs/` remain untouched. `verify_inputs.py` authenticates all 49 raw 2025 files, 53 raw 2026 files, and 64 broadcast navigation files, and compares every uncompressed `.npy` data array inside the 134 rebuilt `.npz` containers against [`sources/member_sha256.json`](sources/member_sha256.json) and [`sources/metadata_sha256.json`](sources/metadata_sha256.json) (see [`../checks/input_sources.json`](../checks/input_sources.json)). [`../checks/product_headers.csv`](../checks/product_headers.csv) records the 2024 vs 2026 CODE MGEX series citations and verifies 300 s SP3 orbit spacing and 30 s CLK sampling.
 
@@ -114,7 +128,7 @@ python -B experiments/src/verify_campaign.py --public "$AST_PUBLIC" \
 | §5.6, S22 and Figure 10 | `ramp.csv.gz`, `ramp_summary.csv`, `ramp_signed.csv`, `ramp_pooled.csv`, `ramp_days.csv`, `ramp_H1_minus_full.csv`, `ramp_graph.csv`, `observed_graph.csv`, `slot.csv.gz`, `slot_summary.csv`, `increments.csv.gz`, `increment_summary.csv`, `spacing_prior.csv.gz`, `spacing_prior_summary.csv`, `transport.csv.gz`, `transport_summary.csv` |
 | S23 | `link.csv.gz`, `planning.csv.gz`, `link_summary.csv`, `quality_probe.csv`, `cached_releases.csv.gz`, `release_paths.csv.gz` |
 
-For the 10 February 2026 four-centre product comparison ([`../event_day/README.md`](../event_day/README.md)):
+The 10 February 2026 four-centre product comparison is described in [`../event_day/README.md`](../event_day/README.md). With the input data record, first collect its six event-day products in `$WORK/products` as in [step 2 of the main README](../../README.md#option-a-zenodo-input-data-record-and-the-esa-clock); `--fetch` then downloads only the ESA clock:
 
 ~~~sh
 python -B event_day/verify.py

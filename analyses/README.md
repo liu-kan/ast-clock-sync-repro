@@ -37,7 +37,7 @@ python src/reproduce_2026_statistics.py --compare-frozen
 | Figure data sources | [Renderer inputs](checks/figure_sources.json), [compound-repair overlay](experiments/results/overlay/) and [Figure 10 tables](experiments/results/) |
 | Galileo Open Service screening sources | [2025 status notes](experiments/sources/status25.md), [2026 status notes](experiments/sources/status26.md) and [`NOTICES.md`](NOTICES.md) |
 
-For full numerical replay from downloaded GNSS products, change to `analyses/` and follow [`experiments/README.md`](experiments/README.md).
+For full numerical replay from the GNSS products (Zenodo input data record or provider downloads; see [Input data](../README.md#input-data)), change to `analyses/` and follow [`experiments/README.md`](experiments/README.md).
 
 ## Print, interactive, and diagnostic figures
 

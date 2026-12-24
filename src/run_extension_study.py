@@ -36,7 +36,7 @@ from constructive_observers import run as extension_run
 
 DEFAULT_REPRO_DIR = ROOT / 'results/extension_repro'
 EXT_DIR = DEFAULT_REPRO_DIR
-SUMMARY_DIR = ROOT / 'results_summary'
+SUMMARY_DIR = ROOT / 'results' / 'extension_study'  # shipped frozen extension summaries
 FREEZE_FILE = ROOT / 'configs/extension_freeze.json'
 EXT_FREEZE = json.loads(FREEZE_FILE.read_text(encoding='utf-8'))
 EXT_METHODS = tuple(EXT_FREEZE['methods'])
@@ -268,13 +268,10 @@ def _merge_and_summarize(design, out_dir: Path, overwrite_summaries: bool = Fals
     verif_json = json.dumps(verif, indent=2)
     (out_dir / 'verification.json').write_text(verif_json, encoding='utf-8')
 
-    if overwrite_summaries:
+    if overwrite_summaries and out_dir.resolve() != SUMMARY_DIR.resolve():
         SUMMARY_DIR.mkdir(parents=True, exist_ok=True)
-        summary.to_csv(SUMMARY_DIR / 'extension_summary.csv', index=False, encoding='utf-8-sig')
-        by_sys.to_csv(SUMMARY_DIR / 'extension_by_system.csv', index=False, encoding='utf-8-sig')
-        by_day_sys.to_csv(SUMMARY_DIR / 'extension_by_date_system.csv', index=False, encoding='utf-8-sig')
-        ci_df.to_csv(SUMMARY_DIR / 'extension_paired_intervals.csv', index=False, encoding='utf-8-sig')
-        (SUMMARY_DIR / 'extension_verification.json').write_text(verif_json, encoding='utf-8')
+        for name in ('summary.csv', 'by_system.csv', 'by_date_system.csv', 'paired_intervals.csv', 'verification.json'):
+            (SUMMARY_DIR / name).write_bytes((out_dir / name).read_bytes())
     print(
         f'EXTENSION_MERGE_COMPLETE: {len(frame)} reserved outputs saved in {out_dir} '
         f'(overwrite_summaries={overwrite_summaries}).',
@@ -296,7 +293,7 @@ def check_contract():
     for rel, exp in EXT_FREEZE['extension_source_sha256'].items():
         hp = hist_map[rel]
         assert hp.exists() and sha(hp) == exp, f'Historical frozen artifact mismatch: {hp}'
-    ext_sum = pd.read_csv(SUMMARY_DIR / 'extension_summary.csv')
+    ext_sum = pd.read_csv(SUMMARY_DIR / 'summary.csv')
     assert tuple(sorted(ext_sum['method'].unique())) == ('bdsr', 'bdsr_async')
     assert int(ext_sum['records'].sum()) == 12000 and np.isfinite(ext_sum['tail_mean_ns']).all()
     print(
@@ -311,7 +308,7 @@ def main():
     ap.add_argument('--check-contract', action='store_true', help='Verify frozen 2-method contract & historical hashes without running.')
     ap.add_argument('--run-full', action='store_true', help='Replay the locked 2-method extension (filtered by --day/--sys if supplied).')
     ap.add_argument('--out-dir', type=str, default=None, help='Output directory for replay shards/summaries (default: results/extension_repro).')
-    ap.add_argument('--overwrite-summaries', action='store_true', help='Explicitly allow --merge/--run-full to overwrite results_summary/.')
+    ap.add_argument('--overwrite-summaries', action='store_true', help='Explicitly allow --merge/--run-full to overwrite the shipped summaries in results/extension_study/.')
     ap.add_argument('--archive-dir', type=str, default=None,
                     help='Optional directory containing SHA-256-verified reserved final_study *.npz inputs.')
     ap.add_argument('--day', type=str, nargs='*', default=None, help='Optional YYYYMMDD filter.')

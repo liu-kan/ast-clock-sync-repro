@@ -52,7 +52,7 @@ The peer-cache detector of BDSR-Async and BDSR-Async+ sorts cached edges by time
 
 ## Inputs
 
-Third-party inputs are not redistributed (see the main README). From the package root:
+Third-party inputs are not part of this repository. All of them, including the prepared products, are in the Zenodo input data record (https://doi.org/{{ZENODO_DATA_DOI}}; see [Input data](../README.md#input-data)). With the record, skip the commands below and pass `--proc-dir "$AST_DATA/processed" --raw-dir "$AST_DATA/raw" --nav-dir "$AST_DATA/raw/broadcast_navigation"`. To download them from the providers instead, run from the package root:
 
 ```sh
 # 2025 and 2026 prepared products (main README) and the CODE final clock files they come from
@@ -111,4 +111,4 @@ The shipped per-run outputs were produced with these scripts on Linux (Intel CPU
 
 ## License
 
-Code under `src/`: MIT (root `LICENSE`). Result tables under `results/`: CC BY 4.0, like the other original summary tables of this package. Broadcast navigation files: IGS products, not redistributed.
+Code under `src/`: MIT (root `LICENSE`). Result tables under `results/`: CC BY 4.0, like the other original summary tables of this package. Broadcast navigation files: IGS products, not part of this repository (included unmodified in the input data record).

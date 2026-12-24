@@ -75,7 +75,7 @@ if __name__=='__main__':
             if i%20==0:print(i,len(tasks),flush=True)
     df=pd.DataFrame(results)
     df.to_csv(out/'quality_probe.csv',index=False)
-    src=pd.read_csv(PKG/'results_summary/extension_summary.csv')
+    src=pd.read_csv(PKG/'results/extension_study/summary.csv')
     for sc,a in df[df.arm=='base'].groupby('scenario'):
         v=src[(src.scenario==sc)&(src.method=='bdsr_async')&(src.network=='T0_geometry')].iloc[0]
         assert abs(a.tail_ns.mean()-v.tail_mean_ns)<1e-10 and (1-a.attained).sum()==v.not_attained

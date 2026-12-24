@@ -24,7 +24,7 @@ def prepare(public,data,out):
         if (public/k).is_dir():
             shutil.copytree(public/k,copy/k,dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','*.npz','*.pyc'))
     for k in ('data/raw/code_matched_prior_provenance.json','results/final_study/records.csv',
-              'results/final_study/metrics.csv','results_summary/extension_summary.csv',
+              'results/final_study/metrics.csv','results/extension_study/summary.csv',
               'results/validation_selection/selection.json','results/validation_selection/verification.json'):
         dst=copy/k
         dst.parent.mkdir(parents=True,exist_ok=True)

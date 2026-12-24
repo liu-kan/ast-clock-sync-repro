@@ -18,14 +18,14 @@ CC BY 4.0 licenses above.
 | Original manuscript figures | CC BY 4.0 | `figures/Fig1.pdf`–`Fig10.pdf` and the manuscript graphics in `docs/index.html` |
 | Plotly.js embedded in the three offline viewers | MIT, with bundled notices retained | [Plotly.js license](licenses/Plotly-js-MIT.txt) and `docs/*.html` |
 | DejaVu Sans font subsets embedded in the PDFs and the standalone viewer | Bitstream Vera and applicable font notices | [Font license](licenses/DejaVu-Sans.txt) |
-| Third-party GNSS products (IGS, CODE/AIUB, GFZ) | Provider terms; not redistributed | downloaded inputs only |
+| Third-party GNSS products (IGS, CODE/AIUB, GFZ, CNES/CLS, ESA) | Provider terms; not included in this repository | Zenodo input data record (https://doi.org/{{ZENODO_DATA_DOI}}) or provider downloads |
 | Publisher PDFs / externally sourced literature | Provider terms; not included | — |
 
 The root `LICENSE` file contains the MIT text and applies to the original source code only. It does not apply to the original summary datasets or figures, which are released under CC BY 4.0, nor to any third-party material.
 
 CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 
-Third-party GNSS products are not redistributed in this repository. See README Part B for the official download and preparation workflow.
+Third-party GNSS products are not included in this repository. They are published unmodified, under their providers' terms, in the Zenodo input data record (https://doi.org/{{ZENODO_DATA_DOI}}), except the ESA event-day clock, which `analyses/event_day/products.py --fetch` downloads from ESA and verifies. See [Input data](README.md#input-data) in the README for the data record and the official download and preparation workflow.
 
 The manuscript PDFs are generated with Matplotlib. The interactive figures use Plotly.js. The original data and graphics in the viewer carry the same attribution as the print figures. The embedded library and font software retain their respective licenses.
 
