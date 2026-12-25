@@ -1,10 +1,13 @@
 # Correction suppression and recovery limits in distributed satellite clock observers under unmodelled frequency offsets and restricted contacts
 
+ **Code** [![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24902925.svg "Get the DOI badge!")](https://doi.org/10.5281/zenodo.24902925) &nbsp;|&nbsp; **Dataset** [![Dataset
+ DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25623032.svg "Get the DOI badge!")](https://doi.org/10.5281/zenodo.25623032)
+
 This repository accompanies the study of distributed clock observers using simulated inter-satellite differences built from precise clock and orbit products. The measurements describe relative tracking under controlled conditions. The experiment does not attribute a clock-product change to a physical satellite fault.
 
 The code release contains the programs, frozen protocols, verification tools, ten Matplotlib PDFs and three self-contained Plotly pages. To use it without downloading Git history, extract the source archive. The directory name is arbitrary. No Git installation is required for verification.
 
-For numerical reproduction, find the companion data record on [Zenodo](https://zenodo.org/) using the full study title above. It provides the reference tables, product inventories, downloader and workspace builder. The [input check](#input-data) compares the two data indexes with [analyses/DATA.sha256](analyses/DATA.sha256) before assembling the workspace.
+For numerical reproduction, download the companion data record on [Zenodo](https://doi.org/10.5281/zenodo.25623032). It provides the reference tables, product inventories, downloader and workspace builder. The [input check](#input-data) compares the two data indexes with [analyses/DATA.sha256](analyses/DATA.sha256) before assembling the workspace.
 
 ## Where to start
 
