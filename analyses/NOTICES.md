@@ -18,4 +18,4 @@ The study pairs clocks and geometries, forms increments, projects relative error
 
 ## Viewer and fonts
 
-The figure viewer, two-group demonstration and attainment explorer each contain Plotly.js with bundled notices. See the [Plotly.js license](../licenses/Plotly-js-MIT.txt) and the [DejaVu font notices](../licenses/DejaVu-Sans.txt). No endorsement by a data provider or software developer is implied.
+The figure viewer, two-group demonstration and attainment explorer share the local Plotly.js runtime and licence notices under `docs/vendor/`. See the [Plotly.js license](../licenses/Plotly-js-MIT.txt) and the [DejaVu font notices](../licenses/DejaVu-Sans.txt). No endorsement by a data provider or software developer is implied.

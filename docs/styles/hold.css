@@ -1,0 +1,81 @@
+/* Threshold controls and paired attainment counts for Table S31e. */
+:root { --rust: #a24016; }
+body { line-height: 1.48; }
+header, footer, nav, .row { gap: 8px 20px; }
+h2 { font-size: 19px; letter-spacing: -.01em; margin: 20px 0 10px; }
+.hint, .note { color: var(--muted); }
+.note { font-size: 14px; }
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.6fr) minmax(150px, .86fr) minmax(145px, .9fr) 115px;
+  align-items: end;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--wash);
+  border-top: 2px solid var(--ink);
+}
+
+label { display: block; font-size: 14px; font-weight: 650; }
+select, button, input { font-weight: 450; }
+select { width: 100%; margin-top: 6px; }
+
+.adjust {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.adjust input { flex: 1; min-width: 120px; height: 28px; }
+.adjust output { display: inline-block; font-size: 19px; min-width: 77px; color: var(--blue); }
+.adjust button { font-size: 14px; min-height: 34px; }
+
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 28px;
+}
+
+.arm {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+  border-top: 3px solid currentColor;
+  padding: 12px 0 6px;
+  font-size: 16px;
+  font-weight: 580;
+}
+
+#arm0 { color: var(--blue); }
+#arm1 { color: var(--rust); border-top-style: dashed; }
+.arm output { font-size: clamp(22px, 2.3vw, 30px); letter-spacing: -.02em; line-height: 1.25; }
+#pair { margin: 0 0 8px; max-width: none; }
+#chart { height: 337px; min-width: 0; }
+#design { font-size: 15px; margin: 12px 0; }
+footer { margin-top: 24px; }
+
+@media (max-width: 830px) {
+  .controls { grid-template-columns: 1fr 1fr; }
+  .adjust { gap: 8px; }
+  .arm, .arm output { display: block; }
+}
+
+@media (max-width: 530px) {
+  body { padding: 0 13px 14px; }
+  .controls { gap: 8px; padding: 10px; }
+  .controls label:first-child, .controls button { grid-column: 1/-1; }
+  .metrics { gap: 12px; }
+  .arm { font-size: 14px; }
+  .adjust input { min-width: 140px; }
+  .adjust label { width: 100%; }
+  #chart { height: 285px; }
+}
+
+@media print {
+  .controls, .adjust { display: none; }
+  #chart { height: 310px; }
+}

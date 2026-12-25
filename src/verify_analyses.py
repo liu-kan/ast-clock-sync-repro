@@ -14,6 +14,8 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 
+from build_site import PAGES, verify_site
+
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "analyses/SHA256SUMS"
 REFERENCE = "02_Study_Reference/SHA256SUMS"
@@ -78,14 +80,14 @@ def verify(need_reference=False, need_all=False):
     keys = {"analyses/DATA.sha256", "analyses/event_day/verify.py",
             "analyses/event_day/reference_sensitivity.py", "analyses/experiments/src/run_all.py",
             "analyses/audit/validate_contrasts.py", "src/render_figures.py", "src/verify_analyses.py",
-            "src/rebuild_local_tables.py", "configs/external_2026_freeze.json"}
+            "src/rebuild_local_tables.py", "configs/external_2026_freeze.json",
+            "src/build_site.py", "src/site_plots.py", "src/ast_companions.py"}
     if not keys.issubset(code):
         raise ValueError("Incomplete code distribution: " + str(keys - set(code)))
-    pages = {k: code["docs/" + k + ".html"] for k in ("index", "hold", "recovery")}
-    for name in pages:
-        html = (ROOT / "docs" / f"{name}.html").read_text(encoding="utf-8")
-        if re.search(r"(?i)<script\b[^>]*\ssrc=", html) or "Plotly" not in html:
-            raise ValueError("Unexpected HTML bundle content: docs/" + name + ".html")
+    website = verify_site(ROOT / "docs")
+    if {"docs/" + k: v for k, v in website.items()} != {k: v for k, v in code.items() if k.startswith("docs/")}:
+        raise ValueError("Website assets do not match the release index.")
+    pages = {Path(page).stem: website[page] for page in PAGES}
     photos = {k for k in code if re.fullmatch(r"figures/Fig\d+\.pdf", k)}
     if photos != {f"figures/Fig{i}.pdf" for i in range(1, 11)}:
         raise ValueError("Incomplete figure PDF set")
@@ -113,7 +115,8 @@ def verify(need_reference=False, need_all=False):
             raise ValueError("Incomplete figure source set")
     return dict(scope=scope, manifest=sha256(INDEX), checked=len(code)+len(ref)+len(local),
                 code_files=len(code), reference_files=len(ref), reconstructed_files=len(local),
-                prior_files=len(prior), figures=len(photos), figure_inputs=inputs, pages=pages)
+                prior_files=len(prior), figures=len(photos), figure_inputs=inputs, pages=pages,
+                website_files=len(website))
 
 
 def check_clean():

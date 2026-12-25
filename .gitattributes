@@ -2,8 +2,14 @@
 * text=auto eol=lf
 *.py text eol=lf
 *.html text eol=lf
-# Generated and self-contained, including a minified Plotly.js distribution.
-docs/*.html -diff
+*.css text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+# Page markup, controls and styles remain reviewable as ordinary text.
+docs/vendor/* linguist-vendored
+docs/vendor/plotly.min.js -text !eol -diff
+docs/vendor/chart-fonts.css -diff linguist-generated
+docs/plots/*.js linguist-generated
 *.csv text eol=lf
 *.json text eol=lf
 *.yaml text eol=lf

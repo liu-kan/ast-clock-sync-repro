@@ -1,6 +1,6 @@
-"""Build the paper's Matplotlib figures and the self-contained Plotly companion.
+"""Build the paper's Matplotlib figures and the offline Plotly site.
 
-Run from any working directory. All inputs come from the repository's tables.
+Run in a prepared study. Rebuild the site alone with build_site.py.
 """
 import argparse
 from pathlib import Path
@@ -71,6 +71,10 @@ def render(out, suite="current", engine="matplotlib", formats=("pdf",), dpi=600)
         for source in sorted(work.rglob("*")):
             if source.is_file():
                 target = out/source.relative_to(work)
+                # A direct refresh must never rewrite hand-edited source files.
+                if out == ROOT and target.is_relative_to(ROOT / "docs"):
+                    if not target.is_relative_to(ROOT / "docs/plots") and not target.is_relative_to(ROOT / "docs/vendor"):
+                        continue
                 target.parent.mkdir(parents=True, exist_ok=True)
                 source.replace(target)
                 print(target.relative_to(out))

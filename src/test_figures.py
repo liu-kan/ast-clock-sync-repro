@@ -1,14 +1,17 @@
 """Check the shipped manuscript figures against the public input tables."""
-import json
 from pathlib import Path
 import re
 import unittest
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
 from ast_data import Study, CORRECTED, ANALYSES
 from ast_engines import paper_text, plotly_text
 from render_figures import make_pages
+from ast_companions import write_companions
+from build_site import verify_site
+from site_plots import FIGURES, read_plot
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,17 +22,17 @@ class FigureTests(unittest.TestCase):
         cls.study = Study(ROOT)
         cls.paper, cls.web = make_pages(cls.study, "current")
         cls.html = (ROOT/"docs/index.html").read_text(encoding="utf-8")
-        cls.specs, _ = json.JSONDecoder().raw_decode(cls.html.split("\nconst data=", 1)[1])
+        cls.specs = {key: read_plot(ROOT / "docs/plots", key) for key in FIGURES}
 
     def test_public_edition(self):
         expected = [f"Fig{i}" for i in range(1, 11)]
         self.assertEqual(list(self.specs), expected)
         self.assertEqual(list(self.web), expected)
-        self.assertNotRegex(self.html, r"(?i)<script\b[^>]*\ssrc=")
-        self.assertIn("Licensed under the MIT license", self.html)
-        self.assertIn("Plotly.newPlot(", self.html)
+        files = verify_site()
+        self.assertIn("vendor/plotly.min.js", files)
         self.assertIn("DejaVu Sans license", self.html)
-        self.assertEqual(self.html.count("data:font/woff;base64,"), 2)
+        fonts = (ROOT / "docs/vendor/chart-fonts.css").read_text(encoding="utf-8")
+        self.assertEqual(fonts.count("data:font/woff;base64,"), 2)
         for name, page in self.paper.items():
             with self.subTest(figure=name):
                 pdf = (ROOT/"figures"/f"{name}.pdf").read_bytes()
@@ -120,7 +123,17 @@ class FigureTests(unittest.TestCase):
             s=(ROOT/"docs"/(page+".html")).read_text(encoding="utf-8")
             self.assertIn("© 2027 WUST", s)
             self.assertNotIn("2026 The Authors", s)
-            self.assertNotRegex(s, r"(?i)<script\b[^>]*\ssrc=")
+            self.assertIn('src="vendor/plotly.min.js"', s)
+            self.assertNotIn("data:font", s)
+
+    def test_companion_snapshots(self):
+        with TemporaryDirectory() as tmp:
+            restored = Path(tmp)
+            write_companions(restored)
+            files = list(restored.glob("*.js"))
+            self.assertEqual(len(files), 10)
+            for path in files:
+                self.assertEqual(path.read_bytes(), (ROOT / "docs/plots" / path.name).read_bytes(), path.name)
 
     def test_diagnostic_suites(self):
         pages, _ = make_pages(Study(ROOT), "all")

@@ -1,0 +1,94 @@
+/* Shared defaults. The printed manuscript keeps its own Matplotlib settings. */
+:root {
+  color-scheme: light;
+  --ink: #142c40;
+  --muted: #425c71;
+  --blue: #155a97;
+  --rust: #b44321;
+  --hair: #ccd9e3;
+  --wash: #f2f6f9;
+  --good: #146340;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px 24px;
+  color: var(--ink);
+  background: white;
+  font: 16px/1.45 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+
+header, footer, nav, .row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+header, footer {
+  font-size: 14px;
+  padding: 15px 0;
+}
+
+header { border-bottom: 1px solid var(--hair); }
+footer { border-top: 1px solid var(--hair); }
+footer span { margin-right: auto; }
+
+header strong {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 24px 0 10px;
+  font-size: clamp(25px, 3vw, 37px);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+p {
+  margin: 5px 0 14px;
+  max-width: 88ch;
+}
+
+#plot-error {
+  color: #a03315;
+  font-weight: 600;
+}
+
+select, input, button {
+  font: inherit;
+  color: var(--ink);
+  accent-color: var(--blue);
+}
+
+select, button, input[type="number"] {
+  padding: 5px 8px;
+  border: 1px solid #90a2b1;
+  border-radius: 5px;
+  background: white;
+  min-height: 38px;
+}
+
+select, button, input[type="range"] { cursor: pointer; }
+button:hover { background: #e6eef5; }
+:focus-visible { outline: 3px solid #2276b6; outline-offset: 3px; }
+
+/* Plotly sets dimensions in content pixels for axes, hover labels and text. */
+#chart, #chart *, #figure, #figure * { box-sizing: content-box; }
+
+@media print {
+  footer, header nav { display: none; }
+}

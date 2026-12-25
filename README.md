@@ -6,7 +6,7 @@
 
 This repository accompanies the study of distributed clock observers using simulated inter-satellite differences built from precise clock and orbit products. The measurements describe relative tracking under controlled conditions. The experiment does not attribute a clock-product change to a physical satellite fault.
 
-The code release contains the programs, frozen protocols, verification tools, ten Matplotlib PDFs and three self-contained Plotly pages. To use it without downloading Git history, extract the source archive. The directory name is arbitrary. No Git installation is required for verification.
+The code release contains the programs, frozen protocols, verification tools, ten Matplotlib PDFs and three offline Plotly pages with shared local assets. To use it without downloading Git history, extract the source archive. The directory name is arbitrary. No Git installation is required for verification.
 
 For numerical reproduction, download the companion data record on [Zenodo](https://doi.org/10.5281/zenodo.25623032). It provides the reference tables, product inventories, downloader and workspace builder. The [input check](#input-data) compares the two data indexes with [analyses/DATA.sha256](analyses/DATA.sha256) before assembling the workspace.
 
@@ -23,7 +23,7 @@ For numerical reproduction, download the companion data record on [Zenodo](https
 | Recalculate statistics from the reference tables | [Offline checks](#offline-reference-checks) |
 | Replay simulations from original inputs | [Input data](#input-data) and [full study](#prepare-the-full-study) |
 
-Open `docs/index.html` locally to view the figures without a server. The offline pages contain their plotting traces and interactive controls. To check the code, protocols, licences and published graphics alone, run `python -B src/verify_analyses.py` from the code root. Its output reports the scope of the check. Use `--check-clean` to check that the release tree contains no extra data or acquisition scripts. Run the 25-file baseline contract test from the assembled workspace because three of its historical inputs are in the data record.
+Open `docs/index.html` locally to view the figures without a server. Keep the entire `docs/` directory together. The pages share a local Plotly runtime and load display values as needed. See [editing and publishing the website](docs/README.md) for the file layout. To check the code, protocols, licences and published graphics alone, run `python -B src/verify_analyses.py` from the code root. Its output reports the scope of the check. Use `--check-clean` to check that the release tree contains no extra data or acquisition scripts. Run the 25-file baseline contract test from the assembled workspace because three of its historical inputs are in the data record.
 
 ## Input data
 
@@ -152,6 +152,16 @@ python -B prior_sensitivity/src/summarize_prior_sensitivity.py \
   --dir prior_sensitivity/results --out-dir "$WORK/prior-tables"
 ~~~
 
+## Build the interactive website
+
+Edit the three HTML entry points, `docs/styles/` and `docs/scripts/` directly. The [site guide](docs/README.md) maps each change to its source. Opening the HTML files works offline without a build. To create the deployable site from a source archive, run the following command with Python 3.11 or later.
+
+~~~sh
+python -B src/build_site.py --out build/site
+~~~
+
+This assembles the existing display snapshots with versioned assets. It needs no scientific packages, satellite products, credentials or network access. The [Pages workflow](.github/workflows/pages.yml) runs the release checks, exercises the controls in Chrome and builds a downloadable preview. For automatic publication, select **Settings → Pages → Build and deployment → Source → GitHub Actions** once. Pull requests only build and test the preview.
+
 ## Regenerating figures
 
 Use the full workspace for Figure 10 and the figure tests. One of the 28 renderer inputs, `analyses/experiments/results/event_steps.csv`, is reconstructed from locally obtained event-day products. The checked-in PDFs and viewers remain available without preparing the study.
@@ -164,7 +174,7 @@ python src/render_figures.py --engine both --formats pdf png --dpi 600 --out bui
 python src/test_figures.py
 ~~~
 
-With `--out build` the files land in `build/figures/` and `build/docs/`. Keep output separate from reference files. Other rendering commands follow.
+With `--out build` the files land in `build/figures/` and `build/docs/`. The HTML renderer copies the editable site and regenerates `plots/` and `vendor/` from the verified study inputs and pinned dependencies. Keep output separate from reference files. Other rendering commands follow.
 
 ~~~sh
 python src/render_figures.py --engine html --out build
@@ -172,7 +182,7 @@ python src/render_figures.py --formats pdf png svg --dpi 600 --out build
 python src/render_figures.py --suite all --engine both --out build
 ~~~
 
-The last command includes seven historical and diagnostic plots in `build/figures/diagnostics/`. They stay outside the ten-figure viewer. The renderer checks figure geometry. For the independent 10 February 2026 comparison plot, see the [supplementary analyses guide](analyses/README.md). To deploy to GitHub Pages, the repository maintainer must configure the publication source or workflow to serve the contents of [docs](docs/).
+The last command includes seven historical and diagnostic plots in `build/figures/diagnostics/`. They stay outside the ten-figure viewer. The renderer checks figure geometry. For the independent 10 February 2026 comparison plot, see the [supplementary analyses guide](analyses/README.md).
 
 | Figure | What to inspect |
 | --- | --- |

@@ -54,4 +54,4 @@ python src/test_figures.py
 python analyses/event_day/plot.py --out build/event_day
 ~~~
 
-The unified renderer builds the 10 study figures, 7 diagnostic figures and the three offline HTML pages under `build/`. The single-day 10 February comparison plot (`E14_comparison.pdf`) is rendered separately by `analyses/event_day/plot.py`.
+The unified renderer builds the 10 study figures, 7 diagnostic figures and the offline site under `build/docs/`. To rebuild the website from its published display values alone, use the [site guide](../docs/README.md). The single-day 10 February comparison plot (`E14_comparison.pdf`) is rendered separately by `analyses/event_day/plot.py`.

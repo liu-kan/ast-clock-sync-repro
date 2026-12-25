@@ -2,6 +2,7 @@
 from html import escape
 from pathlib import Path
 import json
+import shutil
 import re
 import numpy as np
 
@@ -172,7 +173,7 @@ def plotly_figure(p, width=620):
 
 
 def web_fonts(specs):
-    """Inline the label glyphs so a browser never needs local scientific fonts."""
+    """Keep both font subsets in one stylesheet, including for file:// browsers."""
     import base64
     from io import BytesIO
     import matplotlib
@@ -204,23 +205,35 @@ def web_fonts(specs):
 
 
 def html_book(pages, dest):
-    """Embed Plotly.js once, with the numeric traces and all visible labels."""
+    """Regenerate display values and vendor files, preserving the editable site."""
     from plotly.offline import get_plotlyjs
 
-    here = Path(__file__).resolve().parent
-    license_file = here.parent/"licenses"/"Plotly-js-MIT.txt"
-    font_license = here.parent/"licenses"/"DejaVu-Sans.txt"
-    template = (here/"interactive.html").read_text(encoding="utf-8")
-    specs = {key: json.loads(plotly_figure(page, 1024).to_json()) for key, page in pages.items()}
-    if list(specs) != [f"Fig{i}" for i in range(1, 11)]:
+    from ast_companions import write_companions
+    from site_plots import FIGURES, check_plots, write_plot
+
+    root = Path(__file__).resolve().parents[1]
+    source = root / "docs"
+    if tuple(pages) != FIGURES:
         raise ValueError("The interactive companion requires Figs. 1–10 in order.")
-    data = json.dumps(specs, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
-    plotly = get_plotlyjs()
-    doc = (template.replace("{{PLOTLY_LICENSE}}", escape(license_file.read_text(encoding="utf-8")))
-           .replace("{{FONT_LICENSE}}", escape(font_license.read_text(encoding="utf-8")))
-           .replace("{{CHART_FONTS}}", web_fonts(specs))
-           .replace("{{FIGURES}}", data).replace("{{PLOTLY_JS}}", plotly))
+
+    # The editable pages remain the single source of all text, styles and controls.
     dest.mkdir(exist_ok=True, parents=True)
-    from ast_companions import companion_pages
-    companion_pages(dest, plotly)
-    (dest/"index.html").write_text(doc, encoding="utf-8", newline="\n")
+    for name in ("index.html", "recovery.html", "hold.html", "README.md", ".nojekyll"):
+        shutil.copyfile(source / name, dest / name)
+    for name in ("scripts", "styles"):
+        shutil.copytree(source / name, dest / name, dirs_exist_ok=True)
+
+    plots = dest / "plots"
+    plots.mkdir(exist_ok=True)
+    specs = {key: json.loads(plotly_figure(page, 1024).to_json()) for key, page in pages.items()}
+    for key, spec in specs.items():
+        write_plot(plots, key, spec)
+    write_companions(plots)
+    check_plots(plots)
+
+    vendor = dest / "vendor"
+    vendor.mkdir(exist_ok=True)
+    for notice in ("Plotly-js-MIT.txt", "DejaVu-Sans.txt"):
+        shutil.copyfile(root / "licenses" / notice, vendor / notice)
+    (vendor / "chart-fonts.css").write_text(web_fonts(specs) + "\n", encoding="utf-8", newline="\n")
+    (vendor / "plotly.min.js").write_bytes(get_plotlyjs().encode("utf-8"))
