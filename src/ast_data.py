@@ -107,6 +107,10 @@ class Study:
         if path in CORRECTED:
             path = ANALYSES + "overlay/" + Path(path).name
         f = self.root / path
+        if not f.is_file():
+            raise FileNotFoundError(
+                f"Missing {path}. Use the companion data record's --prepare-study and render from that workspace."
+            )
         with f.open("rb") as stream:
             self.sources[path] = hashlib.file_digest(stream, "sha256").hexdigest()
         return f

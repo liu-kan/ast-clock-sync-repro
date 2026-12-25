@@ -55,7 +55,6 @@ def main():
     p.add_argument('--inputs',required=True,type=Path,help='External directory for the original products')
     p.add_argument('--data',type=Path,help='Prepared study data with raw and processed subdirectories')
     p.add_argument('--out',required=True,type=Path,help='New or empty output directory')
-    p.add_argument('--fetch',action='store_true',help='Download missing event files only')
     p.add_argument('--replay',action='store_true',help='Also run 18,000 observer outputs')
     p.add_argument('--workers',type=int,default=4)
     p.add_argument('--resume',action='store_true',help='Resume an interrupted --replay with the same inputs')
@@ -69,7 +68,7 @@ def main():
         p.error('Resume an interrupted observer replay only. For a completed run use verify.py.')
     if (not args.resume and any(out.iterdir())) or args.workers<1:
         p.error('Use an empty output directory and a positive worker count.')
-    paths=products.files(args.inputs,args.data,args.fetch)
+    paths=products.files(args.inputs,args.data)
     clocks={k:paths[k] for k in compare.PROVIDERS}
     if args.resume:
         with tempfile.TemporaryDirectory() as tmp:

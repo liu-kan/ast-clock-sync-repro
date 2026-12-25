@@ -52,13 +52,28 @@ footer span { margin-right:auto } summary { cursor:pointer } pre { white-space:p
 <footer>
   <span>Figures and data © 2027 WUST · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
   <a id="link" href="#Fig1">Link to figure</a>
-  <a href="https://github.com/nulqdt/ast-clock-sync-repro">Study repository</a>
+  <a id="study-source" href="../README.md" hidden>Study guide</a>
   <details><summary>Plotly.js license</summary><pre>{{PLOTLY_LICENSE}}</pre></details>
   <details><summary>DejaVu Sans license</summary><pre>{{FONT_LICENSE}}</pre></details>
 </footer>
 <script>{{PLOTLY_JS}}</script>
 <script>
 'use strict';
+// Resolve a project site from its deployment address. A local copy uses the bundled guide.
+(function linkStudySource() {
+  const link = document.getElementById('study-source');
+  if (location.protocol === 'file:') {
+    link.hidden = false;
+    return;
+  }
+  const owner = /^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname);
+  const project = /^\/([a-z0-9_.-]+)(?:\/|$)/i.exec(location.pathname);
+  if (owner && project && !/\.html?$/i.test(project[1])) {
+    link.href = 'https://github.com/' + owner[1] + '/' + project[1];
+    link.textContent = 'Study repository';
+    link.hidden = false;
+  }
+})();
 const data={{FIGURES}};
 const notes=[
  [

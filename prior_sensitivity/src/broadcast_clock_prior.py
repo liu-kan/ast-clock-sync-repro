@@ -127,7 +127,7 @@ def nav_file(folder, day):
         p = Path(folder) / ("BRDC00IGS_R_" + stem)
     if not p.exists():
         raise FileNotFoundError(f'no broadcast navigation file for {day} in {folder} '
-                                '(run prior_sensitivity/src/download_broadcast_navigation.py)')
+                                '(prepare the study with the companion data record)')
     return p
 
 

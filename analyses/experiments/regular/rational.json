@@ -1,6 +1,0 @@
-{
-  "verified_endpoints": 23,
-  "scenarios": 12,
-  "observer_checks": 47,
-  "arithmetic": "Exact rational operations, outward fixed-point rounding at 44 decimal places and integer square roots"
-}

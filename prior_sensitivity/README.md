@@ -52,23 +52,9 @@ The peer-cache detector of BDSR-Async and BDSR-Async+ sorts cached edges by time
 
 ## Inputs
 
-Third-party inputs are not part of this repository. All of them, including the prepared products, are in the Zenodo input data record (https://doi.org/{{ZENODO_DATA_DOI}}; see [Input data](../README.md#input-data)). With the record, skip the commands below and pass `--proc-dir "$AST_DATA/processed" --raw-dir "$AST_DATA/raw" --nav-dir "$AST_DATA/raw/broadcast_navigation"`. To download them from the providers instead, run from the package root:
+Follow [Input data](../README.md#input-data) once. Run the commands below from `$WORK/study`, the root of the **assembled study**. The reference tables and `prior_sensitivity/broadcast_navigation_files.csv` are in the companion record's `02_Study_Reference/` directory. The table-only calculation in the [main guide](../README.md#post-hoc-clock-prior-sensitivity) works before any provider downloads.
 
-```sh
-# 2025 and 2026 prepared products (main README) and the CODE final clock files they come from
-python src/download_manifest_inputs.py --scope all
-python src/prepare_development_products.py
-python src/prepare_validation_products.py
-python src/prepare_final_products.py
-python src/download_external_2026_products.py --skip-gfz
-python src/prepare_external_2026_products.py --only-4h
-
-# 64 IGS merged broadcast navigation files (study dates and the day before), checked against
-# the byte lengths and SHA-256 digests in prior_sensitivity/broadcast_navigation_files.csv
-python prior_sensitivity/src/download_broadcast_navigation.py
-```
-
-Default locations: prepared products in `data/processed/`, CODE clock files in `data/raw/`, navigation files in `data/raw/broadcast_navigation/`; override with `--proc-dir`, `--raw-dir` and `--nav-dir`.
+For a numerical replay, use `--prepare-study`. The record's downloader accepts `--source code igs bkg` for the main study, including 64 navigation files. The default directories in the study are `data/processed/`, `data/raw/` and `data/raw/broadcast_navigation/`. Override them with `--proc-dir`, `--raw-dir` and `--nav-dir` when needed. The downloader and cache stay outside the code checkout.
 
 ## Running
 
@@ -77,7 +63,7 @@ Default locations: prepared products in `data/processed/`, CODE clock files in `
 python prior_sensitivity/src/run_prior_sensitivity.py --batch all --workers 12
 python prior_sensitivity/src/residual_contrast.py
 
-# tables and run-by-run comparison with the shipped results (non-zero exit on any difference)
+# tables and run-by-run comparison with the reference results (non-zero exit on any difference)
 python prior_sensitivity/src/summarize_prior_sensitivity.py --dir prior_sensitivity/results_repro --compare prior_sensitivity/results
 
 # tie-order checks against the frozen 2026 and 2025 outputs (non-zero exit if the stable order does not reproduce them)
@@ -88,7 +74,7 @@ python prior_sensitivity/src/sort_tie_probe.py
 
 A single batch or a custom subset can be run with `--batch nominal_broadcast` or, for example, `--dates 2025-07-10 --variants raw frozen --networks T0_geometry --out one_date.csv`.
 
-## Results (`results/`)
+## Results (`prior_sensitivity/results/` in the workspace)
 
 | File | Content |
 |---|---|
@@ -105,10 +91,10 @@ A single batch or a custom subset can be run with `--batch nominal_broadcast` or
 
 Section S20 treats 10 February 2026 separately. A change in the sign of the CODE E14 increments preceded the replay window. The selected 11:20 I/NAV record still extrapolated the earlier direction. This identifies a prior mismatch in the product-driven experiment. The [cross-centre check](../analyses/event_day/README.md) reports what GFZ, ESA and GRG cover and the limits of physical attribution.
 
-## Provenance of the shipped results
+## Provenance of the reference results
 
-The shipped per-run outputs were produced with these scripts on Linux (Intel CPU with AVX-512), CPython 3.11.18, NumPy 2.3.5, pandas 2.3.3, with the stable timestamp sort. They agree in every run with the records of the original analysis, which was run with an earlier version of the same scripts on the same machine under NumPy 2.4.6 and from which the numbers in Section S20 were taken (the BDSR-Async/Async+ runs of those records were repeated with the stable order). All values in Tables S22–S25 and in the text of Section S20 follow from the files in `results/`.
+The archived per-run outputs were produced with these scripts on Linux (Intel CPU with AVX-512), CPython 3.11.18, NumPy 2.3.5, pandas 2.3.3, with the stable timestamp sort. They agree in every run with the records of the original analysis, which was run with an earlier version of the same scripts on the same machine under NumPy 2.4.6 and from which the numbers in Section S20 were taken (the BDSR-Async/Async+ runs of those records were repeated with the stable order). All values in Tables S22–S25 and in the text of Section S20 follow from the files in `results/`.
 
 ## License
 
-Code under `src/`: MIT (root `LICENSE`). Result tables under `results/`: CC BY 4.0, like the other original summary tables of this package. Broadcast navigation files: IGS products, not part of this repository (included unmodified in the input data record).
+The code in `src/` uses the MIT licence (root `LICENSE`). Original result tables in the companion record use CC BY 4.0. Fetch broadcast navigation files from the BKG data centre under the applicable source terms. These files are excluded from the repository and the Zenodo data record.

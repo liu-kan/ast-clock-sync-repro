@@ -50,9 +50,14 @@ def names(stage):
     for key in STAGES[stage].split():
         yield key[1:]+'.csv.gz' if key.startswith('*') else key+'.csv'
 def digest(f):return hashlib.sha256(f.read_bytes()).hexdigest()
-def catalogue():
+def catalogue(mode):
     expected=[n for stage in STAGES for n in names(stage)]
     actual=[f.relative_to(REF).as_posix() for f in REF.rglob('*.csv*') if f.is_file()]
+    local={'event_records.csv','event_steps.csv','service_records.csv'}
+    if mode=='summaries' and not local.intersection(actual):
+        # Summary stages do not consume the local reconstruction tables.
+        expected=[x for x in expected if x not in local]
+        print('Summary-only check. Three locally reconstructed tables are outside its scope.')
     assert len(expected)==len(set(expected)) and sorted(actual)==sorted(expected),set(actual)^set(expected)
 def compare(stage,out):
     """Compare every CSV column by position. Run labels and integers must agree exactly."""
@@ -97,7 +102,7 @@ def parser():
 def main():
     args=parser().parse_args()
     if not __debug__:raise RuntimeError('Please enable assertions by running without -O.')
-    catalogue()
+    catalogue(args.mode)
     env=os.environ.copy()
     for x in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):
         env[x]=os.environ[x]='1'

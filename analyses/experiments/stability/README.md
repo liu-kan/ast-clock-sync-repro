@@ -1,5 +1,7 @@
 # Residual stability in Figure 8
 
+The CSVs and verification receipts for this section are in `02_Study_Reference/analyses/experiments/stability/` in the companion data record. Use the [experiment guide](../README.md#prepare-the-analysis-directory) to assemble them and run the commands from `$WORK/study/analyses/`.
+
 This check uses the nominal T0 cases from the 24-hour study. They cover six dates, three constellations, eleven methods and a single realization in each cell. All 198 trajectories also belong to the original 2026 campaign. Selecting the cases changes no estimator or input. A recording function reads each state only after estimation.
 
 ## Definition and independent calculation
@@ -10,9 +12,9 @@ Let *m*<sub>τ</sub> be the averaging time in 30 s steps (τ = 30*m*<sub>τ</sub
 
 The process repeats after adding a common phase of 50 sin(0.004 *k*) + 0.05 *k* ns to every node error, with *k* counting from zero in the last 12 hours. The change is introduced after estimation. This checks the metric only. It does not simulate a physical clock disturbance.
 
-- [Individual results](per_run.csv) give the two measures and their differences from the original calculations for eight averaging times.
-- [Means by date](date_means.csv) average three constellation results. [Summary](summary.csv) gives the mean and the lowest and highest date means for each estimator and averaging time. The range describes the six dates. It gives no confidence level.
-- [Verification](receipt.json) summarizes differences from the helper, from the published aggregate and from the common-phase check.
+- Individual results (`per_run.csv`) give the two measures and their differences from the original calculations for eight averaging times.
+- Means by date (`date_means.csv`) average three constellation results. Summary (`summary.csv`) gives the mean and the lowest and highest date means for each estimator and averaging time. The range describes the six dates. It gives no confidence level.
+- Verification (`receipt.json`) summarizes differences from the helper, from the published aggregate and from the common-phase check.
 
 For 7,200 s the 12-hour segment yields 721 overlapping terms per satellite and two disjoint blocks of three intervals. Neither count estimates the effective degrees of freedom.
 

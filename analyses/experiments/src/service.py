@@ -2,7 +2,8 @@
 See sources/status25.md, status26.md. The set is constant inside each sampled window.
 """
 from pathlib import Path
-import sys,os,argparse
+import sys,os,argparse,csv
+from functools import lru_cache
 import hashlib
 from datetime import datetime,timedelta
 import numpy as np
@@ -17,20 +18,24 @@ sys.path.insert(0,str(PKG/'prior_sensitivity/src'))
 import run_prior_sensitivity as rp
 R,bp=rp.R,rp.bp
 DATES=sorted(rp.ALL_DATES)
-BASE={f'E{n:02d}' for n in (2,3,4,5,6,7,8,9,10,11,12,13,15,19,21,23,25,26,27,29,30,31,33,34,36)}
-EX={'2025-07-10':'E12','2025-09-24':'E08','2025-11-24':'E04','2025-12-10':'E34','2026-09-10':'E32'}
-N_OFFICIAL=[26,27,27,27,27,26,27,27,26,25,25,26,25,25,26,26,26,26,26,26,26,27,27,27,27,28,28,28,27,28,28,28]
+
+@lru_cache(maxsize=1)
+def rosters():
+    # The dated study selections and their GSC citations live in the data record.
+    with (DIR/'sources/service_rosters.csv').open(encoding='utf-8',newline='') as f:
+        rows=list(csv.DictReader(f))
+    if [r['date'] for r in rows]!=DATES:
+        raise ValueError('Service roster dates do not match the study protocol')
+    out={}
+    for row in rows:
+        sats=frozenset(row['prns'].split())
+        if len(sats)!=int(row['count']) or {'E14','E18'}&sats:
+            raise ValueError('Invalid service roster for '+row['date'])
+        out[row['date']]=sats
+    return out
 
 def official(day):
-    idx=DATES.index(day)
-    sats=set(BASE)
-    if day<'2025-10-27': sats.add('E24')
-    if day<'2026-01-01' or day>='2026-02-10': sats.add('E16')
-    if day>='2026-05-24': sats.add('E28')
-    if day>='2026-07-24': sats.add('E32')
-    if day in EX: sats.remove(EX[day])
-    assert len(sats)==N_OFFICIAL[idx] and not {'E14','E18'}&sats
-    return sats
+    return set(rosters()[day])
 
 def inputs(day):
     file=PROC/rp.FOLDER[day]/(day.replace('-','')+'_galileo.npz')

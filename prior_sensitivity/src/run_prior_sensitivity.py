@@ -15,7 +15,7 @@ precfit_aged (linear fit to the CODE final clock before the window), mix<lam> / 
 
 Inputs: prepared 2025 and 2026 4-h products (data/processed/, see the main README), the CODE
 final clock files (data/raw/, for the precise-fit variants) and the broadcast navigation files
-(data/raw/broadcast_navigation/, see download_broadcast_navigation.py).
+(data/raw/broadcast_navigation/ in the prepared study folder).
 
 Examples (from the package root):
   python prior_sensitivity/src/run_prior_sensitivity.py --batch all --workers 12 --out-dir prior_sensitivity/results_repro
@@ -177,7 +177,7 @@ def add_common(ap):
     ap.add_argument('--raw-dir', default=str(ROOT / 'data/raw'),
                     help='CODE final clock files for the precise-fit variants: <raw-dir>/{code_mgex_candidates,code_mgex_qc_sample,external_2026}/')
     ap.add_argument('--nav-dir', default=str(ROOT / 'data/raw/broadcast_navigation'),
-                    help='broadcast navigation files (download_broadcast_navigation.py)')
+                    help='local broadcast navigation directory in the prepared study')
     ap.add_argument('--tie-order', choices=['stable', 'default'], default='stable',
                     help='BDSR-Async/Async+ timestamp sort: stable (active code; reproduces the frozen 2026 '
                          'outputs and the shipped results) or default (NumPy default sort, as in the frozen code; '

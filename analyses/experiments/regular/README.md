@@ -1,5 +1,7 @@
 # A critical offset on a regular two-group graph
 
+The CSVs and verification receipts for this section are in `02_Study_Reference/analyses/experiments/regular/` in the companion data record. Use the [experiment guide](../README.md#prepare-the-analysis-directory) to assemble them and run the commands from `$WORK/study/analyses/`.
+
 This is the deterministic example in Theorem 1 and Table S10a. Open the [interactive comparison](../../../docs/recovery.html) to explore the same recurrence. It works offline. The 32-date Galileo experiments use different assumptions and have no fixed analytical cutoff.
 
 ## Question and scope
@@ -24,9 +26,9 @@ python -B experiments/regular/verify.py --scalar-only --out "$WORK/regular_scala
 python -B experiments/regular/check.py
 ~~~
 
-* [critical.csv](critical.csv) gives the greatest passing and first failing points on a grid with spacing 0.001 ns. A missing upper endpoint means that 24 passes. This is a search limit. At each passing endpoint, `pass_score` bounds the maximum block minimum of 16 *Z*<sub>*k*</sub> / *k*² from below. At each failing endpoint, `fail_score` bounds it from above. Both are strictly separated from one. These scores are dimensionless.
-* [observer.csv](observer.csv) has 35 direct network trajectories at 24 nodes and 12 additional controls at 28 nodes. The contact counts and group contrast are held fixed when the group size changes. `history = 1` means the ordinary history rule is on. `history = 0` fixes the multiplier at one. `best_peak_ns` is the minimum of the 226 block maxima. Phase and increment errors in the last columns measure the discrepancy between the network and the scalar solution.
-* [report.json](report.json) gives the configuration hashes and comparison errors. [rational.json](rational.json) records the second check. The scripts are [verify.py](verify.py) and [check.py](check.py).
+* `critical.csv` gives the greatest passing and first failing points on a grid with spacing 0.001 ns. A missing upper endpoint means that 24 passes. This is a search limit. At each passing endpoint, `pass_score` bounds the maximum block minimum of 16 *Z*<sub>*k*</sub> / *k*² from below. At each failing endpoint, `fail_score` bounds it from above. Both are strictly separated from one. These scores are dimensionless.
+* `observer.csv` has 35 direct network trajectories at 24 nodes and 12 additional controls at 28 nodes. The contact counts and group contrast are held fixed when the group size changes. `history = 1` means the ordinary history rule is on. `history = 0` fixes the multiplier at one. `best_peak_ns` is the minimum of the 226 block maxima. Phase and increment errors in the last columns measure the discrepancy between the network and the scalar solution.
+* `report.json` gives the configuration hashes and comparison errors. `rational.json` records the second check. The scripts are [verify.py](verify.py) and [check.py](check.py).
 
 ## Why the endpoint checks suffice
 

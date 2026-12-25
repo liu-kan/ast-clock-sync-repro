@@ -1,9 +1,9 @@
 """Compare 30 s CODE/GFZ products on a common 24 h Galileo roster.
 Default mode validates six available days against the prepared 4 h matched clocks.
-Optional mode reads the 10 February GFZ product from a specified path or downloads
-it from the primary archive. Keep that new diagnostic outside the frozen inputs.
+Optional mode reads the 10 February GFZ product from a specified local path.
+Keep that new diagnostic outside the frozen inputs.
 """
-import gzip,hashlib,argparse,os,urllib.request
+import gzip,hashlib,argparse,os
 from pathlib import Path
 from datetime import date,datetime
 import numpy as np
@@ -12,7 +12,6 @@ DIR=Path(__file__).resolve().parents[1]
 DATA=Path(os.environ.get('AST_DATA',DIR.parents[1]/'data')).resolve()
 EVENT='2026-02-10'
 FILENAME='GFZ0OPSFIN_20260410000_01D_30S_CLK.CLK.gz'
-URL='https://isdc-data.gfz.de/gnss/products/final/w2405/'+FILENAME
 def parse(file,day):
     # Parse AS records by civil date on the GPS time scale, no interpolation.
     day0=date.fromisoformat(day)
@@ -67,26 +66,14 @@ def compare(day,gfz=None):
     return meta,z
 def main():
     a=argparse.ArgumentParser(description=__doc__)
-    mode=a.add_mutually_exclusive_group()
-    mode.add_argument('--gfz',type=Path)
-    mode.add_argument('--fetch-event',action='store_true')
+    a.add_argument('--gfz',type=Path,help='Local event-day GFZ final clock')
     a.add_argument('--out',type=Path,default=DIR/'results')
     arg=a.parse_args()
-    event=bool(arg.gfz or arg.fetch_event)
+    event=bool(arg.gfz)
     out=(arg.out/'event_check' if event else arg.out)
     out.mkdir(exist_ok=True,parents=True)
     if event:
         path=arg.gfz
-        if arg.fetch_event:
-            path=out/FILENAME
-            if not path.is_file():
-                with urllib.request.urlopen(URL,timeout=60) as z:
-                    binary=z.read(10000000)
-                if not binary.startswith(b'\x1f\x8b') or len(binary)>=10000000: raise ValueError('Unexpected payload')
-                tmp=path.with_suffix('.part')
-                tmp.write_bytes(binary)
-                parse(tmp,EVENT)
-                tmp.replace(path)
         # The event-day GFZ final product omits E14. Compare all complete peers
         # without fabricating a missing target. Keep the six controls unchanged.
         import subprocess,sys
