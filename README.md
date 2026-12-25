@@ -1,7 +1,8 @@
 # Correction suppression and recovery limits in distributed satellite clock observers under unmodelled frequency offsets and restricted contacts
 
- **Code** [![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24902925.svg "Get the DOI badge!")](https://doi.org/10.5281/zenodo.24902925) &nbsp;|&nbsp; **Dataset** [![Dataset
- DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25623032.svg "Get the DOI badge!")](https://doi.org/10.5281/zenodo.25623032)
+<strong>Code</strong> <a href="https://doi.org/10.5281/zenodo.24902925"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24902925.svg" alt="Code DOI" title="Get the DOI badge!" height="20"
+ align="absmiddle"></a> &nbsp;|&nbsp; <strong>Dataset</strong> <a href="https://doi.org/10.5281/zenodo.25623032"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25623032.svg" alt="Dataset DOI" title="Get
+ the DOI badge!" height="20" align="absmiddle"></a>
 
 This repository accompanies the study of distributed clock observers using simulated inter-satellite differences built from precise clock and orbit products. The measurements describe relative tracking under controlled conditions. The experiment does not attribute a clock-product change to a physical satellite fault.
 
